@@ -27,7 +27,7 @@ python3 -m http.server 8770 --bind 127.0.0.1
 现成交付物可直接试玩。重新构建原布局 Demo 时，安装其构建所需依赖后执行：
 
 ```bash
-npm install --no-save --package-lock=false three@0.187.0 esbuild@0.25.12
+npm install --no-save --package-lock=false three@0.187.0 esbuild@0.25.12 @napi-rs/canvas@1.2.1
 node asset-demo/build.mjs
 ```
 
