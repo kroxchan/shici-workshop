@@ -1,0 +1,82 @@
+[
+  {
+    "a": "watergun",
+    "b": "gluepen",
+    "waveCorrelation": 0.0098
+  },
+  {
+    "a": "watergun",
+    "b": "scraper",
+    "waveCorrelation": 0.0021
+  },
+  {
+    "a": "watergun",
+    "b": "polishcloth",
+    "waveCorrelation": -0.0014
+  },
+  {
+    "a": "gluepen",
+    "b": "scraper",
+    "waveCorrelation": -0.0076
+  },
+  {
+    "a": "gluepen",
+    "b": "polishcloth",
+    "waveCorrelation": -0.0005
+  },
+  {
+    "a": "scraper",
+    "b": "polishcloth",
+    "waveCorrelation": 0.0006
+  },
+  {
+    "a": "finish_g1",
+    "b": "finish_g2",
+    "waveCorrelation": 0.1371
+  },
+  {
+    "a": "finish_g1",
+    "b": "finish_g3",
+    "waveCorrelation": 0.1979
+  },
+  {
+    "a": "finish_g1",
+    "b": "finish_g4",
+    "waveCorrelation": 0.1595
+  },
+  {
+    "a": "finish_g1",
+    "b": "finish_g5",
+    "waveCorrelation": 0.3383
+  },
+  {
+    "a": "finish_g2",
+    "b": "finish_g3",
+    "waveCorrelation": -0.3443
+  },
+  {
+    "a": "finish_g2",
+    "b": "finish_g4",
+    "waveCorrelation": 0.0608
+  },
+  {
+    "a": "finish_g2",
+    "b": "finish_g5",
+    "waveCorrelation": -0.0434
+  },
+  {
+    "a": "finish_g3",
+    "b": "finish_g4",
+    "waveCorrelation": -0.0385
+  },
+  {
+    "a": "finish_g3",
+    "b": "finish_g5",
+    "waveCorrelation": 0.2542
+  },
+  {
+    "a": "finish_g4",
+    "b": "finish_g5",
+    "waveCorrelation": -0.0386
+  }
+]

@@ -1,0 +1,516 @@
+{
+  "assets": 47,
+  "newLogicalAssets": 21,
+  "newWavFiles": 20,
+  "preservedAssetsSHA256": {
+    "clean": "e91bc09aa4f41bf8337d7e0ad70c5d2270b631f5ccb4836036ce313b910e0ada",
+    "fill": "4ba54a48f9e29f941ca34d8ab06252b8a1de48306ed87ac5ac3df29e38c3ef86",
+    "scrape": "a08f71d06bac715378131983473136b13e2b69631605b52b61e00054ab4a2181",
+    "polish": "2c246ab094a13828f43b53c256d8bf8e8f10efaf41a55e233043dcb746eff4c1",
+    "click": "1db9231c4b99b0541ae855343547d68d55451549797eaea74bb8b96028325fce",
+    "page": "8549a99c639ca260577fb7d30636b59a3c3b8c059406c2301560c852ae93d767",
+    "pickup": "bf9d9b87cdb76848d2e3a1833d7ce7cd497d3d50ce23ee8ec3337d98b432648c",
+    "handoff": "3e2ca4b37a9772ec05e851d4539d71303faa881ea8e3a900e99c24ed4f6abe6e",
+    "snap": "9c21f3a357b93ad347c7960f904d2919e61cc961aa5f6c80be30fa2c45140edf",
+    "cleanDone": "a46b861e98c2baf2c803cc4f7d4130ab0f11027242474727e6fefc6322dfa79f",
+    "stage": "4ce59156153dbdb5732e34e05af64ad3109ecd7f3fd1f329457da7697e3692ce",
+    "record": "bd637efc838f95abe83ab1e36d81a8dbe0e994ef7866b23f487f33c58cb00094",
+    "coin": "5ec472ffb668fd7aeb86c1a473fb85ccab2ffff4212154bc153e903fe2c12c9e",
+    "bid": "741079f98dab66d8623e76974275184a58d597934ca6ca6f75a548aabb5989da",
+    "gavel": "d5efcfe0346f6d9f082d4d587c03287f95f95c8dddf18d52fa09a93e9d6bcba8",
+    "unsold": "36ab9708004866d498038bba64e4b30e1178fb8e184b5588cfca179a56f44538",
+    "complete": "6fe08ba4ad37305fe589139180bc5b05b48b1a78afa8015854828de1703b390a",
+    "reward": "ed18cfe26f10373d8da728bd81c510162298b8528dd910497b261d2bb3d3e546",
+    "bgm": "9c244a0bbb1602c3a5d2be002428e017a05b74b73703d52d5f87999c5579dfc1",
+    "bgm_market": "85a03546b34ded39d3cec8d30603334f6f633efd9a87620a8aae7143ea582d3f",
+    "bgm_collection": "47e44ba0a879f52756ebce48ca57bebc18f81f7b59933fbe10c38df1b0f6476d",
+    "bgm_auction": "753818e5466bb64425eb9b2c8e980ba7050e50ea36adac054ff567444c9ee9e1",
+    "bgm_market_m1": "5c7bf02048b536d2af5b940b8252e7d8737bbcd8e2160c3e76b3c5aed9872bcf",
+    "bgm_market_m2": "dd72180bf791660435ac95e4c528b8b06dd261ff00b9823ee902051553061069",
+    "bgm_market_m3": "5dd3f6f0baee2c0614ba641cb28398ef323f38bc4bd3e9806a7630974dfdfc50",
+    "bgm_market_m4": "a5b10ccdc3eb249fdc6ec9ad406b8c26dc7eb55dea2dd71460320958d9d5a5d4"
+  },
+  "gradeNotes": {
+    "2": [
+      [
+        0,
+        0.3,
+        0,
+        57,
+        76
+      ],
+      [
+        0.16,
+        0.35,
+        0,
+        60,
+        75
+      ],
+      [
+        0.34,
+        0.54,
+        0,
+        65,
+        71
+      ],
+      [
+        0.6,
+        0.67,
+        1,
+        57,
+        63
+      ],
+      [
+        0.8,
+        0.65,
+        1,
+        60,
+        60
+      ],
+      [
+        1.0,
+        0.66,
+        1,
+        65,
+        57
+      ],
+      [
+        0.75,
+        0.65,
+        0,
+        53,
+        52
+      ]
+    ],
+    "3": [
+      [
+        0,
+        0.38,
+        0,
+        53,
+        77
+      ],
+      [
+        0.22,
+        0.38,
+        0,
+        60,
+        73
+      ],
+      [
+        0.44,
+        0.44,
+        0,
+        57,
+        73
+      ],
+      [
+        0.34,
+        0.8,
+        2,
+        53,
+        53
+      ],
+      [
+        0.34,
+        0.8,
+        2,
+        60,
+        51
+      ],
+      [
+        0.64,
+        0.67,
+        0,
+        65,
+        71
+      ],
+      [
+        1.0,
+        0.56,
+        0,
+        60,
+        61
+      ]
+    ],
+    "4": [
+      [
+        0,
+        0.4,
+        0,
+        60,
+        76
+      ],
+      [
+        0.25,
+        0.4,
+        0,
+        57,
+        73
+      ],
+      [
+        0.5,
+        0.55,
+        0,
+        65,
+        75
+      ],
+      [
+        0.13,
+        1.04,
+        3,
+        41,
+        47
+      ],
+      [
+        0.42,
+        0.94,
+        2,
+        53,
+        50
+      ],
+      [
+        0.42,
+        0.94,
+        2,
+        57,
+        48
+      ],
+      [
+        0.87,
+        0.65,
+        0,
+        60,
+        67
+      ],
+      [
+        1.12,
+        0.5,
+        0,
+        53,
+        57
+      ]
+    ],
+    "5": [
+      [
+        0,
+        0.46,
+        0,
+        53,
+        80
+      ],
+      [
+        0.22,
+        0.5,
+        0,
+        60,
+        74
+      ],
+      [
+        0.54,
+        0.54,
+        0,
+        65,
+        77
+      ],
+      [
+        0.06,
+        1.2,
+        3,
+        41,
+        52
+      ],
+      [
+        0.29,
+        1.1,
+        2,
+        53,
+        57
+      ],
+      [
+        0.49,
+        0.9,
+        2,
+        57,
+        52
+      ],
+      [
+        0.66,
+        0.85,
+        2,
+        60,
+        50
+      ],
+      [
+        0.96,
+        0.67,
+        0,
+        57,
+        60
+      ],
+      [
+        1.15,
+        0.6,
+        0,
+        60,
+        66
+      ]
+    ]
+  },
+  "sampleBank": "GeneralUser GS v2.0.3; license in ../local-v3/",
+  "generated": [
+    {
+      "id": "watergun",
+      "name": "竹筒水枪 · 连续水流与细溅",
+      "file": "watergun.wav",
+      "seconds": 1.6,
+      "loop": true,
+      "sampleRate": 32000,
+      "channels": 1,
+      "peakDbFS": -4.73,
+      "rmsDbFS": -17.4,
+      "origin": "本地原创数值拟音；非现场实录"
+    },
+    {
+      "id": "gluepen",
+      "name": "软头胶笔 · 黏柔挤胶",
+      "file": "gluepen.wav",
+      "seconds": 1.6,
+      "loop": true,
+      "sampleRate": 32000,
+      "channels": 1,
+      "peakDbFS": -4.73,
+      "rmsDbFS": -18.33,
+      "origin": "本地原创数值拟音；非现场实录"
+    },
+    {
+      "id": "scraper",
+      "name": "牛角刮片 · 断续细屑",
+      "file": "scraper.wav",
+      "seconds": 1.6,
+      "loop": true,
+      "sampleRate": 32000,
+      "channels": 1,
+      "peakDbFS": -4.73,
+      "rmsDbFS": -19.85,
+      "origin": "本地原创数值拟音；非现场实录"
+    },
+    {
+      "id": "polishcloth",
+      "name": "细绒抛光布 · 厚绒缓扫",
+      "file": "polishcloth.wav",
+      "seconds": 1.6,
+      "loop": true,
+      "sampleRate": 32000,
+      "channels": 1,
+      "peakDbFS": -4.73,
+      "rmsDbFS": -18.27,
+      "origin": "本地原创数值拟音；非现场实录"
+    },
+    {
+      "id": "equip_watergun",
+      "name": "换装水枪 · 竹柄落掌",
+      "file": "equip_watergun.wav",
+      "seconds": 0.22,
+      "loop": false,
+      "sampleRate": 32000,
+      "channels": 1,
+      "peakDbFS": -5.29,
+      "rmsDbFS": -20.0,
+      "origin": "本地原创数值拟音；非现场实录"
+    },
+    {
+      "id": "equip_gluepen",
+      "name": "换装胶笔 · 笔帽短扣",
+      "file": "equip_gluepen.wav",
+      "seconds": 0.16,
+      "loop": false,
+      "sampleRate": 32000,
+      "channels": 1,
+      "peakDbFS": -6.22,
+      "rmsDbFS": -20.0,
+      "origin": "本地原创数值拟音；非现场实录"
+    },
+    {
+      "id": "equip_scraper",
+      "name": "换装刮片 · 抽出皮套",
+      "file": "equip_scraper.wav",
+      "seconds": 0.25,
+      "loop": false,
+      "sampleRate": 32000,
+      "channels": 1,
+      "peakDbFS": -4.73,
+      "rmsDbFS": -19.27,
+      "origin": "本地原创数值拟音；非现场实录"
+    },
+    {
+      "id": "equip_polishcloth",
+      "name": "换装抛光布 · 绒布展开",
+      "file": "equip_polishcloth.wav",
+      "seconds": 0.3,
+      "loop": false,
+      "sampleRate": 32000,
+      "channels": 1,
+      "peakDbFS": -4.73,
+      "rmsDbFS": -18.73,
+      "origin": "本地原创数值拟音；非现场实录"
+    },
+    {
+      "id": "cabinet_open",
+      "name": "成品亮相 · 双门木榫轻开",
+      "file": "cabinet_open.wav",
+      "seconds": 0.55,
+      "loop": false,
+      "sampleRate": 32000,
+      "channels": 1,
+      "peakDbFS": -6.85,
+      "rmsDbFS": -20.0,
+      "origin": "本地原创数值拟音；非现场实录"
+    },
+    {
+      "id": "theme_apply",
+      "name": "柜体换装 · 榫合纸落",
+      "file": "theme_apply.wav",
+      "seconds": 0.55,
+      "loop": false,
+      "sampleRate": 32000,
+      "channels": 1,
+      "peakDbFS": -4.73,
+      "rmsDbFS": -19.61,
+      "origin": "本地原创数值拟音；非现场实录"
+    },
+    {
+      "id": "album_open",
+      "name": "好友册 · 卷纸展开",
+      "file": "album_open.wav",
+      "seconds": 0.42,
+      "loop": false,
+      "sampleRate": 32000,
+      "channels": 1,
+      "peakDbFS": -4.73,
+      "rmsDbFS": -19.58,
+      "origin": "本地原创数值拟音；非现场实录"
+    },
+    {
+      "id": "finish_g1",
+      "name": "普品亮相 · 晴窗钢琴",
+      "file": "complete.wav",
+      "seconds": 2.15,
+      "loop": false,
+      "origin": "原创低中音短提示；GeneralUser GS 钢琴采样本地渲染，无铃音合成，非现场演奏、非付费生成；复用已接入的整件完成素材",
+      "sampleRate": 32000,
+      "peakDbFS": -4.25,
+      "channels": 2,
+      "rmsDbFS": -18.42
+    },
+    {
+      "id": "finish_g2",
+      "name": "佳品亮相 · 独立温暖编配",
+      "file": "finish_g2.wav",
+      "seconds": 2.15,
+      "loop": false,
+      "sampleRate": 32000,
+      "channels": 2,
+      "peakDbFS": -3.74,
+      "rmsDbFS": -19.15,
+      "origin": "原创低中音编配；GeneralUser GS v2.0.3钢琴/吉他/弦乐采样本地渲染，非付费生成"
+    },
+    {
+      "id": "finish_g3",
+      "name": "珍品亮相 · 独立温暖编配",
+      "file": "finish_g3.wav",
+      "seconds": 2.2,
+      "loop": false,
+      "sampleRate": 32000,
+      "channels": 2,
+      "peakDbFS": -5.3,
+      "rmsDbFS": -18.42,
+      "origin": "原创低中音编配；GeneralUser GS v2.0.3钢琴/吉他/弦乐采样本地渲染，非付费生成"
+    },
+    {
+      "id": "finish_g4",
+      "name": "名品亮相 · 独立温暖编配",
+      "file": "finish_g4.wav",
+      "seconds": 2.25,
+      "loop": false,
+      "sampleRate": 32000,
+      "channels": 2,
+      "peakDbFS": -5.86,
+      "rmsDbFS": -18.42,
+      "origin": "原创低中音编配；GeneralUser GS v2.0.3钢琴/吉他/弦乐采样本地渲染，非付费生成"
+    },
+    {
+      "id": "finish_g5",
+      "name": "传世品亮相 · 独立温暖编配",
+      "file": "finish_g5.wav",
+      "seconds": 2.3,
+      "loop": false,
+      "sampleRate": 32000,
+      "channels": 2,
+      "peakDbFS": -4.84,
+      "rmsDbFS": -18.42,
+      "origin": "原创低中音编配；GeneralUser GS v2.0.3钢琴/吉他/弦乐采样本地渲染，非付费生成"
+    },
+    {
+      "id": "condition_worn",
+      "name": "品相留痕 · 暖纸微晕",
+      "file": "condition_worn.wav",
+      "seconds": 0.38,
+      "loop": false,
+      "sampleRate": 32000,
+      "channels": 1,
+      "peakDbFS": -7.96,
+      "rmsDbFS": -21.46,
+      "origin": "本地原创数值拟音；非现场实录"
+    },
+    {
+      "id": "condition_ordinary",
+      "name": "品相一般 · 单次轻扫",
+      "file": "condition_ordinary.wav",
+      "seconds": 0.5,
+      "loop": false,
+      "sampleRate": 32000,
+      "channels": 1,
+      "peakDbFS": -6.94,
+      "rmsDbFS": -21.66,
+      "origin": "本地原创数值拟音；非现场实录"
+    },
+    {
+      "id": "condition_good",
+      "name": "品相良好 · 温润光弧",
+      "file": "condition_good.wav",
+      "seconds": 0.65,
+      "loop": false,
+      "sampleRate": 32000,
+      "channels": 1,
+      "peakDbFS": -6.74,
+      "rmsDbFS": -20.59,
+      "origin": "本地原创数值拟音；非现场实录"
+    },
+    {
+      "id": "condition_fine",
+      "name": "品相精良 · 细润双扫",
+      "file": "condition_fine.wav",
+      "seconds": 0.9,
+      "loop": false,
+      "sampleRate": 32000,
+      "channels": 2,
+      "peakDbFS": -6.56,
+      "rmsDbFS": -22.41,
+      "origin": "原创柔光拟音与中音柔弦采样；GeneralUser GS v2.0.3，非铃音"
+    },
+    {
+      "id": "condition_excellent",
+      "name": "品相上佳 · 莹润三扫",
+      "file": "condition_excellent.wav",
+      "seconds": 1.1,
+      "loop": false,
+      "sampleRate": 32000,
+      "channels": 2,
+      "peakDbFS": -6.56,
+      "rmsDbFS": -20.44,
+      "origin": "原创柔光拟音与中音柔弦采样；GeneralUser GS v2.0.3，非铃音"
+    }
+  ],
+  "paidGenerationJobs": 0
+}

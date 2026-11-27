@@ -1,0 +1,15 @@
+C007 washed 0
+C007 washed 1
+C007 washed 2
+C007 washed 3
+C007 washed 4
+C007 washed 5
+C007 washed 6
+C007 washed 7
+C007 washed 8
+C001 washed 0
+C001 washed 1
+C001 washed 2
+C001 washed 3
+C001 washed 4
+C001 washed 5

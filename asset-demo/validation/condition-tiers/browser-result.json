@@ -1,0 +1,142 @@
+{
+  "results": [
+    {
+      "id": "C001",
+      "tiers": [
+        {
+          "name": "留痕",
+          "roughness": 0.86,
+          "clearcoat": 0.0744,
+          "clearcoatRoughness": 0.5,
+          "envMapIntensity": 0.25,
+          "condition": 78
+        },
+        {
+          "name": "一般",
+          "roughness": 0.73,
+          "clearcoat": 0.1984,
+          "clearcoatRoughness": 0.405,
+          "envMapIntensity": 0.25,
+          "condition": 82
+        },
+        {
+          "name": "良好",
+          "roughness": 0.59,
+          "clearcoat": 0.372,
+          "clearcoatRoughness": 0.31,
+          "envMapIntensity": 0.25,
+          "condition": 86
+        },
+        {
+          "name": "精良",
+          "roughness": 0.38,
+          "clearcoat": 0.589,
+          "clearcoatRoughness": 0.21499999999999997,
+          "envMapIntensity": 0.25,
+          "condition": 90
+        },
+        {
+          "name": "上佳",
+          "roughness": 0.2,
+          "clearcoat": 0.868,
+          "clearcoatRoughness": 0.12,
+          "envMapIntensity": 0.25,
+          "condition": 94
+        }
+      ]
+    },
+    {
+      "id": "C004",
+      "tiers": [
+        {
+          "name": "留痕",
+          "roughness": 0.86,
+          "clearcoat": 0.0744,
+          "clearcoatRoughness": 0.5,
+          "envMapIntensity": 0.62,
+          "condition": 78
+        },
+        {
+          "name": "一般",
+          "roughness": 0.73,
+          "clearcoat": 0.1984,
+          "clearcoatRoughness": 0.405,
+          "envMapIntensity": 0.62,
+          "condition": 82
+        },
+        {
+          "name": "良好",
+          "roughness": 0.59,
+          "clearcoat": 0.372,
+          "clearcoatRoughness": 0.31,
+          "envMapIntensity": 0.62,
+          "condition": 86
+        },
+        {
+          "name": "精良",
+          "roughness": 0.38,
+          "clearcoat": 0.589,
+          "clearcoatRoughness": 0.21499999999999997,
+          "envMapIntensity": 0.62,
+          "condition": 90
+        },
+        {
+          "name": "上佳",
+          "roughness": 0.2,
+          "clearcoat": 0.868,
+          "clearcoatRoughness": 0.12,
+          "envMapIntensity": 0.62,
+          "condition": 94
+        }
+      ]
+    },
+    {
+      "id": "T002",
+      "tiers": [
+        {
+          "name": "留痕",
+          "roughness": 1,
+          "clearcoat": 0,
+          "clearcoatRoughness": 0.5,
+          "envMapIntensity": 0.62,
+          "condition": 78
+        },
+        {
+          "name": "一般",
+          "roughness": 1,
+          "clearcoat": 0,
+          "clearcoatRoughness": 0.405,
+          "envMapIntensity": 0.62,
+          "condition": 82
+        },
+        {
+          "name": "良好",
+          "roughness": 1,
+          "clearcoat": 0,
+          "clearcoatRoughness": 0.31,
+          "envMapIntensity": 0.62,
+          "condition": 86
+        },
+        {
+          "name": "精良",
+          "roughness": 0.82,
+          "clearcoat": 0,
+          "clearcoatRoughness": 0.21499999999999997,
+          "envMapIntensity": 0.62,
+          "condition": 90
+        },
+        {
+          "name": "上佳",
+          "roughness": 0.8,
+          "clearcoat": 0,
+          "clearcoatRoughness": 0.12,
+          "envMapIntensity": 0.62,
+          "condition": 94
+        }
+      ]
+    }
+  ],
+  "detailFiveTiers": true,
+  "numericLabelsAbsent": true,
+  "errors": []
+}

@@ -1,0 +1,11 @@
+tools-fragments-collected
+tools-locked
+watergun-contact
+two-finger-clean-cancel
+tools-unlocked
+tools-owned
+friend-public-sample
+friend-private-sample
+friend-self-private
+friend-self-public
+friend-self-closed

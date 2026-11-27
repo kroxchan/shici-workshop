@@ -1,0 +1,69 @@
+{
+  "description": "拾瓷工坊原布局首页验证场景",
+  "compileType": "game",
+  "appid": "wxfc0fd783a299d869",
+  "projectname": "shici-original-home",
+  "miniprogramRoot": "./",
+  "setting": {
+    "es6": true,
+    "minified": false,
+    "urlCheck": false,
+    "minifyWXML": true
+  },
+  "packOptions": {
+    "ignore": [
+      {
+        "type": "folder",
+        "value": "tools"
+      },
+      {
+        "type": "folder",
+        "value": "src"
+      },
+      {
+        "type": "folder",
+        "value": "tests"
+      },
+      {
+        "type": "folder",
+        "value": "validation"
+      },
+      {
+        "type": "folder",
+        "value": "reference"
+      },
+      {
+        "type": "folder",
+        "value": "node_modules"
+      },
+      {
+        "type": "file",
+        "value": "index.html"
+      },
+      {
+        "type": "file",
+        "value": "package.json"
+      },
+      {
+        "type": "file",
+        "value": "package-lock.json"
+      },
+      {
+        "type": "file",
+        "value": "validation.json"
+      },
+      {
+        "type": "file",
+        "value": "native-validation.json"
+      },
+      {
+        "type": "file",
+        "value": "README.md"
+      },
+      {
+        "type": "file",
+        "value": "验证结果.md"
+      }
+    ]
+  }
+}

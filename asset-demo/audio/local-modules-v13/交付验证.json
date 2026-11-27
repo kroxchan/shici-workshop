@@ -1,0 +1,1522 @@
+{
+  "version": 13,
+  "logicalAssets": 47,
+  "wavFiles": 46,
+  "changedWavFiles": 5,
+  "unchangedLogicalAssets": 42,
+  "combinations": 25,
+  "dryClips": 80,
+  "musicDefault": "off",
+  "conditionHasPitchedLayer": true,
+  "conditionNoiseLayer": false,
+  "conditionGain": 0.11,
+  "conditionCueAt": 0.84,
+  "conditionResolutionAt": 0.52,
+  "largestMixPeakDbFS": -13.74,
+  "largestWithMusicPeakDbFS": -13.58,
+  "passed": true,
+  "checks": {
+    "offline-report": {
+      "offlinePlayback": true,
+      "assets": [
+        {
+          "name": "clean",
+          "duration": 1.6,
+          "channels": 1,
+          "peak": 0.443206787109375,
+          "rms": 0.06933485412653734,
+          "jump": 0,
+          "maxDifference": 0.164398193359375
+        },
+        {
+          "name": "fill",
+          "duration": 1.6,
+          "channels": 1,
+          "peak": 0.2931913137435913,
+          "rms": 0.061794869318500985,
+          "jump": 0,
+          "maxDifference": 0.09033203125
+        },
+        {
+          "name": "scrape",
+          "duration": 1.6,
+          "channels": 1,
+          "peak": 0.316995769739151,
+          "rms": 0.06933498002286978,
+          "jump": 0,
+          "maxDifference": 0.1847858875989914
+        },
+        {
+          "name": "polish",
+          "duration": 1.6,
+          "channels": 1,
+          "peak": 0.25140380859375,
+          "rms": 0.06179478560920356,
+          "jump": 0,
+          "maxDifference": 0.0469970703125
+        },
+        {
+          "name": "click",
+          "duration": 0.07501133786848073,
+          "channels": 1,
+          "peak": 0.302154541015625,
+          "rms": 0.050566860371409124,
+          "jump": 0,
+          "maxDifference": 0.10443115234375
+        },
+        {
+          "name": "page",
+          "duration": 0.4,
+          "channels": 1,
+          "peak": 0.55999755859375,
+          "rms": 0.09839853604723652,
+          "jump": 0,
+          "maxDifference": 0.15283203125
+        },
+        {
+          "name": "pickup",
+          "duration": 0.19002267573696144,
+          "channels": 1,
+          "peak": 0.491912841796875,
+          "rms": 0.08014278222070965,
+          "jump": 0,
+          "maxDifference": 0.24857006967067719
+        },
+        {
+          "name": "handoff",
+          "duration": 0.32997732426303855,
+          "channels": 1,
+          "peak": 0.55999755859375,
+          "rms": 0.11647841061716678,
+          "jump": 0,
+          "maxDifference": 0.11572619527578354
+        },
+        {
+          "name": "snap",
+          "duration": 0.12997732426303854,
+          "channels": 1,
+          "peak": 0.5600146651268005,
+          "rms": 0.07935519884985892,
+          "jump": 0,
+          "maxDifference": 0.22555884718894958
+        },
+        {
+          "name": "cleanDone",
+          "duration": 0.26,
+          "channels": 1,
+          "peak": 0.43701171875,
+          "rms": 0.08928422980856403,
+          "jump": 0,
+          "maxDifference": 0.21759696770459414
+        },
+        {
+          "name": "stage",
+          "duration": 0.78,
+          "channels": 2,
+          "peak": 0.49990373849868774,
+          "rms": 0.09243493885972348,
+          "jump": 2.774468654820339e-08,
+          "maxDifference": 0.09058352303691208
+        },
+        {
+          "name": "record",
+          "duration": 0.4899773242630385,
+          "channels": 1,
+          "peak": 0.5600146651268005,
+          "rms": 0.07897706594811321,
+          "jump": 0,
+          "maxDifference": 0.18539994582533836
+        },
+        {
+          "name": "coin",
+          "duration": 0.34997732426303857,
+          "channels": 1,
+          "peak": 0.55999755859375,
+          "rms": 0.07293587691741031,
+          "jump": 0,
+          "maxDifference": 0.3137904107570648
+        },
+        {
+          "name": "bid",
+          "duration": 0.22,
+          "channels": 1,
+          "peak": 0.55999755859375,
+          "rms": 0.06353982441470978,
+          "jump": 0,
+          "maxDifference": 0.4167836159467697
+        },
+        {
+          "name": "gavel",
+          "duration": 0.31002267573696146,
+          "channels": 1,
+          "peak": 0.6400036811828613,
+          "rms": 0.10000034133911709,
+          "jump": 0,
+          "maxDifference": 0.08984375
+        },
+        {
+          "name": "unsold",
+          "duration": 0.47002267573696144,
+          "channels": 1,
+          "peak": 0.5600146651268005,
+          "rms": 0.08916268433418449,
+          "jump": 0,
+          "maxDifference": 0.10455641150474548
+        },
+        {
+          "name": "complete",
+          "duration": 2.1499773242630384,
+          "channels": 2,
+          "peak": 0.6131056547164917,
+          "rms": 0.11999195372325568,
+          "jump": 8.550087216008251e-08,
+          "maxDifference": 0.07743871212005615
+        },
+        {
+          "name": "reward",
+          "duration": 0.5699773242630386,
+          "channels": 1,
+          "peak": 0.55999755859375,
+          "rms": 0.09899526811417914,
+          "jump": 0,
+          "maxDifference": 0.205474853515625
+        },
+        {
+          "name": "bgm",
+          "duration": 46.829251700680274,
+          "channels": 2,
+          "peak": 0.5426346659660339,
+          "rms": 0.10499784407261739,
+          "jump": 0.0012686345726251602,
+          "maxDifference": 0.1306722406297922
+        },
+        {
+          "name": "bgm_market",
+          "duration": 35.55555555555556,
+          "channels": 2,
+          "peak": 0.7228918671607971,
+          "rms": 0.09994115104693269,
+          "jump": 0.0026850923895835876,
+          "maxDifference": 0.30951379239559174
+        },
+        {
+          "name": "bgm_collection",
+          "duration": 56.84208616780045,
+          "channels": 2,
+          "peak": 0.5513995289802551,
+          "rms": 0.1049962542883892,
+          "jump": 0.009425627999007702,
+          "maxDifference": 0.16938087344169617
+        },
+        {
+          "name": "bgm_auction",
+          "duration": 49.655147392290246,
+          "channels": 2,
+          "peak": 0.719905436038971,
+          "rms": 0.10214317896173616,
+          "jump": 0.0018710526637732983,
+          "maxDifference": 0.17921480536460876
+        },
+        {
+          "name": "bgm_market_m1",
+          "duration": 41.73909297052154,
+          "channels": 2,
+          "peak": 0.6634999513626099,
+          "rms": 0.10499953497945332,
+          "jump": 0.0002596154808998108,
+          "maxDifference": 0.20447930693626404
+        },
+        {
+          "name": "bgm_market_m2",
+          "duration": 34.285714285714285,
+          "channels": 2,
+          "peak": 0.5666781663894653,
+          "rms": 0.10499665544605292,
+          "jump": 0.0012227492406964302,
+          "maxDifference": 0.19679222255945206
+        },
+        {
+          "name": "bgm_market_m3",
+          "duration": 49.090884353741494,
+          "channels": 2,
+          "peak": 0.6357734203338623,
+          "rms": 0.10487444598043084,
+          "jump": 0.009970685467123985,
+          "maxDifference": 0.5676840245723724
+        },
+        {
+          "name": "bgm_market_m4",
+          "duration": 45.71424036281179,
+          "channels": 2,
+          "peak": 0.7199680805206299,
+          "rms": 0.07859067908687306,
+          "jump": 0.0030476837418973446,
+          "maxDifference": 0.2350102700293064
+        },
+        {
+          "name": "watergun",
+          "duration": 1.6,
+          "channels": 1,
+          "peak": 0.5842015743255615,
+          "rms": 0.1348247206015786,
+          "jump": 0.00013543630757339997,
+          "maxDifference": 0.257534459233284
+        },
+        {
+          "name": "gluepen",
+          "duration": 1.6,
+          "channels": 1,
+          "peak": 0.5812996625900269,
+          "rms": 0.12115550371917824,
+          "jump": 0.0001575061378389364,
+          "maxDifference": 0.1222713515162468
+        },
+        {
+          "name": "scraper",
+          "duration": 1.6,
+          "channels": 1,
+          "peak": 0.583062469959259,
+          "rms": 0.10174671047833429,
+          "jump": 6.647987402175204e-05,
+          "maxDifference": 0.25715906359255314
+        },
+        {
+          "name": "polishcloth",
+          "duration": 1.6,
+          "channels": 1,
+          "peak": 0.5775693655014038,
+          "rms": 0.12207707927147149,
+          "jump": 0.00023431967105125295,
+          "maxDifference": 0.09842179715633392
+        },
+        {
+          "name": "equip_watergun",
+          "duration": 0.22,
+          "channels": 1,
+          "peak": 0.5438010692596436,
+          "rms": 0.10000318552606464,
+          "jump": 5.0894261221401393e-05,
+          "maxDifference": 0.04900145344436169
+        },
+        {
+          "name": "equip_gluepen",
+          "duration": 0.16,
+          "channels": 1,
+          "peak": 0.4914416968822479,
+          "rms": 0.0999942581859026,
+          "jump": 1.353897459921427e-06,
+          "maxDifference": 0.13408091850578785
+        },
+        {
+          "name": "equip_scraper",
+          "duration": 0.24997732426303854,
+          "channels": 1,
+          "peak": 0.5769104957580566,
+          "rms": 0.10877945050070553,
+          "jump": 0,
+          "maxDifference": 0.2667354568839073
+        },
+        {
+          "name": "equip_polishcloth",
+          "duration": 0.3,
+          "channels": 1,
+          "peak": 0.5798981785774231,
+          "rms": 0.11570691878200937,
+          "jump": 0,
+          "maxDifference": 0.11579569056630135
+        },
+        {
+          "name": "cabinet_open",
+          "duration": 0.5499773242630386,
+          "channels": 1,
+          "peak": 0.45514529943466187,
+          "rms": 0.09999941669428948,
+          "jump": 0,
+          "maxDifference": 0.09338390082120895
+        },
+        {
+          "name": "theme_apply",
+          "duration": 0.5499773242630386,
+          "channels": 1,
+          "peak": 0.5759620070457458,
+          "rms": 0.10461289120974175,
+          "jump": 1.7643604223849252e-05,
+          "maxDifference": 0.17569801211357117
+        },
+        {
+          "name": "album_open",
+          "duration": 0.42,
+          "channels": 1,
+          "peak": 0.5786511301994324,
+          "rms": 0.10500805794502395,
+          "jump": 0,
+          "maxDifference": 0.19143569376319647
+        },
+        {
+          "name": "finish_g1",
+          "duration": 2.1499773242630384,
+          "channels": 2,
+          "peak": 0.6131056547164917,
+          "rms": 0.11999195372325568,
+          "jump": 8.550087216008251e-08,
+          "maxDifference": 0.07743871212005615
+        },
+        {
+          "name": "finish_g2",
+          "duration": 2.2499773242630385,
+          "channels": 2,
+          "peak": 0.3208954930305481,
+          "rms": 0.11999989610057032,
+          "jump": 0.0002203132025897503,
+          "maxDifference": 0.09593716077506542
+        },
+        {
+          "name": "finish_g3",
+          "duration": 2.2,
+          "channels": 2,
+          "peak": 0.3464200794696808,
+          "rms": 0.12000092646017035,
+          "jump": 7.492184522561729e-05,
+          "maxDifference": 0.11480692587792873
+        },
+        {
+          "name": "finish_g4",
+          "duration": 2.2499773242630385,
+          "channels": 2,
+          "peak": 0.3438321053981781,
+          "rms": 0.12000175296976702,
+          "jump": 0.0002821878297254443,
+          "maxDifference": 0.10928058251738548
+        },
+        {
+          "name": "finish_g5",
+          "duration": 2.3,
+          "channels": 2,
+          "peak": 0.6095395684242249,
+          "rms": 0.11999938169769635,
+          "jump": 5.689266254194081e-05,
+          "maxDifference": 0.14861277677118778
+        },
+        {
+          "name": "condition_worn",
+          "duration": 1.5499773242630386,
+          "channels": 2,
+          "peak": 0.5329169631004333,
+          "rms": 0.10000253008899937,
+          "jump": 0.0001146834110841155,
+          "maxDifference": 0.1063385158777237
+        },
+        {
+          "name": "condition_ordinary",
+          "duration": 1.5499773242630386,
+          "channels": 2,
+          "peak": 0.4719673693180084,
+          "rms": 0.10000204264414997,
+          "jump": 0,
+          "maxDifference": 0.0775613933801651
+        },
+        {
+          "name": "condition_good",
+          "duration": 1.5499773242630386,
+          "channels": 2,
+          "peak": 0.4796036183834076,
+          "rms": 0.10000274636694247,
+          "jump": 0.00016800587764009833,
+          "maxDifference": 0.05955860763788223
+        },
+        {
+          "name": "condition_fine",
+          "duration": 1.5499773242630386,
+          "channels": 2,
+          "peak": 0.4588864743709564,
+          "rms": 0.09999981491476226,
+          "jump": 1.7839887732407078e-05,
+          "maxDifference": 0.09880687296390533
+        },
+        {
+          "name": "condition_excellent",
+          "duration": 1.5499773242630386,
+          "channels": 2,
+          "peak": 0.4966280162334442,
+          "rms": 0.10000077948290724,
+          "jump": 5.296958261169493e-05,
+          "maxDifference": 0.08471894188551232
+        }
+      ],
+      "layoutUnchanged": true,
+      "rectangles": {
+        "app": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        },
+        "scene-frame": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        },
+        "stage": {
+          "x": 109.16815185546875,
+          "y": 362.94940185546875,
+          "width": 193.9136962890625,
+          "height": 193.9136962890625
+        },
+        "primary": {
+          "x": 70.078125,
+          "y": 637.734375,
+          "width": 259.71875,
+          "height": 92.40625
+        },
+        "cabinet": {
+          "x": 13.1875,
+          "y": 292.46875,
+          "width": 87.390625,
+          "height": 33.40625
+        },
+        "market": {
+          "x": 279.5,
+          "y": 290.390625,
+          "width": 99.765625,
+          "height": 35.046875
+        },
+        "wallet": {
+          "x": 9.0625,
+          "y": 55.265625,
+          "width": 102.234375,
+          "height": 39.59375
+        },
+        "settings": {
+          "x": 335.578125,
+          "y": 54.859375,
+          "width": 49.46875,
+          "height": 48.265625
+        }
+      }
+    },
+    "feedback-audition-v13-report": {
+      "decoded": [
+        {
+          "key": "grade_1",
+          "duration": 3.1
+        },
+        {
+          "key": "grade_2",
+          "duration": 3.1
+        },
+        {
+          "key": "grade_3",
+          "duration": 3.1
+        },
+        {
+          "key": "grade_4",
+          "duration": 3.1
+        },
+        {
+          "key": "grade_5",
+          "duration": 3.1
+        },
+        {
+          "key": "condition_worn",
+          "duration": 2.3
+        },
+        {
+          "key": "condition_ordinary",
+          "duration": 2.3
+        },
+        {
+          "key": "condition_good",
+          "duration": 2.3
+        },
+        {
+          "key": "condition_fine",
+          "duration": 2.3
+        },
+        {
+          "key": "condition_excellent",
+          "duration": 2.3
+        },
+        {
+          "key": "compare_grades",
+          "duration": 16
+        },
+        {
+          "key": "compare_conditions",
+          "duration": 10.5
+        },
+        {
+          "key": "compare_top_solo",
+          "duration": 7
+        },
+        {
+          "key": "compare_top_good",
+          "duration": 7
+        },
+        {
+          "key": "compare_top_excellent",
+          "duration": 7
+        },
+        {
+          "key": "compare_all_good",
+          "duration": 18
+        },
+        {
+          "key": "previous_grade_2",
+          "duration": 3.1
+        },
+        {
+          "key": "previous_g2_good",
+          "duration": 3.5
+        },
+        {
+          "key": "previous_grade_4",
+          "duration": 3.1
+        },
+        {
+          "key": "previous_g4_good",
+          "duration": 3.5
+        },
+        {
+          "key": "previous_grade_5",
+          "duration": 3.1
+        },
+        {
+          "key": "previous_g5_good",
+          "duration": 3.5
+        },
+        {
+          "key": "compare_feedback_all_solo",
+          "duration": 16
+        },
+        {
+          "key": "compare_feedback_all_good",
+          "duration": 18
+        },
+        {
+          "key": "compare_grade4_before_after",
+          "duration": 7
+        },
+        {
+          "key": "compare_grade5_before_after",
+          "duration": 7
+        },
+        {
+          "key": "g1_worn",
+          "duration": 3.5
+        },
+        {
+          "key": "g1_ordinary",
+          "duration": 3.5
+        },
+        {
+          "key": "g1_good",
+          "duration": 3.5
+        },
+        {
+          "key": "g1_fine",
+          "duration": 3.5
+        },
+        {
+          "key": "g1_excellent",
+          "duration": 3.5
+        },
+        {
+          "key": "g2_worn",
+          "duration": 3.5
+        },
+        {
+          "key": "g2_ordinary",
+          "duration": 3.5
+        },
+        {
+          "key": "g2_good",
+          "duration": 3.5
+        },
+        {
+          "key": "g2_fine",
+          "duration": 3.5
+        },
+        {
+          "key": "g2_excellent",
+          "duration": 3.5
+        },
+        {
+          "key": "g3_worn",
+          "duration": 3.5
+        },
+        {
+          "key": "g3_ordinary",
+          "duration": 3.5
+        },
+        {
+          "key": "g3_good",
+          "duration": 3.5
+        },
+        {
+          "key": "g3_fine",
+          "duration": 3.5
+        },
+        {
+          "key": "g3_excellent",
+          "duration": 3.5
+        },
+        {
+          "key": "g4_worn",
+          "duration": 3.5
+        },
+        {
+          "key": "g4_ordinary",
+          "duration": 3.5
+        },
+        {
+          "key": "g4_good",
+          "duration": 3.5
+        },
+        {
+          "key": "g4_fine",
+          "duration": 3.5
+        },
+        {
+          "key": "g4_excellent",
+          "duration": 3.5
+        },
+        {
+          "key": "g5_worn",
+          "duration": 3.5
+        },
+        {
+          "key": "g5_ordinary",
+          "duration": 3.5
+        },
+        {
+          "key": "g5_good",
+          "duration": 3.5
+        },
+        {
+          "key": "g5_fine",
+          "duration": 3.5
+        },
+        {
+          "key": "g5_excellent",
+          "duration": 3.5
+        },
+        {
+          "key": "unknown",
+          "duration": 3.5
+        },
+        {
+          "key": "reduced",
+          "duration": 3.5
+        },
+        {
+          "key": "clean",
+          "duration": 3.4
+        },
+        {
+          "key": "watergun",
+          "duration": 3.4
+        },
+        {
+          "key": "fill",
+          "duration": 3.4
+        },
+        {
+          "key": "gluepen",
+          "duration": 3.4
+        },
+        {
+          "key": "scrape",
+          "duration": 3.4
+        },
+        {
+          "key": "scraper",
+          "duration": 3.4
+        },
+        {
+          "key": "polish",
+          "duration": 3.4
+        },
+        {
+          "key": "polishcloth",
+          "duration": 3.4
+        },
+        {
+          "key": "flow",
+          "duration": 32
+        },
+        {
+          "key": "condition_before_after_worn",
+          "duration": 4.6
+        },
+        {
+          "key": "condition_before_after_ordinary",
+          "duration": 4.6
+        },
+        {
+          "key": "condition_before_after_good",
+          "duration": 4.6
+        },
+        {
+          "key": "condition_before_after_fine",
+          "duration": 4.6
+        },
+        {
+          "key": "condition_before_after_excellent",
+          "duration": 4.6
+        },
+        {
+          "key": "compare_old_new_g5_good",
+          "duration": 7
+        },
+        {
+          "key": "conditions_on_grade_1",
+          "duration": 18
+        },
+        {
+          "key": "conditions_on_grade_5",
+          "duration": 18
+        },
+        {
+          "key": "melody_balance_1_good",
+          "duration": 10.4
+        },
+        {
+          "key": "melody_balance_1_excellent",
+          "duration": 10.4
+        },
+        {
+          "key": "melody_balance_2_good",
+          "duration": 10.4
+        },
+        {
+          "key": "melody_balance_2_excellent",
+          "duration": 10.4
+        },
+        {
+          "key": "melody_balance_3_good",
+          "duration": 10.4
+        },
+        {
+          "key": "melody_balance_3_excellent",
+          "duration": 10.4
+        },
+        {
+          "key": "melody_balance_4_good",
+          "duration": 10.4
+        },
+        {
+          "key": "melody_balance_4_excellent",
+          "duration": 10.4
+        },
+        {
+          "key": "melody_balance_5_good",
+          "duration": 10.4
+        },
+        {
+          "key": "melody_balance_5_excellent",
+          "duration": 10.4
+        }
+      ],
+      "pureDefault": true,
+      "toggleDoesNotStopEffects": true,
+      "endedStopsMusic": true,
+      "combos": [
+        {
+          "grade": 1,
+          "condition": 80,
+          "names": [
+            "cabinet_open",
+            "finish_g1",
+            "condition_worn"
+          ],
+          "relative": [
+            0,
+            0.06,
+            0.72
+          ]
+        },
+        {
+          "grade": 1,
+          "condition": 83,
+          "names": [
+            "cabinet_open",
+            "finish_g1",
+            "condition_ordinary"
+          ],
+          "relative": [
+            0,
+            0.06,
+            0.72
+          ]
+        },
+        {
+          "grade": 1,
+          "condition": 87,
+          "names": [
+            "cabinet_open",
+            "finish_g1",
+            "condition_good"
+          ],
+          "relative": [
+            0,
+            0.06,
+            0.72
+          ]
+        },
+        {
+          "grade": 1,
+          "condition": 91,
+          "names": [
+            "cabinet_open",
+            "finish_g1",
+            "condition_fine"
+          ],
+          "relative": [
+            0,
+            0.06,
+            0.72
+          ]
+        },
+        {
+          "grade": 1,
+          "condition": 96,
+          "names": [
+            "cabinet_open",
+            "finish_g1",
+            "condition_excellent"
+          ],
+          "relative": [
+            0,
+            0.06,
+            0.72
+          ]
+        },
+        {
+          "grade": 2,
+          "condition": 80,
+          "names": [
+            "cabinet_open",
+            "finish_g2",
+            "condition_worn"
+          ],
+          "relative": [
+            0,
+            0.06,
+            0.72
+          ]
+        },
+        {
+          "grade": 2,
+          "condition": 83,
+          "names": [
+            "cabinet_open",
+            "finish_g2",
+            "condition_ordinary"
+          ],
+          "relative": [
+            0,
+            0.06,
+            0.72
+          ]
+        },
+        {
+          "grade": 2,
+          "condition": 87,
+          "names": [
+            "cabinet_open",
+            "finish_g2",
+            "condition_good"
+          ],
+          "relative": [
+            0,
+            0.06,
+            0.72
+          ]
+        },
+        {
+          "grade": 2,
+          "condition": 91,
+          "names": [
+            "cabinet_open",
+            "finish_g2",
+            "condition_fine"
+          ],
+          "relative": [
+            0,
+            0.06,
+            0.72
+          ]
+        },
+        {
+          "grade": 2,
+          "condition": 96,
+          "names": [
+            "cabinet_open",
+            "finish_g2",
+            "condition_excellent"
+          ],
+          "relative": [
+            0,
+            0.06,
+            0.72
+          ]
+        },
+        {
+          "grade": 3,
+          "condition": 80,
+          "names": [
+            "cabinet_open",
+            "finish_g3",
+            "condition_worn"
+          ],
+          "relative": [
+            0,
+            0.06,
+            0.72
+          ]
+        },
+        {
+          "grade": 3,
+          "condition": 83,
+          "names": [
+            "cabinet_open",
+            "finish_g3",
+            "condition_ordinary"
+          ],
+          "relative": [
+            0,
+            0.06,
+            0.72
+          ]
+        },
+        {
+          "grade": 3,
+          "condition": 87,
+          "names": [
+            "cabinet_open",
+            "finish_g3",
+            "condition_good"
+          ],
+          "relative": [
+            0,
+            0.06,
+            0.72
+          ]
+        },
+        {
+          "grade": 3,
+          "condition": 91,
+          "names": [
+            "cabinet_open",
+            "finish_g3",
+            "condition_fine"
+          ],
+          "relative": [
+            0,
+            0.06,
+            0.72
+          ]
+        },
+        {
+          "grade": 3,
+          "condition": 96,
+          "names": [
+            "cabinet_open",
+            "finish_g3",
+            "condition_excellent"
+          ],
+          "relative": [
+            0,
+            0.06,
+            0.72
+          ]
+        },
+        {
+          "grade": 4,
+          "condition": 80,
+          "names": [
+            "cabinet_open",
+            "finish_g4",
+            "condition_worn"
+          ],
+          "relative": [
+            0,
+            0.06,
+            0.72
+          ]
+        },
+        {
+          "grade": 4,
+          "condition": 83,
+          "names": [
+            "cabinet_open",
+            "finish_g4",
+            "condition_ordinary"
+          ],
+          "relative": [
+            0,
+            0.06,
+            0.72
+          ]
+        },
+        {
+          "grade": 4,
+          "condition": 87,
+          "names": [
+            "cabinet_open",
+            "finish_g4",
+            "condition_good"
+          ],
+          "relative": [
+            0,
+            0.06,
+            0.72
+          ]
+        },
+        {
+          "grade": 4,
+          "condition": 91,
+          "names": [
+            "cabinet_open",
+            "finish_g4",
+            "condition_fine"
+          ],
+          "relative": [
+            0,
+            0.06,
+            0.72
+          ]
+        },
+        {
+          "grade": 4,
+          "condition": 96,
+          "names": [
+            "cabinet_open",
+            "finish_g4",
+            "condition_excellent"
+          ],
+          "relative": [
+            0,
+            0.06,
+            0.72
+          ]
+        },
+        {
+          "grade": 5,
+          "condition": 80,
+          "names": [
+            "cabinet_open",
+            "finish_g5",
+            "condition_worn"
+          ],
+          "relative": [
+            0,
+            0.06,
+            0.72
+          ]
+        },
+        {
+          "grade": 5,
+          "condition": 83,
+          "names": [
+            "cabinet_open",
+            "finish_g5",
+            "condition_ordinary"
+          ],
+          "relative": [
+            0,
+            0.06,
+            0.72
+          ]
+        },
+        {
+          "grade": 5,
+          "condition": 87,
+          "names": [
+            "cabinet_open",
+            "finish_g5",
+            "condition_good"
+          ],
+          "relative": [
+            0,
+            0.06,
+            0.72
+          ]
+        },
+        {
+          "grade": 5,
+          "condition": 91,
+          "names": [
+            "cabinet_open",
+            "finish_g5",
+            "condition_fine"
+          ],
+          "relative": [
+            0,
+            0.06,
+            0.72
+          ]
+        },
+        {
+          "grade": 5,
+          "condition": 96,
+          "names": [
+            "cabinet_open",
+            "finish_g5",
+            "condition_excellent"
+          ],
+          "relative": [
+            0,
+            0.06,
+            0.72
+          ]
+        }
+      ],
+      "passed": true,
+      "errors": []
+    },
+    "feedback-replay-v13-report": {
+      "passed": true,
+      "ledgerUnchanged": true,
+      "muteCancel": true,
+      "exitCancel": true,
+      "errors": [],
+      "audio": {
+        "supported": true,
+        "state": "running",
+        "active": true,
+        "unlocked": true,
+        "preferences": {
+          "music": true,
+          "sound": true,
+          "musicVolume": 0.3,
+          "effectsVolume": 0.7
+        },
+        "musicPlaying": true,
+        "musicStarts": 1,
+        "scene": "workshop",
+        "musicTrack": "bgm",
+        "musicVoices": 1,
+        "musicOffset": 0,
+        "frictionActive": false,
+        "frictionKind": "",
+        "frictionLevel": 0,
+        "frictionFrequency": 0,
+        "voices": 0,
+        "revealActive": false,
+        "revealVoices": 0,
+        "decoded": 15,
+        "played": {
+          "page": 2,
+          "record": 1,
+          "cabinet_open": 3,
+          "finish_g5": 3,
+          "condition_worn": 3,
+          "click": 3
+        },
+        "recent": [
+          {
+            "name": "page",
+            "at": 12.453333333333333
+          },
+          {
+            "name": "record",
+            "at": 15.914666666666667
+          },
+          {
+            "name": "cabinet_open",
+            "at": 16.189333333333334
+          },
+          {
+            "name": "finish_g5",
+            "at": 16.249333333333333
+          },
+          {
+            "name": "condition_worn",
+            "at": 16.909333333333333
+          },
+          {
+            "name": "click",
+            "at": 16.096
+          },
+          {
+            "name": "click",
+            "at": 16.666666666666668
+          },
+          {
+            "name": "cabinet_open",
+            "at": 16.78666666666667
+          },
+          {
+            "name": "finish_g5",
+            "at": 16.846666666666668
+          },
+          {
+            "name": "condition_worn",
+            "at": 17.506666666666668
+          },
+          {
+            "name": "click",
+            "at": 17.866666666666667
+          },
+          {
+            "name": "cabinet_open",
+            "at": 17.986666666666668
+          },
+          {
+            "name": "finish_g5",
+            "at": 18.046666666666667
+          },
+          {
+            "name": "condition_worn",
+            "at": 18.706666666666667
+          },
+          {
+            "name": "page",
+            "at": 18.138666666666666
+          }
+        ],
+        "lastError": ""
+      }
+    }
+  },
+  "signals": [
+    {
+      "id": "clean",
+      "sha256": "e91bc09aa4f41bf8337d7e0ad70c5d2270b631f5ccb4836036ce313b910e0ada",
+      "peak": 0.443207
+    },
+    {
+      "id": "fill",
+      "sha256": "4ba54a48f9e29f941ca34d8ab06252b8a1de48306ed87ac5ac3df29e38c3ef86",
+      "peak": 0.293182
+    },
+    {
+      "id": "scrape",
+      "sha256": "a08f71d06bac715378131983473136b13e2b69631605b52b61e00054ab4a2181",
+      "peak": 0.316986
+    },
+    {
+      "id": "polish",
+      "sha256": "2c246ab094a13828f43b53c256d8bf8e8f10efaf41a55e233043dcb746eff4c1",
+      "peak": 0.251404
+    },
+    {
+      "id": "click",
+      "sha256": "1db9231c4b99b0541ae855343547d68d55451549797eaea74bb8b96028325fce",
+      "peak": 0.302155
+    },
+    {
+      "id": "page",
+      "sha256": "8549a99c639ca260577fb7d30636b59a3c3b8c059406c2301560c852ae93d767",
+      "peak": 0.559998
+    },
+    {
+      "id": "pickup",
+      "sha256": "bf9d9b87cdb76848d2e3a1833d7ce7cd497d3d50ce23ee8ec3337d98b432648c",
+      "peak": 0.491913
+    },
+    {
+      "id": "handoff",
+      "sha256": "3e2ca4b37a9772ec05e851d4539d71303faa881ea8e3a900e99c24ed4f6abe6e",
+      "peak": 0.559998
+    },
+    {
+      "id": "snap",
+      "sha256": "9c21f3a357b93ad347c7960f904d2919e61cc961aa5f6c80be30fa2c45140edf",
+      "peak": 0.559998
+    },
+    {
+      "id": "cleanDone",
+      "sha256": "a46b861e98c2baf2c803cc4f7d4130ab0f11027242474727e6fefc6322dfa79f",
+      "peak": 0.437012
+    },
+    {
+      "id": "stage",
+      "sha256": "4ce59156153dbdb5732e34e05af64ad3109ecd7f3fd1f329457da7697e3692ce",
+      "peak": 0.499969
+    },
+    {
+      "id": "record",
+      "sha256": "bd637efc838f95abe83ab1e36d81a8dbe0e994ef7866b23f487f33c58cb00094",
+      "peak": 0.559998
+    },
+    {
+      "id": "coin",
+      "sha256": "5ec472ffb668fd7aeb86c1a473fb85ccab2ffff4212154bc153e903fe2c12c9e",
+      "peak": 0.559998
+    },
+    {
+      "id": "bid",
+      "sha256": "741079f98dab66d8623e76974275184a58d597934ca6ca6f75a548aabb5989da",
+      "peak": 0.559998
+    },
+    {
+      "id": "gavel",
+      "sha256": "d5efcfe0346f6d9f082d4d587c03287f95f95c8dddf18d52fa09a93e9d6bcba8",
+      "peak": 0.639984
+    },
+    {
+      "id": "unsold",
+      "sha256": "36ab9708004866d498038bba64e4b30e1178fb8e184b5588cfca179a56f44538",
+      "peak": 0.559998
+    },
+    {
+      "id": "complete",
+      "sha256": "6fe08ba4ad37305fe589139180bc5b05b48b1a78afa8015854828de1703b390a",
+      "peak": 0.613312
+    },
+    {
+      "id": "reward",
+      "sha256": "ed18cfe26f10373d8da728bd81c510162298b8528dd910497b261d2bb3d3e546",
+      "peak": 0.559998
+    },
+    {
+      "id": "bgm",
+      "sha256": "9c244a0bbb1602c3a5d2be002428e017a05b74b73703d52d5f87999c5579dfc1",
+      "peak": 0.542969
+    },
+    {
+      "id": "bgm_market",
+      "sha256": "85a03546b34ded39d3cec8d30603334f6f633efd9a87620a8aae7143ea582d3f",
+      "peak": 0.719971
+    },
+    {
+      "id": "bgm_collection",
+      "sha256": "47e44ba0a879f52756ebce48ca57bebc18f81f7b59933fbe10c38df1b0f6476d",
+      "peak": 0.552948
+    },
+    {
+      "id": "bgm_auction",
+      "sha256": "753818e5466bb64425eb9b2c8e980ba7050e50ea36adac054ff567444c9ee9e1",
+      "peak": 0.719971
+    },
+    {
+      "id": "bgm_market_m1",
+      "sha256": "5c7bf02048b536d2af5b940b8252e7d8737bbcd8e2160c3e76b3c5aed9872bcf",
+      "peak": 0.663757
+    },
+    {
+      "id": "bgm_market_m2",
+      "sha256": "dd72180bf791660435ac95e4c528b8b06dd261ff00b9823ee902051553061069",
+      "peak": 0.568756
+    },
+    {
+      "id": "bgm_market_m3",
+      "sha256": "5dd3f6f0baee2c0614ba641cb28398ef323f38bc4bd3e9806a7630974dfdfc50",
+      "peak": 0.659027
+    },
+    {
+      "id": "bgm_market_m4",
+      "sha256": "a5b10ccdc3eb249fdc6ec9ad406b8c26dc7eb55dea2dd71460320958d9d5a5d4",
+      "peak": 0.719971
+    },
+    {
+      "id": "watergun",
+      "sha256": "f4bd0218ec45fa9451fa727d8fe019a70fac08cd91db2df8e084092bf234f89b",
+      "peak": 0.579987
+    },
+    {
+      "id": "gluepen",
+      "sha256": "f64df6eb04aae08eb4aea34af24d03be7679a674f148a14592ec4618d9dc544a",
+      "peak": 0.579987
+    },
+    {
+      "id": "scraper",
+      "sha256": "d3e25aba754d39d7e1601765080cc5a8b55a3c1072759285e7469f0c101e353a",
+      "peak": 0.579987
+    },
+    {
+      "id": "polishcloth",
+      "sha256": "7e22c21d387265cd8a1cad465e141d8edc0d69b5e4c06b2b91507fd2e17d6bae",
+      "peak": 0.579987
+    },
+    {
+      "id": "equip_watergun",
+      "sha256": "156ab5ea518b0b7f6949040aa5426790dab085eb8fedacc19f5ce4a73958a959",
+      "peak": 0.543915
+    },
+    {
+      "id": "equip_gluepen",
+      "sha256": "6cace8e81aaae26d5f56079fdb228fc67b4c81769f16c6e21aa51ae2bd5d6a8d",
+      "peak": 0.4888
+    },
+    {
+      "id": "equip_scraper",
+      "sha256": "df4eeea7977ef5e192f27164ee1bd82326ea838a504ade4293a94dd90ee82fc8",
+      "peak": 0.579987
+    },
+    {
+      "id": "equip_polishcloth",
+      "sha256": "b5a6f3e8285ba3a067c920c2e87cfc516e094c1bbfd751444639d8a1629e7464",
+      "peak": 0.579987
+    },
+    {
+      "id": "cabinet_open",
+      "sha256": "8891b074141f539e8af799f9cd54d33b76c0ec45199c6c40dfc2c1f47ee37b87",
+      "peak": 0.454559
+    },
+    {
+      "id": "theme_apply",
+      "sha256": "dcc88033b2ea2f50e73660c226d70dbaa76dd21cfa907586d1754c08f9e39a95",
+      "peak": 0.579987
+    },
+    {
+      "id": "album_open",
+      "sha256": "f21fba2cb1c94e737e0aec90dd1e254dd6924100f9e955804bc5bc896cca2085",
+      "peak": 0.579987
+    },
+    {
+      "id": "finish_g1",
+      "sha256": "6fe08ba4ad37305fe589139180bc5b05b48b1a78afa8015854828de1703b390a",
+      "peak": 0.613312
+    },
+    {
+      "id": "finish_g2",
+      "sha256": "545c78bd42f2f2c2d0271f3000ab2ecd26e065a8ce6fef8377deed613685f739",
+      "peak": 0.320923
+    },
+    {
+      "id": "finish_g3",
+      "sha256": "149cc15a2e5319088257cbef09a88f30f79e8aa10a0658e8b9f7845e03bf00cb",
+      "peak": 0.346344
+    },
+    {
+      "id": "finish_g4",
+      "sha256": "3b3a82f29c60c3afe532d7b6f20f076f4af1fe276736ea5aff96575ced09bc80",
+      "peak": 0.343872
+    },
+    {
+      "id": "finish_g5",
+      "sha256": "01fc6687fcef7a8aba68f177c5d3ef137514b021e8f7cf045a6b29461c78fe4f",
+      "peak": 0.608337
+    },
+    {
+      "id": "condition_worn",
+      "sha256": "e5d083a85b4439e161e8eb9d510cabf7df2d08828620ef99584ba56f026e8338",
+      "peak": 0.534637
+    },
+    {
+      "id": "condition_ordinary",
+      "sha256": "070a963f31c6162dcef4e9baa1c2c5b6ec85dd4f9b62ebde3a50860b13755d11",
+      "peak": 0.471741
+    },
+    {
+      "id": "condition_good",
+      "sha256": "8e65ef18bc2d7497f6c1d07ab27454f3365d12a4354cdf4b18043f795e637dcd",
+      "peak": 0.479553
+    },
+    {
+      "id": "condition_fine",
+      "sha256": "f791410720f1d98c26e5dd3fa60729995b3f0e2a226b0f7d06c9e4f5b11d6690",
+      "peak": 0.459534
+    },
+    {
+      "id": "condition_excellent",
+      "sha256": "8921341aba90e07e6f4a1c172081070d9b85703b1299a8d949ba55a8855fc543",
+      "peak": 0.496552
+    }
+  ],
+  "manualListening": "未声称人工耳听；技术验证不能代替审美判断"
+}

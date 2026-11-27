@@ -1,0 +1,291 @@
+{
+  "art": [
+    "workshop-backdrop.jpg",
+    "home-subjects.png",
+    "home-hands.png",
+    "home-table-front.png",
+    "scroll-head.png",
+    "scroll-roller.png",
+    "worktable.jpg",
+    "primary-control.png",
+    "cabinet-control.png",
+    "market-control.png",
+    "wallet-control.png",
+    "settings-control.png",
+    "market-courtyard.jpg",
+    "market-shards-ceramic.png",
+    "market-shards-pottery.png",
+    "market-shards-jade.png",
+    "market-shards-bronze.png",
+    "market-table.png",
+    "npc-0.png",
+    "npc-1.png",
+    "npc-2.png",
+    "npc-3.png",
+    "venue-0.png",
+    "venue-1.png",
+    "venue-2.png",
+    "venue-3.png"
+  ],
+  "variants": {
+    "C001_G1": {
+      "package": "ceramic",
+      "outer": "packages/ceramic/C001_G1_outer.jpg",
+      "inner": "packages/ceramic/C001_G1_inner.jpg",
+      "lid": "packages/ceramic/C001_G1_lid.jpg"
+    },
+    "C001_G2": {
+      "package": "ceramic",
+      "outer": "packages/ceramic/C001_G2_outer.jpg",
+      "inner": "packages/ceramic/C001_G2_inner.jpg",
+      "lid": "packages/ceramic/C001_G2_lid.jpg"
+    },
+    "C001_G3": {
+      "package": "ceramic",
+      "outer": "packages/ceramic/C001_G3_outer.jpg",
+      "inner": "packages/ceramic/C001_G3_inner.jpg",
+      "lid": "packages/ceramic/C001_G3_lid.jpg"
+    },
+    "C002_G1": {
+      "package": "ceramic",
+      "outer": "packages/ceramic/C002_G1_outer.jpg",
+      "inner": "packages/ceramic/C002_G1_inner.jpg",
+      "lid": "packages/ceramic/C002_G1_lid.jpg"
+    },
+    "C002_G2": {
+      "package": "ceramic",
+      "outer": "packages/ceramic/C002_G2_outer.jpg",
+      "inner": "packages/ceramic/C002_G2_inner.jpg",
+      "lid": "packages/ceramic/C002_G2_lid.jpg"
+    },
+    "C002_G3": {
+      "package": "ceramic",
+      "outer": "packages/ceramic/C002_G3_outer.jpg",
+      "inner": "packages/ceramic/C002_G3_inner.jpg",
+      "lid": "packages/ceramic/C002_G3_lid.jpg"
+    },
+    "C003_G1": {
+      "package": "ceramic",
+      "outer": "packages/ceramic/C003_G1_outer.jpg",
+      "inner": "packages/ceramic/C003_G1_inner.jpg",
+      "lid": "packages/ceramic/C003_G1_lid.jpg"
+    },
+    "C003_G2": {
+      "package": "ceramic",
+      "outer": "packages/ceramic/C003_G2_outer.jpg",
+      "inner": "packages/ceramic/C003_G2_inner.jpg",
+      "lid": "packages/ceramic/C003_G2_lid.jpg"
+    },
+    "C003_G3": {
+      "package": "ceramic",
+      "outer": "packages/ceramic/C003_G3_outer.jpg",
+      "inner": "packages/ceramic/C003_G3_inner.jpg",
+      "lid": "packages/ceramic/C003_G3_lid.jpg"
+    },
+    "C004_G2": {
+      "package": "ceramic",
+      "outer": "packages/ceramic/C004_G2_outer.jpg",
+      "inner": "packages/ceramic/C004_G2_inner.jpg",
+      "lid": "packages/ceramic/C004_G2_lid.jpg"
+    },
+    "C004_G3": {
+      "package": "ceramic",
+      "outer": "packages/ceramic/C004_G3_outer.jpg",
+      "inner": "packages/ceramic/C004_G3_inner.jpg",
+      "lid": "packages/ceramic/C004_G3_lid.jpg"
+    },
+    "C004_G4": {
+      "package": "ceramic",
+      "outer": "packages/ceramic/C004_G4_outer.jpg",
+      "inner": "packages/ceramic/C004_G4_inner.jpg",
+      "lid": "packages/ceramic/C004_G4_lid.jpg"
+    },
+    "C005_G2": {
+      "package": "ceramic",
+      "outer": "packages/ceramic/C005_G2_outer.jpg",
+      "inner": "packages/ceramic/C005_G2_inner.jpg",
+      "lid": "packages/ceramic/C005_G2_lid.jpg"
+    },
+    "C005_G3": {
+      "package": "ceramic",
+      "outer": "packages/ceramic/C005_G3_outer.jpg",
+      "inner": "packages/ceramic/C005_G3_inner.jpg",
+      "lid": "packages/ceramic/C005_G3_lid.jpg"
+    },
+    "C005_G4": {
+      "package": "ceramic",
+      "outer": "packages/ceramic/C005_G4_outer.jpg",
+      "inner": "packages/ceramic/C005_G4_inner.jpg",
+      "lid": "packages/ceramic/C005_G4_lid.jpg"
+    },
+    "T001_G2": {
+      "package": "pottery",
+      "outer": "packages/pottery/T001_G2_outer.jpg",
+      "inner": "packages/pottery/T001_G2_inner.jpg",
+      "lid": "packages/pottery/T001_G2_lid.jpg"
+    },
+    "T001_G3": {
+      "package": "pottery",
+      "outer": "packages/pottery/T001_G3_outer.jpg",
+      "inner": "packages/pottery/T001_G3_inner.jpg",
+      "lid": "packages/pottery/T001_G3_lid.jpg"
+    },
+    "T001_G4": {
+      "package": "pottery",
+      "outer": "packages/pottery/T001_G4_outer.jpg",
+      "inner": "packages/pottery/T001_G4_inner.jpg",
+      "lid": "packages/pottery/T001_G4_lid.jpg"
+    },
+    "T002_G2": {
+      "package": "pottery",
+      "outer": "packages/pottery/T002_G2_outer.jpg",
+      "inner": "packages/pottery/T002_G2_inner.jpg",
+      "lid": "packages/pottery/T002_G2_lid.jpg"
+    },
+    "T002_G3": {
+      "package": "pottery",
+      "outer": "packages/pottery/T002_G3_outer.jpg",
+      "inner": "packages/pottery/T002_G3_inner.jpg",
+      "lid": "packages/pottery/T002_G3_lid.jpg"
+    },
+    "T002_G4": {
+      "package": "pottery",
+      "outer": "packages/pottery/T002_G4_outer.jpg",
+      "inner": "packages/pottery/T002_G4_inner.jpg",
+      "lid": "packages/pottery/T002_G4_lid.jpg"
+    },
+    "J001_G2": {
+      "package": "jade",
+      "outer": "packages/jade/J001_G2_outer.jpg",
+      "inner": "packages/jade/J001_G2_inner.jpg",
+      "lid": "packages/jade/J001_G2_lid.jpg"
+    },
+    "J001_G3": {
+      "package": "jade",
+      "outer": "packages/jade/J001_G3_outer.jpg",
+      "inner": "packages/jade/J001_G3_inner.jpg",
+      "lid": "packages/jade/J001_G3_lid.jpg"
+    },
+    "J001_G4": {
+      "package": "jade",
+      "outer": "packages/jade/J001_G4_outer.jpg",
+      "inner": "packages/jade/J001_G4_inner.jpg",
+      "lid": "packages/jade/J001_G4_lid.jpg"
+    },
+    "J002_G3": {
+      "package": "jade",
+      "outer": "packages/jade/J002_G3_outer.jpg",
+      "inner": "packages/jade/J002_G3_inner.jpg",
+      "lid": "packages/jade/J002_G3_lid.jpg"
+    },
+    "J002_G4": {
+      "package": "jade",
+      "outer": "packages/jade/J002_G4_outer.jpg",
+      "inner": "packages/jade/J002_G4_inner.jpg",
+      "lid": "packages/jade/J002_G4_lid.jpg"
+    },
+    "J002_G5": {
+      "package": "jade",
+      "outer": "packages/jade/J002_G5_outer.jpg",
+      "inner": "packages/jade/J002_G5_inner.jpg",
+      "lid": "packages/jade/J002_G5_lid.jpg"
+    },
+    "B001_G2": {
+      "package": "bronze",
+      "outer": "packages/bronze/B001_G2_outer.jpg",
+      "inner": "packages/bronze/B001_G2_inner.jpg",
+      "lid": "packages/bronze/B001_G2_lid.jpg"
+    },
+    "B001_G3": {
+      "package": "bronze",
+      "outer": "packages/bronze/B001_G3_outer.jpg",
+      "inner": "packages/bronze/B001_G3_inner.jpg",
+      "lid": "packages/bronze/B001_G3_lid.jpg"
+    },
+    "B001_G4": {
+      "package": "bronze",
+      "outer": "packages/bronze/B001_G4_outer.jpg",
+      "inner": "packages/bronze/B001_G4_inner.jpg",
+      "lid": "packages/bronze/B001_G4_lid.jpg"
+    },
+    "B002_G2": {
+      "package": "bronze",
+      "outer": "packages/bronze/B002_G2_outer.jpg",
+      "inner": "packages/bronze/B002_G2_inner.jpg",
+      "lid": "packages/bronze/B002_G2_lid.jpg"
+    },
+    "B002_G3": {
+      "package": "bronze",
+      "outer": "packages/bronze/B002_G3_outer.jpg",
+      "inner": "packages/bronze/B002_G3_inner.jpg",
+      "lid": "packages/bronze/B002_G3_lid.jpg"
+    },
+    "B002_G4": {
+      "package": "bronze",
+      "outer": "packages/bronze/B002_G4_outer.jpg",
+      "inner": "packages/bronze/B002_G4_inner.jpg",
+      "lid": "packages/bronze/B002_G4_lid.jpg"
+    },
+    "B003_G4": {
+      "package": "bronze",
+      "outer": "packages/bronze/B003_G4_outer.jpg",
+      "inner": "packages/bronze/B003_G4_inner.jpg",
+      "lid": "packages/bronze/B003_G4_lid.jpg"
+    },
+    "B003_G5": {
+      "package": "bronze",
+      "outer": "packages/bronze/B003_G5_outer.jpg",
+      "inner": "packages/bronze/B003_G5_inner.jpg",
+      "lid": "packages/bronze/B003_G5_lid.jpg"
+    }
+  },
+  "thumbnails": {
+    "C001_G1": "assets/thumb-C001_G1.jpg",
+    "C001_G2": "assets/thumb-C001_G2.jpg",
+    "C001_G3": "assets/thumb-C001_G3.jpg",
+    "C002_G1": "assets/thumb-C002_G1.jpg",
+    "C002_G2": "assets/thumb-C002_G2.jpg",
+    "C002_G3": "assets/thumb-C002_G3.jpg",
+    "C003_G1": "assets/thumb-C003_G1.jpg",
+    "C003_G2": "assets/thumb-C003_G2.jpg",
+    "C003_G3": "assets/thumb-C003_G3.jpg",
+    "C004_G2": "assets/thumb-C004_G2.jpg",
+    "C004_G3": "assets/thumb-C004_G3.jpg",
+    "C004_G4": "assets/thumb-C004_G4.jpg",
+    "C005_G2": "assets/thumb-C005_G2.jpg",
+    "C005_G3": "assets/thumb-C005_G3.jpg",
+    "C005_G4": "assets/thumb-C005_G4.jpg",
+    "T001_G2": "assets/thumb-T001_G2.jpg",
+    "T001_G3": "assets/thumb-T001_G3.jpg",
+    "T001_G4": "assets/thumb-T001_G4.jpg",
+    "T002_G2": "assets/thumb-T002_G2.jpg",
+    "T002_G3": "assets/thumb-T002_G3.jpg",
+    "T002_G4": "assets/thumb-T002_G4.jpg",
+    "J001_G2": "assets/thumb-J001_G2.jpg",
+    "J001_G3": "assets/thumb-J001_G3.jpg",
+    "J001_G4": "assets/thumb-J001_G4.jpg",
+    "J002_G3": "assets/thumb-J002_G3.jpg",
+    "J002_G4": "assets/thumb-J002_G4.jpg",
+    "J002_G5": "assets/thumb-J002_G5.jpg",
+    "B001_G2": "assets/thumb-B001_G2.jpg",
+    "B001_G3": "assets/thumb-B001_G3.jpg",
+    "B001_G4": "assets/thumb-B001_G4.jpg",
+    "B002_G2": "assets/thumb-B002_G2.jpg",
+    "B002_G3": "assets/thumb-B002_G3.jpg",
+    "B002_G4": "assets/thumb-B002_G4.jpg",
+    "B003_G4": "assets/thumb-B003_G4.jpg",
+    "B003_G5": "assets/thumb-B003_G5.jpg"
+  },
+  "rewards": {
+    "R001": "assets/reward-R001.png",
+    "R002": "assets/reward-R002.png",
+    "R003": "assets/reward-R003.png",
+    "R004": "assets/reward-R004.png",
+    "R005": "assets/reward-R005.png",
+    "R006": "assets/reward-R006.png",
+    "R007": "assets/reward-R007.png",
+    "R008": "assets/reward-R008.png",
+    "R009": "assets/reward-R009.png",
+    "R010": "assets/reward-R010.png"
+  }
+}

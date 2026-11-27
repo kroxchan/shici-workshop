@@ -1,0 +1,24 @@
+{
+  "description": "拾瓷工坊 · 原布局全量微信适配 Demo",
+  "compileType": "game",
+  "appid": "wxfc0fd783a299d869",
+  "projectname": "shici-full-playable",
+  "miniprogramRoot": "./",
+  "setting": {
+    "es6": true,
+    "minified": false,
+    "urlCheck": false
+  },
+  "packOptions": {
+    "ignore": [
+      {
+        "type": "file",
+        "value": "README.md"
+      },
+      {
+        "type": "file",
+        "value": "交付与验证说明.md"
+      }
+    ]
+  }
+}

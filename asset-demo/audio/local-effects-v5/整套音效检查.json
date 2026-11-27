@@ -1,0 +1,134 @@
+{
+  "updatedEffects": {
+    "clean": {
+      "name": "擦洗 · 湿刷的往复擦声",
+      "rmsDbFS": -23.18,
+      "defaultMixedRmsDbFS": -44.0,
+      "sha256": "e91bc09aa4f41bf8337d7e0ad70c5d2270b631f5ccb4836036ce313b910e0ada"
+    },
+    "fill": {
+      "name": "填缝 · 细料压入缝隙",
+      "rmsDbFS": -24.18,
+      "defaultMixedRmsDbFS": -45.0,
+      "sha256": "4ba54a48f9e29f941ca34d8ab06252b8a1de48306ed87ac5ac3df29e38c3ef86"
+    },
+    "scrape": {
+      "name": "刮平 · 刮片掠过接缝",
+      "rmsDbFS": -23.18,
+      "defaultMixedRmsDbFS": -44.0,
+      "sha256": "a08f71d06bac715378131983473136b13e2b69631605b52b61e00054ab4a2181"
+    },
+    "polish": {
+      "name": "抛光 · 绒布缓扫",
+      "rmsDbFS": -24.18,
+      "defaultMixedRmsDbFS": -45.0,
+      "sha256": "2c246ab094a13828f43b53c256d8bf8e8f10efaf41a55e233043dcb746eff4c1"
+    },
+    "click": {
+      "name": "点击 · 细小按扣",
+      "rmsDbFS": -25.92,
+      "defaultMixedRmsDbFS": -43.0,
+      "sha256": "1db9231c4b99b0541ae855343547d68d55451549797eaea74bb8b96028325fce"
+    },
+    "page": {
+      "name": "翻页 · 纸页掀起落下",
+      "rmsDbFS": -20.14,
+      "defaultMixedRmsDbFS": -41.65,
+      "sha256": "8549a99c639ca260577fb7d30636b59a3c3b8c059406c2301560c852ae93d767"
+    },
+    "pickup": {
+      "name": "拾取 · 碎片离开沙面",
+      "rmsDbFS": -21.92,
+      "defaultMixedRmsDbFS": -39.0,
+      "sha256": "bf9d9b87cdb76848d2e3a1833d7ce7cd497d3d50ce23ee8ec3337d98b432648c"
+    },
+    "cleanDone": {
+      "name": "单片洗净 · 湿布擦尾",
+      "rmsDbFS": -20.98,
+      "defaultMixedRmsDbFS": -40.0,
+      "sha256": "a46b861e98c2baf2c803cc4f7d4130ab0f11027242474727e6fefc6322dfa79f"
+    },
+    "snap": {
+      "name": "拼接 · 陶片断口咬合",
+      "rmsDbFS": -22.01,
+      "defaultMixedRmsDbFS": -40.0,
+      "sha256": "9c21f3a357b93ad347c7960f904d2919e61cc961aa5f6c80be30fa2c45140edf"
+    },
+    "handoff": {
+      "name": "归盘 · 落在木托后滑停",
+      "rmsDbFS": -18.67,
+      "defaultMixedRmsDbFS": -37.69,
+      "sha256": "3e2ca4b37a9772ec05e851d4539d71303faa881ea8e3a900e99c24ed4f6abe6e"
+    },
+    "record": {
+      "name": "收入图鉴 · 纸页压章",
+      "rmsDbFS": -22.05,
+      "defaultMixedRmsDbFS": -39.57,
+      "sha256": "bd637efc838f95abe83ab1e36d81a8dbe0e994ef7866b23f487f33c58cb00094"
+    },
+    "coin": {
+      "name": "铜钱 · 三枚依次滑落",
+      "rmsDbFS": -22.74,
+      "defaultMixedRmsDbFS": -38.6,
+      "sha256": "5ec472ffb668fd7aeb86c1a473fb85ccab2ffff4212154bc153e903fe2c12c9e"
+    },
+    "bid": {
+      "name": "竞价 · 硬纸牌弹起",
+      "rmsDbFS": -23.94,
+      "defaultMixedRmsDbFS": -41.02,
+      "sha256": "741079f98dab66d8623e76974275184a58d597934ca6ca6f75a548aabb5989da"
+    },
+    "gavel": {
+      "name": "成交 · 木槌单击与案面余震",
+      "rmsDbFS": -20.0,
+      "defaultMixedRmsDbFS": -33.56,
+      "sha256": "d5efcfe0346f6d9f082d4d587c03287f95f95c8dddf18d52fa09a93e9d6bcba8"
+    },
+    "unsold": {
+      "name": "流拍 · 纸牌缓落在布上",
+      "rmsDbFS": -21.0,
+      "defaultMixedRmsDbFS": -40.01,
+      "sha256": "36ab9708004866d498038bba64e4b30e1178fb8e184b5588cfca179a56f44538"
+    },
+    "reward": {
+      "name": "领取奖励 · 钱串落入布袋",
+      "rmsDbFS": -20.09,
+      "defaultMixedRmsDbFS": -34.56,
+      "sha256": "ed18cfe26f10373d8da728bd81c510162298b8528dd910497b261d2bb3d3e546"
+    }
+  },
+  "preservedEffects": [
+    "stage",
+    "complete"
+  ],
+  "sceneBgmCount": 8,
+  "pairSpectralTemporalSimilarity": {
+    "snap/handoff": {
+      "previous": 0.984,
+      "current": 0.675
+    },
+    "snap/gavel": {
+      "previous": 0.969,
+      "current": 0.593
+    },
+    "bid/gavel": {
+      "previous": 0.909,
+      "current": 0.558
+    },
+    "handoff/gavel": {
+      "previous": 0.945,
+      "current": 0.717
+    },
+    "coin/reward": {
+      "previous": 0.753,
+      "current": 0.696
+    },
+    "page/bid": {
+      "previous": 0.449,
+      "current": 0.525
+    }
+  },
+  "sequencePeakDbFSBeforePreviewGain": -15.27,
+  "reviewOutputPeakDbFS": -3.23,
+  "sequenceEffectCoverage": 18
+}

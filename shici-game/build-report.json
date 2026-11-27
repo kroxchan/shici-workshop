@@ -1,0 +1,11 @@
+{
+  "mainBytes": 3072105,
+  "totalBytes": 8715822,
+  "mainLimit": 4194304,
+  "packages": {
+    "ceramic": 3040716,
+    "pottery": 809189,
+    "jade": 669385,
+    "bronze": 1124427
+  }
+}

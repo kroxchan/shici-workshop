@@ -1,0 +1,96 @@
+[
+  {
+    "id": "bgm",
+    "scene": "workshop",
+    "name": "工坊 · 晴窗慢作",
+    "bpm": 82,
+    "key": "F major",
+    "instruments": [
+      "Grand Piano",
+      "Nylon Guitar",
+      "Cello"
+    ],
+    "seconds": 46.829281,
+    "sampleRate": 32000,
+    "channels": 2,
+    "peakDbFS": -5.3,
+    "rmsDbFS": -19.58,
+    "loopJoinPeak": 0.0,
+    "file": "bgm.wav",
+    "loop": true,
+    "meter": "4/4",
+    "bars": 16,
+    "origin": "独立原创MIDI作曲；GeneralUser GS v2.0.3 乐器采样本地渲染；非现场演奏、非付费AI生成"
+  },
+  {
+    "id": "bgm_market",
+    "scene": "market",
+    "name": "市场 · 春日赶集",
+    "bpm": 108,
+    "key": "G major",
+    "instruments": [
+      "Nylon Guitar",
+      "Marimba",
+      "Acoustic Bass",
+      "Wood Block"
+    ],
+    "seconds": 35.555563,
+    "sampleRate": 32000,
+    "channels": 2,
+    "peakDbFS": -2.85,
+    "rmsDbFS": -20.01,
+    "loopJoinPeak": 0.0,
+    "file": "bgm_market.wav",
+    "loop": true,
+    "meter": "2/4",
+    "bars": 32,
+    "origin": "独立原创MIDI作曲；GeneralUser GS v2.0.3 乐器采样本地渲染；非现场演奏、非付费AI生成"
+  },
+  {
+    "id": "bgm_collection",
+    "scene": "collection",
+    "name": "藏品室 · 千年华光",
+    "bpm": 76,
+    "key": "C major",
+    "instruments": [
+      "Fast Strings",
+      "Orchestral Harp",
+      "Cello"
+    ],
+    "seconds": 56.842094,
+    "sampleRate": 32000,
+    "channels": 2,
+    "peakDbFS": -5.15,
+    "rmsDbFS": -19.58,
+    "loopJoinPeak": 0.0,
+    "file": "bgm_collection.wav",
+    "loop": true,
+    "meter": "3/4",
+    "bars": 24,
+    "origin": "独立原创MIDI作曲；GeneralUser GS v2.0.3 乐器采样本地渲染；非现场演奏、非付费AI生成"
+  },
+  {
+    "id": "bgm_auction",
+    "scene": "auction",
+    "name": "拍卖 · 举牌有声",
+    "bpm": 116,
+    "key": "D major",
+    "instruments": [
+      "Bright Grand Piano",
+      "Pizzicato Strings",
+      "Acoustic Bass",
+      "Wood Block"
+    ],
+    "seconds": 49.655187,
+    "sampleRate": 32000,
+    "channels": 2,
+    "peakDbFS": -2.85,
+    "rmsDbFS": -19.82,
+    "loopJoinPeak": 0.0,
+    "file": "bgm_auction.wav",
+    "loop": true,
+    "meter": "4/4",
+    "bars": 24,
+    "origin": "独立原创MIDI作曲；GeneralUser GS v2.0.3 乐器采样本地渲染；非现场演奏、非付费AI生成"
+  }
+]

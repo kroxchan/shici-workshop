@@ -1,0 +1,1 @@
+{"name":"shici-wechat-full-demo","private":true,"type":"module","scripts":{"build:browser":"esbuild src/browser.mjs --bundle --format=iife --target=es2022 --minify --outfile=browser.js","build:native":"node build-native.mjs"},"dependencies":{"three":"0.187.0"},"devDependencies":{"esbuild":"0.25.12"}}

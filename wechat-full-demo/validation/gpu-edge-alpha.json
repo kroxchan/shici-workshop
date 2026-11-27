@@ -1,0 +1,11 @@
+{
+  "interior": [
+    128,
+    102,
+    68
+  ],
+  "edgeCount": 21,
+  "maxDifference": 2,
+  "samples": 4,
+  "passed": true
+}

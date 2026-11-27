@@ -1,0 +1,530 @@
+{
+  "version": 13,
+  "assets": 47,
+  "changedWavFiles": 5,
+  "preservedBaselineSHA256": {
+    "clean": "e91bc09aa4f41bf8337d7e0ad70c5d2270b631f5ccb4836036ce313b910e0ada",
+    "fill": "4ba54a48f9e29f941ca34d8ab06252b8a1de48306ed87ac5ac3df29e38c3ef86",
+    "scrape": "a08f71d06bac715378131983473136b13e2b69631605b52b61e00054ab4a2181",
+    "polish": "2c246ab094a13828f43b53c256d8bf8e8f10efaf41a55e233043dcb746eff4c1",
+    "click": "1db9231c4b99b0541ae855343547d68d55451549797eaea74bb8b96028325fce",
+    "page": "8549a99c639ca260577fb7d30636b59a3c3b8c059406c2301560c852ae93d767",
+    "pickup": "bf9d9b87cdb76848d2e3a1833d7ce7cd497d3d50ce23ee8ec3337d98b432648c",
+    "handoff": "3e2ca4b37a9772ec05e851d4539d71303faa881ea8e3a900e99c24ed4f6abe6e",
+    "snap": "9c21f3a357b93ad347c7960f904d2919e61cc961aa5f6c80be30fa2c45140edf",
+    "cleanDone": "a46b861e98c2baf2c803cc4f7d4130ab0f11027242474727e6fefc6322dfa79f",
+    "stage": "4ce59156153dbdb5732e34e05af64ad3109ecd7f3fd1f329457da7697e3692ce",
+    "record": "bd637efc838f95abe83ab1e36d81a8dbe0e994ef7866b23f487f33c58cb00094",
+    "coin": "5ec472ffb668fd7aeb86c1a473fb85ccab2ffff4212154bc153e903fe2c12c9e",
+    "bid": "741079f98dab66d8623e76974275184a58d597934ca6ca6f75a548aabb5989da",
+    "gavel": "d5efcfe0346f6d9f082d4d587c03287f95f95c8dddf18d52fa09a93e9d6bcba8",
+    "unsold": "36ab9708004866d498038bba64e4b30e1178fb8e184b5588cfca179a56f44538",
+    "complete": "6fe08ba4ad37305fe589139180bc5b05b48b1a78afa8015854828de1703b390a",
+    "reward": "ed18cfe26f10373d8da728bd81c510162298b8528dd910497b261d2bb3d3e546",
+    "bgm": "9c244a0bbb1602c3a5d2be002428e017a05b74b73703d52d5f87999c5579dfc1",
+    "bgm_market": "85a03546b34ded39d3cec8d30603334f6f633efd9a87620a8aae7143ea582d3f",
+    "bgm_collection": "47e44ba0a879f52756ebce48ca57bebc18f81f7b59933fbe10c38df1b0f6476d",
+    "bgm_auction": "753818e5466bb64425eb9b2c8e980ba7050e50ea36adac054ff567444c9ee9e1",
+    "bgm_market_m1": "5c7bf02048b536d2af5b940b8252e7d8737bbcd8e2160c3e76b3c5aed9872bcf",
+    "bgm_market_m2": "dd72180bf791660435ac95e4c528b8b06dd261ff00b9823ee902051553061069",
+    "bgm_market_m3": "5dd3f6f0baee2c0614ba641cb28398ef323f38bc4bd3e9806a7630974dfdfc50",
+    "bgm_market_m4": "a5b10ccdc3eb249fdc6ec9ad406b8c26dc7eb55dea2dd71460320958d9d5a5d4",
+    "watergun": "f4bd0218ec45fa9451fa727d8fe019a70fac08cd91db2df8e084092bf234f89b",
+    "gluepen": "f64df6eb04aae08eb4aea34af24d03be7679a674f148a14592ec4618d9dc544a",
+    "scraper": "d3e25aba754d39d7e1601765080cc5a8b55a3c1072759285e7469f0c101e353a",
+    "polishcloth": "7e22c21d387265cd8a1cad465e141d8edc0d69b5e4c06b2b91507fd2e17d6bae",
+    "equip_watergun": "156ab5ea518b0b7f6949040aa5426790dab085eb8fedacc19f5ce4a73958a959",
+    "equip_gluepen": "6cace8e81aaae26d5f56079fdb228fc67b4c81769f16c6e21aa51ae2bd5d6a8d",
+    "equip_scraper": "df4eeea7977ef5e192f27164ee1bd82326ea838a504ade4293a94dd90ee82fc8",
+    "equip_polishcloth": "b5a6f3e8285ba3a067c920c2e87cfc516e094c1bbfd751444639d8a1629e7464",
+    "cabinet_open": "8891b074141f539e8af799f9cd54d33b76c0ec45199c6c40dfc2c1f47ee37b87",
+    "theme_apply": "dcc88033b2ea2f50e73660c226d70dbaa76dd21cfa907586d1754c08f9e39a95",
+    "album_open": "f21fba2cb1c94e737e0aec90dd1e254dd6924100f9e955804bc5bc896cca2085",
+    "finish_g1": "6fe08ba4ad37305fe589139180bc5b05b48b1a78afa8015854828de1703b390a",
+    "finish_g2": "545c78bd42f2f2c2d0271f3000ab2ecd26e065a8ce6fef8377deed613685f739",
+    "finish_g3": "149cc15a2e5319088257cbef09a88f30f79e8aa10a0658e8b9f7845e03bf00cb",
+    "finish_g4": "3b3a82f29c60c3afe532d7b6f20f076f4af1fe276736ea5aff96575ced09bc80",
+    "finish_g5": "01fc6687fcef7a8aba68f177c5d3ef137514b021e8f7cf045a6b29461c78fe4f"
+  },
+  "preservedAssetsSHA256": {
+    "clean": "e91bc09aa4f41bf8337d7e0ad70c5d2270b631f5ccb4836036ce313b910e0ada",
+    "fill": "4ba54a48f9e29f941ca34d8ab06252b8a1de48306ed87ac5ac3df29e38c3ef86",
+    "scrape": "a08f71d06bac715378131983473136b13e2b69631605b52b61e00054ab4a2181",
+    "polish": "2c246ab094a13828f43b53c256d8bf8e8f10efaf41a55e233043dcb746eff4c1",
+    "click": "1db9231c4b99b0541ae855343547d68d55451549797eaea74bb8b96028325fce",
+    "page": "8549a99c639ca260577fb7d30636b59a3c3b8c059406c2301560c852ae93d767",
+    "pickup": "bf9d9b87cdb76848d2e3a1833d7ce7cd497d3d50ce23ee8ec3337d98b432648c",
+    "handoff": "3e2ca4b37a9772ec05e851d4539d71303faa881ea8e3a900e99c24ed4f6abe6e",
+    "snap": "9c21f3a357b93ad347c7960f904d2919e61cc961aa5f6c80be30fa2c45140edf",
+    "cleanDone": "a46b861e98c2baf2c803cc4f7d4130ab0f11027242474727e6fefc6322dfa79f",
+    "stage": "4ce59156153dbdb5732e34e05af64ad3109ecd7f3fd1f329457da7697e3692ce",
+    "record": "bd637efc838f95abe83ab1e36d81a8dbe0e994ef7866b23f487f33c58cb00094",
+    "coin": "5ec472ffb668fd7aeb86c1a473fb85ccab2ffff4212154bc153e903fe2c12c9e",
+    "bid": "741079f98dab66d8623e76974275184a58d597934ca6ca6f75a548aabb5989da",
+    "gavel": "d5efcfe0346f6d9f082d4d587c03287f95f95c8dddf18d52fa09a93e9d6bcba8",
+    "unsold": "36ab9708004866d498038bba64e4b30e1178fb8e184b5588cfca179a56f44538",
+    "complete": "6fe08ba4ad37305fe589139180bc5b05b48b1a78afa8015854828de1703b390a",
+    "reward": "ed18cfe26f10373d8da728bd81c510162298b8528dd910497b261d2bb3d3e546",
+    "bgm": "9c244a0bbb1602c3a5d2be002428e017a05b74b73703d52d5f87999c5579dfc1",
+    "bgm_market": "85a03546b34ded39d3cec8d30603334f6f633efd9a87620a8aae7143ea582d3f",
+    "bgm_collection": "47e44ba0a879f52756ebce48ca57bebc18f81f7b59933fbe10c38df1b0f6476d",
+    "bgm_auction": "753818e5466bb64425eb9b2c8e980ba7050e50ea36adac054ff567444c9ee9e1",
+    "bgm_market_m1": "5c7bf02048b536d2af5b940b8252e7d8737bbcd8e2160c3e76b3c5aed9872bcf",
+    "bgm_market_m2": "dd72180bf791660435ac95e4c528b8b06dd261ff00b9823ee902051553061069",
+    "bgm_market_m3": "5dd3f6f0baee2c0614ba641cb28398ef323f38bc4bd3e9806a7630974dfdfc50",
+    "bgm_market_m4": "a5b10ccdc3eb249fdc6ec9ad406b8c26dc7eb55dea2dd71460320958d9d5a5d4"
+  },
+  "preservedOtherModulesSHA256": {
+    "watergun": "f4bd0218ec45fa9451fa727d8fe019a70fac08cd91db2df8e084092bf234f89b",
+    "gluepen": "f64df6eb04aae08eb4aea34af24d03be7679a674f148a14592ec4618d9dc544a",
+    "scraper": "d3e25aba754d39d7e1601765080cc5a8b55a3c1072759285e7469f0c101e353a",
+    "polishcloth": "7e22c21d387265cd8a1cad465e141d8edc0d69b5e4c06b2b91507fd2e17d6bae",
+    "equip_watergun": "156ab5ea518b0b7f6949040aa5426790dab085eb8fedacc19f5ce4a73958a959",
+    "equip_gluepen": "6cace8e81aaae26d5f56079fdb228fc67b4c81769f16c6e21aa51ae2bd5d6a8d",
+    "equip_scraper": "df4eeea7977ef5e192f27164ee1bd82326ea838a504ade4293a94dd90ee82fc8",
+    "equip_polishcloth": "b5a6f3e8285ba3a067c920c2e87cfc516e094c1bbfd751444639d8a1629e7464",
+    "cabinet_open": "8891b074141f539e8af799f9cd54d33b76c0ec45199c6c40dfc2c1f47ee37b87",
+    "theme_apply": "dcc88033b2ea2f50e73660c226d70dbaa76dd21cfa907586d1754c08f9e39a95",
+    "album_open": "f21fba2cb1c94e737e0aec90dd1e254dd6924100f9e955804bc5bc896cca2085"
+  },
+  "conditionNotes": {
+    "worn": [
+      [
+        0,
+        0.45,
+        1,
+        53,
+        64
+      ],
+      [
+        0,
+        0.45,
+        1,
+        60,
+        64
+      ],
+      [
+        0.52,
+        0.61,
+        1,
+        53,
+        62
+      ],
+      [
+        0.52,
+        0.61,
+        1,
+        60,
+        62
+      ]
+    ],
+    "ordinary": [
+      [
+        0,
+        0.48,
+        5,
+        53,
+        60
+      ],
+      [
+        0,
+        0.48,
+        5,
+        60,
+        60
+      ],
+      [
+        0.52,
+        0.65,
+        5,
+        53,
+        61
+      ],
+      [
+        0.52,
+        0.65,
+        5,
+        57,
+        61
+      ],
+      [
+        0.52,
+        0.65,
+        5,
+        60,
+        61
+      ]
+    ],
+    "good": [
+      [
+        0,
+        0.47,
+        6,
+        65,
+        60
+      ],
+      [
+        0.52,
+        0.65,
+        6,
+        65,
+        61
+      ],
+      [
+        0,
+        0.45,
+        4,
+        53,
+        62
+      ],
+      [
+        0,
+        0.45,
+        4,
+        60,
+        62
+      ],
+      [
+        0.52,
+        0.61,
+        4,
+        57,
+        60
+      ],
+      [
+        0.52,
+        0.61,
+        4,
+        60,
+        60
+      ]
+    ],
+    "fine": [
+      [
+        0,
+        0.49,
+        2,
+        53,
+        62
+      ],
+      [
+        0,
+        0.49,
+        2,
+        60,
+        62
+      ],
+      [
+        0.52,
+        0.71,
+        2,
+        53,
+        64
+      ],
+      [
+        0.52,
+        0.71,
+        2,
+        57,
+        64
+      ],
+      [
+        0.52,
+        0.71,
+        2,
+        60,
+        64
+      ],
+      [
+        0.52,
+        0.71,
+        2,
+        65,
+        64
+      ],
+      [
+        0,
+        0.47,
+        7,
+        60,
+        59
+      ],
+      [
+        0.52,
+        0.67,
+        7,
+        60,
+        59
+      ]
+    ],
+    "excellent": [
+      [
+        0,
+        0.49,
+        2,
+        48,
+        63
+      ],
+      [
+        0,
+        0.49,
+        2,
+        53,
+        63
+      ],
+      [
+        0,
+        0.49,
+        2,
+        60,
+        63
+      ],
+      [
+        0,
+        0.49,
+        2,
+        65,
+        63
+      ],
+      [
+        0.52,
+        0.73,
+        2,
+        48,
+        65
+      ],
+      [
+        0.52,
+        0.73,
+        2,
+        53,
+        65
+      ],
+      [
+        0.52,
+        0.73,
+        2,
+        57,
+        65
+      ],
+      [
+        0.52,
+        0.73,
+        2,
+        60,
+        65
+      ],
+      [
+        0.52,
+        0.73,
+        2,
+        65,
+        65
+      ],
+      [
+        0.52,
+        0.73,
+        2,
+        69,
+        65
+      ],
+      [
+        0,
+        1.23,
+        3,
+        41,
+        60
+      ],
+      [
+        0,
+        0.48,
+        6,
+        65,
+        59
+      ],
+      [
+        0.52,
+        0.69,
+        6,
+        65,
+        59
+      ],
+      [
+        0,
+        0.46,
+        4,
+        53,
+        61
+      ],
+      [
+        0,
+        0.46,
+        4,
+        60,
+        61
+      ],
+      [
+        0.52,
+        0.64,
+        4,
+        57,
+        60
+      ],
+      [
+        0.52,
+        0.64,
+        4,
+        65,
+        60
+      ]
+    ]
+  },
+  "conditionInstruments": {
+    "worn": [
+      "nylon"
+    ],
+    "ordinary": [
+      "clarinet"
+    ],
+    "good": [
+      "flute",
+      "harp"
+    ],
+    "fine": [
+      "strings",
+      "oboe"
+    ],
+    "excellent": [
+      "strings",
+      "cello",
+      "flute",
+      "harp"
+    ]
+  },
+  "conditionStemChecks": {
+    "worn": [
+      {
+        "instrument": "nylon",
+        "rms": 0.1
+      }
+    ],
+    "ordinary": [
+      {
+        "instrument": "clarinet",
+        "rms": 0.1
+      }
+    ],
+    "good": [
+      {
+        "instrument": "flute",
+        "rms": 0.03699999999999999
+      },
+      {
+        "instrument": "harp",
+        "rms": 0.084
+      }
+    ],
+    "fine": [
+      {
+        "instrument": "strings",
+        "rms": 0.09199999999999998
+      },
+      {
+        "instrument": "oboe",
+        "rms": 0.022
+      }
+    ],
+    "excellent": [
+      {
+        "instrument": "strings",
+        "rms": 0.08900000000000001
+      },
+      {
+        "instrument": "cello",
+        "rms": 0.014
+      },
+      {
+        "instrument": "flute",
+        "rms": 0.019
+      },
+      {
+        "instrument": "harp",
+        "rms": 0.028999999999999998
+      }
+    ]
+  },
+  "conditionHasPitchedLayer": true,
+  "conditionNoiseLayer": false,
+  "conditionGain": 0.11,
+  "conditionCueAt": 0.84,
+  "conditionResolutionAt": 0.52,
+  "softAttackSeconds": 0.16,
+  "lowPassHz": 2400,
+  "maxConditionPitch": 69,
+  "targetConditionRms": 0.1,
+  "tonality": "F major; sparse supportive F/A/C chords; no independent melodic runs",
+  "generated": [
+    {
+      "id": "condition_worn",
+      "name": "品相留痕 · 尼龙弦轻衬",
+      "file": "condition_worn.wav",
+      "seconds": 1.55,
+      "loop": false,
+      "sampleRate": 32000,
+      "channels": 2,
+      "peakDbFS": -5.44,
+      "rmsDbFS": -20.0,
+      "origin": "原创F大调合奏乐谱；GeneralUser GS v2.0.3乐器采样本地渲染；非付费生成"
+    },
+    {
+      "id": "condition_ordinary",
+      "name": "品相一般 · 木管柔和声",
+      "file": "condition_ordinary.wav",
+      "seconds": 1.55,
+      "loop": false,
+      "sampleRate": 32000,
+      "channels": 2,
+      "peakDbFS": -6.53,
+      "rmsDbFS": -20.0,
+      "origin": "原创F大调合奏乐谱；GeneralUser GS v2.0.3乐器采样本地渲染；非付费生成"
+    },
+    {
+      "id": "condition_good",
+      "name": "品相良好 · 竖琴木管轻衬",
+      "file": "condition_good.wav",
+      "seconds": 1.55,
+      "loop": false,
+      "sampleRate": 32000,
+      "channels": 2,
+      "peakDbFS": -6.38,
+      "rmsDbFS": -20.0,
+      "origin": "原创F大调合奏乐谱；GeneralUser GS v2.0.3乐器采样本地渲染；非付费生成"
+    },
+    {
+      "id": "condition_fine",
+      "name": "品相精良 · 柔弦木管和声",
+      "file": "condition_fine.wav",
+      "seconds": 1.55,
+      "loop": false,
+      "sampleRate": 32000,
+      "channels": 2,
+      "peakDbFS": -6.75,
+      "rmsDbFS": -20.0,
+      "origin": "原创F大调合奏乐谱；GeneralUser GS v2.0.3乐器采样本地渲染；非付费生成"
+    },
+    {
+      "id": "condition_excellent",
+      "name": "品相上佳 · 宽弦竖琴衬底",
+      "file": "condition_excellent.wav",
+      "seconds": 1.55,
+      "loop": false,
+      "sampleRate": 32000,
+      "channels": 2,
+      "peakDbFS": -6.08,
+      "rmsDbFS": -20.0,
+      "origin": "原创F大调合奏乐谱；GeneralUser GS v2.0.3乐器采样本地渲染；非付费生成"
+    }
+  ],
+  "paidGenerationJobs": 0,
+  "sampleBank": "GeneralUser GS v2.0.3; license in ../local-v3/"
+}

@@ -1,0 +1,29 @@
+{
+  "results": [
+    {
+      "motion": "reduce",
+      "blue": 0,
+      "animated": true,
+      "view": "home",
+      "stage": {
+        "x": 109.16815185546875,
+        "y": 362.94940185546875,
+        "width": 193.9136962890625,
+        "height": 193.9136962890625
+      }
+    },
+    {
+      "motion": "no-preference",
+      "blue": 0,
+      "animated": true,
+      "view": "home",
+      "stage": {
+        "x": 109.16815185546875,
+        "y": 362.94940185546875,
+        "width": 193.9136962890625,
+        "height": 193.9136962890625
+      }
+    }
+  ],
+  "errors": []
+}

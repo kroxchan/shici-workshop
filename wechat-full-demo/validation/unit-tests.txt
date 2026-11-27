@@ -1,0 +1,1120 @@
+TAP version 13
+# Subtest: MSAA linear coverage recovers straight sRGB midtones
+ok 1 - MSAA linear coverage recovers straight sRGB midtones
+  ---
+  duration_ms: 3.691
+  type: 'test'
+  ...
+# Subtest: covered bright edge retains its original color
+ok 2 - covered bright edge retains its original color
+  ---
+  duration_ms: 0.330291
+  type: 'test'
+  ...
+# Subtest: reference mapping matches stretched screen composition at non-reference sizes
+ok 3 - reference mapping matches stretched screen composition at non-reference sizes
+  ---
+  duration_ms: 6.214708
+  type: 'test'
+  ...
+# Subtest: starter and purchase remain separately selectable; completed or sold batches leave materials
+ok 4 - starter and purchase remain separately selectable; completed or sold batches leave materials
+  ---
+  duration_ms: 17.757792
+  type: 'test'
+  ...
+# Subtest: identity remains hidden through assembly and reveals at fill for all 35 variants
+ok 5 - identity remains hidden through assembly and reveals at fill for all 35 variants
+  ---
+  duration_ms: 3.311709
+  type: 'test'
+  ...
+# Subtest: all source achievement progress and themes include sold historical repairs
+ok 6 - all source achievement progress and themes include sold historical repairs
+  ---
+  duration_ms: 15.738542
+  type: 'test'
+  ...
+# Subtest: real repair callback persists each batch and records finished once
+ok 7 - real repair callback persists each batch and records finished once
+  ---
+  duration_ms: 11.431916
+  type: 'test'
+  ...
+# Subtest: market entry charges once and stale captured lot IDs bind by order
+ok 8 - market entry charges once and stale captured lot IDs bind by order
+  ---
+  duration_ms: 10.848334
+  type: 'test'
+  ...
+# Subtest: purchase survives leaving, selection persists old model and opens genuine work
+ok 9 - purchase survives leaving, selection persists old model and opens genuine work
+  ---
+  duration_ms: 8.399417
+  type: 'test'
+  ...
+# Subtest: auction settles before replay, unsold retry keeps profile and is free
+ok 10 - auction settles before replay, unsold retry keeps profile and is free
+  ---
+  duration_ms: 23.457417
+  type: 'test'
+  ...
+# Subtest: replay enters collection without forcing awards and help returns to previous work
+ok 11 - replay enters collection without forcing awards and help returns to previous work
+  ---
+  duration_ms: 4.426875
+  type: 'test'
+  ...
+# Subtest: pause freezes bid replay and scene deadlines; cancel prevents button activation
+ok 12 - pause freezes bid replay and scene deadlines; cancel prevents button activation
+  ---
+  duration_ms: 4.947834
+  type: 'test'
+  ...
+# Subtest: material panels select exact source templates for empty and purchased-only inventory
+ok 13 - material panels select exact source templates for empty and purchased-only inventory
+  ---
+  duration_ms: 5.332
+  type: 'test'
+  ...
+# Subtest: detail captured history buttons rebind by record order, never stale batch IDs
+ok 14 - detail captured history buttons rebind by record order, never stale batch IDs
+  ---
+  duration_ms: 4.767708
+  type: 'test'
+  ...
+# Subtest: settings inputs are drawn as native controls, not captured checkbox values
+ok 15 - settings inputs are drawn as native controls, not captured checkbox values
+  ---
+  duration_ms: 2.469334
+  type: 'test'
+  ...
+# Subtest: collection detail auction returns through home before opening
+ok 16 - collection detail auction returns through home before opening
+  ---
+  duration_ms: 3.892333
+  type: 'test'
+  ...
+# Subtest: collection detail sold record returns through home before opening
+ok 17 - collection detail sold record returns through home before opening
+  ---
+  duration_ms: 3.819542
+  type: 'test'
+  ...
+# Subtest: collection detail auction returns through work before opening
+ok 18 - collection detail auction returns through work before opening
+  ---
+  duration_ms: 9.003709
+  type: 'test'
+  ...
+# Subtest: collection detail sold record returns through work before opening
+ok 19 - collection detail sold record returns through work before opening
+  ---
+  duration_ms: 2.227
+  type: 'test'
+  ...
+# Subtest: auction modal close restores actual home music
+ok 20 - auction modal close restores actual home music
+  ---
+  duration_ms: 1.602
+  type: 'test'
+  ...
+# Subtest: auction modal close restores actual work music
+ok 21 - auction modal close restores actual work music
+  ---
+  duration_ms: 3.515709
+  type: 'test'
+  ...
+# Subtest: auction modal close restores actual market music
+ok 22 - auction modal close restores actual market music
+  ---
+  duration_ms: 1.463334
+  type: 'test'
+  ...
+# Subtest: auction retry keeps auction music; leaving result restores target scene music
+ok 23 - auction retry keeps auction music; leaving result restores target scene music
+  ---
+  duration_ms: 5.147875
+  type: 'test'
+  ...
+# Subtest: museum reference delegates its exact URL to the host without a URL toast
+ok 24 - museum reference delegates its exact URL to the host without a URL toast
+  ---
+  duration_ms: 1.564625
+  type: 'test'
+  ...
+# Subtest: auction panel adds the latest four bid rows without revealing future bids
+ok 25 - auction panel adds the latest four bid rows without revealing future bids
+  ---
+  duration_ms: 1.440875
+  type: 'test'
+  ...
+# Subtest: auction result includes every numbered bid, grows source panel and scrolls overflow
+ok 26 - auction result includes every numbered bid, grows source panel and scrolls overflow
+  ---
+  duration_ms: 0.714125
+  type: 'test'
+  ...
+# Subtest: directory overlay draws only its captured eyebrow and title
+ok 27 - directory overlay draws only its captured eyebrow and title
+  ---
+  duration_ms: 4.017167
+  type: 'test'
+  ...
+# Subtest: directory scene capture is cropped to the original drawer and retains live reward/layout metadata
+ok 28 - directory scene capture is cropped to the original drawer and retains live reward/layout metadata
+  ---
+  duration_ms: 2.17375
+  type: 'test'
+  ...
+# Subtest: achievements overlay draws only its captured eyebrow and title
+ok 29 - achievements overlay draws only its captured eyebrow and title
+  ---
+  duration_ms: 1.692208
+  type: 'test'
+  ...
+# Subtest: achievements scene capture is cropped to the original drawer and retains live reward/layout metadata
+ok 30 - achievements scene capture is cropped to the original drawer and retains live reward/layout metadata
+  ---
+  duration_ms: 1.1905
+  type: 'test'
+  ...
+# Subtest: owned ledger matches latest frozen auction state after buys, retries, fees, sales, awards, relief and reload
+ok 31 - owned ledger matches latest frozen auction state after buys, retries, fees, sales, awards, relief and reload
+  ---
+  duration_ms: 64.784583
+  type: 'test'
+  ...
+# Subtest: native music error clears playing and retries after a later touch
+ok 32 - native music error clears playing and retries after a later touch
+  ---
+  duration_ms: 4.009042
+  type: 'test'
+  ...
+# Subtest: music rejection preserves touch permission for cues and friction
+ok 33 - music rejection preserves touch permission for cues and friction
+  ---
+  duration_ms: 0.757875
+  type: 'test'
+  ...
+# Subtest: backdrop preserves a uniform opaque image and its dimensions
+ok 34 - backdrop preserves a uniform opaque image and its dimensions
+  ---
+  duration_ms: 4.877875
+  type: 'test'
+  ...
+# Subtest: source 3px blur softens boundaries without adding transparent fringes
+ok 35 - source 3px blur softens boundaries without adding transparent fringes
+  ---
+  duration_ms: 11.74625
+  type: 'test'
+  ...
+# Subtest: scrolled history action only responds in visible paper
+ok 36 - scrolled history action only responds in visible paper
+  ---
+  duration_ms: 8.027125
+  type: 'test'
+  ...
+# Subtest: fully hidden history and reference controls are removed
+ok 37 - fully hidden history and reference controls are removed
+  ---
+  duration_ms: 0.216958
+  type: 'test'
+  ...
+# Subtest: bottom edge preserves only visible part
+ok 38 - bottom edge preserves only visible part
+  ---
+  duration_ms: 0.59125
+  type: 'test'
+  ...
+# Subtest: primary Kaiti wins over PingFang fallback
+ok 39 - primary Kaiti wins over PingFang fallback
+  ---
+  duration_ms: 3.950666
+  type: 'test'
+  ...
+# Subtest: captured single-line wallet fits original width
+ok 40 - captured single-line wallet fits original width
+  ---
+  duration_ms: 0.547042
+  type: 'test'
+  ...
+# Subtest: multiline knowledge retains wrapping
+ok 41 - multiline knowledge retains wrapping
+  ---
+  duration_ms: 0.345542
+  type: 'test'
+  ...
+# Subtest: multiple purchases are independent, reloadable, and release only their sold stock slot
+ok 42 - multiple purchases are independent, reloadable, and release only their sold stock slot
+  ---
+  duration_ms: 34.232333
+  type: 'test'
+  ...
+# Subtest: switching any package saves and restores its own repair model and active identity
+ok 43 - switching any package saves and restores its own repair model and active identity
+  ---
+  duration_ms: 17.633458
+  type: 'test'
+  ...
+# Subtest: retry fee is persisted and stale submissions do not double charge
+ok 44 - retry fee is persisted and stale submissions do not double charge
+  ---
+  duration_ms: 8.631292
+  type: 'test'
+  ...
+# Subtest: auction UI uses per-batch last reserve and captures expected attempt
+ok 45 - auction UI uses per-batch last reserve and captures expected attempt
+  ---
+  duration_ms: 6.971667
+  type: 'test'
+  ...
+# Subtest: same-grade cabinets paginate six plus five without borrowing adjacent grades
+ok 46 - same-grade cabinets paginate six plus five without borrowing adjacent grades
+  ---
+  duration_ms: 24.796166
+  type: 'test'
+  ...
+# Subtest: all thirteen v3 grade-three exhibits paginate six, six, one
+ok 47 - all thirteen v3 grade-three exhibits paginate six, six, one
+  ---
+  duration_ms: 15.189584
+  type: 'test'
+  ...
+# Subtest: friendbook source hitbox and ranking deduplicate sold batches
+ok 48 - friendbook source hitbox and ranking deduplicate sold batches
+  ---
+  duration_ms: 6.845
+  type: 'test'
+  ...
+# Subtest: completed home display is separate from the selected in-progress batch
+ok 49 - completed home display is separate from the selected in-progress batch
+  ---
+  duration_ms: 5.921291
+  type: 'test'
+  ...
+# Subtest: market music uses exact latest theme IDs and avoids replay on stalls
+ok 50 - market music uses exact latest theme IDs and avoids replay on stalls
+  ---
+  duration_ms: 3.936167
+  type: 'test'
+  ...
+# Subtest: audio resolves split package manifest paths and switches scenes changed while muted
+ok 51 - audio resolves split package manifest paths and switches scenes changed while muted
+  ---
+  duration_ms: 1.023959
+  type: 'test'
+  ...
+# Subtest: reward preview uses real catalog metadata and returns to achievements
+ok 52 - reward preview uses real catalog metadata and returns to achievements
+  ---
+  duration_ms: 1.383167
+  type: 'test'
+  ...
+# Subtest: arbitrary material counts retain the source two-column geometry and scroll every card
+ok 53 - arbitrary material counts retain the source two-column geometry and scroll every card
+  ---
+  duration_ms: 0.479541
+  type: 'test'
+  ...
+# Subtest: bag lists every independent purchase and receipt selects the requested batch
+ok 54 - bag lists every independent purchase and receipt selects the requested batch
+  ---
+  duration_ms: 7.799125
+  type: 'test'
+  ...
+# Subtest: home artifact uses the source square without external tilt or vertical flattening
+ok 55 - home artifact uses the source square without external tilt or vertical flattening
+  ---
+  duration_ms: 0.248583
+  type: 'test'
+  ...
+# Subtest: portrait images fit contained slots without changing their aspect ratio
+ok 56 - portrait images fit contained slots without changing their aspect ratio
+  ---
+  duration_ms: 0.180875
+  type: 'test'
+  ...
+# Subtest: audio prepares home automatically and a blocked autoplay retries on first touch
+ok 57 - audio prepares home automatically and a blocked autoplay retries on first touch
+  ---
+  duration_ms: 0.699459
+  type: 'test'
+  ...
+# Subtest: sound checkbox mutes effects independently while source music gain remains active
+ok 58 - sound checkbox mutes effects independently while source music gain remains active
+  ---
+  duration_ms: 1.357291
+  type: 'test'
+  ...
+# Subtest: compound repair saves roll back all keys when the second write fails
+ok 59 - compound repair saves roll back all keys when the second write fails
+  ---
+  duration_ms: 1.009417
+  type: 'test'
+  ...
+# Subtest: market scene layer assets stay intact while only shard image slots rebind
+ok 60 - market scene layer assets stay intact while only shard image slots rebind
+  ---
+  duration_ms: 1.81875
+  type: 'test'
+  ...
+# Subtest: auction layout replaces all captured bid rows rather than counting only the first
+ok 61 - auction layout replaces all captured bid rows rather than counting only the first
+  ---
+  duration_ms: 0.665625
+  type: 'test'
+  ...
+# Subtest: multiline captured auction captions bind each line once
+ok 62 - multiline captured auction captions bind each line once
+  ---
+  duration_ms: 5.874708
+  type: 'test'
+  ...
+# Subtest: generic face failure is observed, disposes initialization and retries without unhandled rejection
+ok 63 - generic face failure is observed, disposes initialization and retries without unhandled rejection
+  ---
+  duration_ms: 19.402041
+  type: 'test'
+  ...
+# Subtest: lossless RGB differences wrap without changing alpha or pixels
+ok 64 - lossless RGB differences wrap without changing alpha or pixels
+  ---
+  duration_ms: 9.200209
+  type: 'test'
+  ...
+# Subtest: loading failures clear the reconstructed cache for retry
+ok 65 - loading failures clear the reconstructed cache for retry
+  ---
+  duration_ms: 0.849709
+  type: 'test'
+  ...
+# Subtest: decoded image cache evicts inactive entries and reloads their pixels
+ok 66 - decoded image cache evicts inactive entries and reloads their pixels
+  ---
+  duration_ms: 0.688041
+  type: 'test'
+  ...
+# Subtest: invalid cache limits fail before loading or looping
+ok 67 - invalid cache limits fail before loading or looping
+  ---
+  duration_ms: 0.349458
+  type: 'test'
+  ...
+# Subtest: native pointer carries page coordinates and reaches document drag listeners
+ok 68 - native pointer carries page coordinates and reaches document drag listeners
+  ---
+  duration_ms: 6.5865
+  type: 'test'
+  ...
+# Subtest: resizing changes hit coordinates independently of the shared screen canvas
+ok 69 - resizing changes hit coordinates independently of the shared screen canvas
+  ---
+  duration_ms: 0.303916
+  type: 'test'
+  ...
+# Subtest: paid re-entry refreshes only its market and preserves independent paid receipts
+ok 70 - paid re-entry refreshes only its market and preserves independent paid receipts
+  ---
+  duration_ms: 73.047292
+  type: 'test'
+  ...
+# Subtest: stall moves and page reload preserve same-trip tool offer and sold status
+ok 71 - stall moves and page reload preserve same-trip tool offer and sold status
+  ---
+  duration_ms: 7.046667
+  type: 'test'
+  ...
+# Subtest: latest tool offers use 65 percent chance, one of twelve slots and unowned tools
+ok 72 - latest tool offers use 65 percent chance, one of twelve slots and unowned tools
+  ---
+  duration_ms: 10.318125
+  type: 'test'
+  ...
+# Subtest: tool purchase has no first-sale gate, retains 60 and never becomes a material receipt
+ok 73 - tool purchase has no first-sale gate, retains 60 and never becomes a material receipt
+  ---
+  duration_ms: 2.401
+  type: 'test'
+  ...
+# Subtest: stale tool delivery, other stall and artifact buy route cannot purchase a tool
+ok 74 - stale tool delivery, other stall and artifact buy route cannot purchase a tool
+  ---
+  duration_ms: 2.929708
+  type: 'test'
+  ...
+# Subtest: tool and entry save failures roll back stock, coins and equipment atomically
+ok 75 - tool and entry save failures roll back stock, coins and equipment atomically
+  ---
+  duration_ms: 6.122416
+  type: 'test'
+  ...
+# Subtest: auction of old receipt cannot replace a newer delivery or its tool offer
+ok 76 - auction of old receipt cannot replace a newer delivery or its tool offer
+  ---
+  duration_ms: 11.412625
+  type: 'test'
+  ...
+# Subtest: legacy complete remains disabled and cannot replace a newer tool delivery
+ok 77 - legacy complete remains disabled and cannot replace a newer tool delivery
+  ---
+  duration_ms: 12.381583
+  type: 'test'
+  ...
+# Subtest: UI slot loops forward source letter spacing without replacing source font
+ok 78 - UI slot loops forward source letter spacing without replacing source font
+  ---
+  duration_ms: 2.560625
+  type: 'test'
+  ...
+# Subtest: market tool layers use captured slot rect instead of stretched artifact bounds
+ok 79 - market tool layers use captured slot rect instead of stretched artifact bounds
+  ---
+  duration_ms: 1.065458
+  type: 'test'
+  ...
+# Subtest: migration of v3 trip preserves active stock, wallet and trial
+ok 80 - migration of v3 trip preserves active stock, wallet and trial
+  ---
+  duration_ms: 12.402292
+  type: 'test'
+  ...
+# Subtest: corrupt receipt and tool price still reject save rather than trusting self-matching fields
+ok 81 - corrupt receipt and tool price still reject save rather than trusting self-matching fields
+  ---
+  duration_ms: 10.083292
+  type: 'test'
+  ...
+# Subtest: tool lot opens quotation and purchase returns to same stall, not standalone shop
+ok 82 - tool lot opens quotation and purchase returns to same stall, not standalone shop
+  ---
+  duration_ms: 10.983792
+  type: 'test'
+  ...
+# Subtest: borrow watergun on market targets unfinished starter and retains free trial across return
+ok 83 - borrow watergun on market targets unfinished starter and retains free trial across return
+  ---
+  duration_ms: 5.509
+  type: 'test'
+  ...
+# Subtest: trial fallback chooses awaiting-collection purchase before clean starter when active purchase is at fill
+ok 84 - trial fallback chooses awaiting-collection purchase before clean starter when active purchase is at fill
+  ---
+  duration_ms: 8.195958
+  type: 'test'
+  ...
+# Subtest: stale quotation cannot borrow after changing stall
+ok 85 - stale quotation cannot borrow after changing stall
+  ---
+  duration_ms: 3.228708
+  type: 'test'
+  ...
+# Subtest: all tool purchases retain ownership, equipment and trial through reset without repricing artifacts
+ok 86 - all tool purchases retain ownership, equipment and trial through reset without repricing artifacts
+  ---
+  duration_ms: 9.863417
+  type: 'test'
+  ...
+# Subtest: retry attempt fees and replacement receipt rollback together on failed save
+ok 87 - retry attempt fees and replacement receipt rollback together on failed save
+  ---
+  duration_ms: 12.703291
+  type: 'test'
+  ...
+# Subtest: swap-tools panel has equipment only and no stock purchase or free trial actions
+ok 88 - swap-tools panel has equipment only and no stock purchase or free trial actions
+  ---
+  duration_ms: 10.697333
+  type: 'test'
+  ...
+# Subtest: special watergun matches authoritative press and lean
+ok 89 - special watergun matches authoritative press and lean
+  ---
+  duration_ms: 0.322958
+  type: 'test'
+  ...
+# Subtest: special gluepen matches authoritative press and lean
+ok 90 - special gluepen matches authoritative press and lean
+  ---
+  duration_ms: 0.089125
+  type: 'test'
+  ...
+# Subtest: special scraper matches authoritative press and lean
+ok 91 - special scraper matches authoritative press and lean
+  ---
+  duration_ms: 0.066917
+  type: 'test'
+  ...
+# Subtest: special polishcloth matches authoritative press and lean
+ok 92 - special polishcloth matches authoritative press and lean
+  ---
+  duration_ms: 0.06
+  type: 'test'
+  ...
+# Subtest: adapter exports are available
+ok 93 - adapter exports are available
+  ---
+  duration_ms: 16.445875
+  type: 'test'
+  ...
+# Subtest: real buying -> recordFinished -> claim -> sold -> next buy: 120 -> 115 -> 60 -> 160 -> 200 -> 140
+ok 94 - real buying -> recordFinished -> claim -> sold -> next buy: 120 -> 115 -> 60 -> 160 -> 200 -> 140
+  ---
+  duration_ms: 39.987959
+  type: 'test'
+  ...
+# Subtest: record, reward, sale and reload are idempotent
+ok 95 - record, reward, sale and reload are idempotent
+  ---
+  duration_ms: 10.171625
+  type: 'test'
+  ...
+# Subtest: unsold retains its package and artifact while allowing another affordable purchase
+ok 96 - unsold retains its package and artifact while allowing another affordable purchase
+  ---
+  duration_ms: 4.6495
+  type: 'test'
+  ...
+# Subtest: reject reserve NaN without changing state
+ok 97 - reject reserve NaN without changing state
+  ---
+  duration_ms: 6.253667
+  type: 'test'
+  ...
+# Subtest: reject reserve Infinity without changing state
+ok 98 - reject reserve Infinity without changing state
+  ---
+  duration_ms: 3.501041
+  type: 'test'
+  ...
+# Subtest: reject reserve -Infinity without changing state
+ok 99 - reject reserve -Infinity without changing state
+  ---
+  duration_ms: 1.954625
+  type: 'test'
+  ...
+# Subtest: reject reserve 1.5 without changing state
+ok 100 - reject reserve 1.5 without changing state
+  ---
+  duration_ms: 4.937458
+  type: 'test'
+  ...
+# Subtest: reject reserve 0 without changing state
+ok 101 - reject reserve 0 without changing state
+  ---
+  duration_ms: 10.174416
+  type: 'test'
+  ...
+# Subtest: reject reserve -1 without changing state
+ok 102 - reject reserve -1 without changing state
+  ---
+  duration_ms: 5.165958
+  type: 'test'
+  ...
+# Subtest: reject reserve 1000000 without changing state
+ok 103 - reject reserve 1000000 without changing state
+  ---
+  duration_ms: 2.206208
+  type: 'test'
+  ...
+# Subtest: reject reserve 40 without changing state
+ok 104 - reject reserve 40 without changing state
+  ---
+  duration_ms: 6.058958
+  type: 'test'
+  ...
+# Subtest: reject reserve null without changing state
+ok 105 - reject reserve null without changing state
+  ---
+  duration_ms: 5.77575
+  type: 'test'
+  ...
+# Subtest: reject sold reserve NaN without changing state or storage
+ok 106 - reject sold reserve NaN without changing state or storage
+  ---
+  duration_ms: 4.70625
+  type: 'test'
+  ...
+# Subtest: reject sold reserve Infinity without changing state or storage
+ok 107 - reject sold reserve Infinity without changing state or storage
+  ---
+  duration_ms: 11.827167
+  type: 'test'
+  ...
+# Subtest: reject sold reserve -Infinity without changing state or storage
+ok 108 - reject sold reserve -Infinity without changing state or storage
+  ---
+  duration_ms: 2.84525
+  type: 'test'
+  ...
+# Subtest: reject sold reserve 1.5 without changing state or storage
+ok 109 - reject sold reserve 1.5 without changing state or storage
+  ---
+  duration_ms: 14.083292
+  type: 'test'
+  ...
+# Subtest: reject sold reserve 0 without changing state or storage
+ok 110 - reject sold reserve 0 without changing state or storage
+  ---
+  duration_ms: 6.096542
+  type: 'test'
+  ...
+# Subtest: reject sold reserve -1 without changing state or storage
+ok 111 - reject sold reserve -1 without changing state or storage
+  ---
+  duration_ms: 3.288958
+  type: 'test'
+  ...
+# Subtest: reject sold reserve 1000000 without changing state or storage
+ok 112 - reject sold reserve 1000000 without changing state or storage
+  ---
+  duration_ms: 6.759667
+  type: 'test'
+  ...
+# Subtest: reject sold reserve 9007199254740992 without changing state or storage
+ok 113 - reject sold reserve 9007199254740992 without changing state or storage
+  ---
+  duration_ms: 4.162375
+  type: 'test'
+  ...
+# Subtest: reject sold reserve 40 without changing state or storage
+ok 114 - reject sold reserve 40 without changing state or storage
+  ---
+  duration_ms: 11.951416
+  type: 'test'
+  ...
+# Subtest: reject sold reserve null without changing state or storage
+ok 115 - reject sold reserve null without changing state or storage
+  ---
+  duration_ms: 4.317417
+  type: 'test'
+  ...
+# Subtest: valid sold reserves remain idempotent across the inclusive range and reload
+ok 116 - valid sold reserves remain idempotent across the inclusive range and reload
+  ---
+  duration_ms: 4.280833
+  type: 'test'
+  ...
+# Subtest: old purchase and stock revision migrate without losing held package
+ok 117 - old purchase and stock revision migrate without losing held package
+  ---
+  duration_ms: 17.969333
+  type: 'test'
+  ...
+# Subtest: legacy repair and collection saves migrate using storage enumeration
+ok 118 - legacy repair and collection saves migrate using storage enumeration
+  ---
+  duration_ms: 3.858916
+  type: 'test'
+  ...
+# Subtest: poverty relief only without a held package or unsold artifact
+ok 119 - poverty relief only without a held package or unsold artifact
+  ---
+  duration_ms: 7.239334
+  type: 'test'
+  ...
+# Subtest: original maximum is 999999 and overflow rewards and sales do not settle
+ok 120 - original maximum is 999999 and overflow rewards and sales do not settle
+  ---
+  duration_ms: 11.723166
+  type: 'test'
+  ...
+# Subtest: instances isolate random, time, assets variation and globals
+ok 121 - instances isolate random, time, assets variation and globals
+  ---
+  duration_ms: 10.641291
+  type: 'test'
+  ...
+# Subtest: storage supports Map, localStorage and wx with enumeration and removal
+ok 122 - storage supports Map, localStorage and wx with enumeration and removal
+  ---
+  duration_ms: 12.608916
+  type: 'test'
+  ...
+# Subtest: failed save rolls back enter in memory and storage
+ok 123 - failed save rolls back enter in memory and storage
+  ---
+  duration_ms: 1.681417
+  type: 'test'
+  ...
+# Subtest: failed save rolls back buy in memory and storage
+ok 124 - failed save rolls back buy in memory and storage
+  ---
+  duration_ms: 7.192041
+  type: 'test'
+  ...
+# Subtest: failed save rolls back recordFinished in memory and storage
+ok 125 - failed save rolls back recordFinished in memory and storage
+  ---
+  duration_ms: 1.561959
+  type: 'test'
+  ...
+# Subtest: failed save rolls back prepareAuction in memory and storage
+ok 126 - failed save rolls back prepareAuction in memory and storage
+  ---
+  duration_ms: 1.805709
+  type: 'test'
+  ...
+# Subtest: failed save rolls back claimAwards in memory and storage
+ok 127 - failed save rolls back claimAwards in memory and storage
+  ---
+  duration_ms: 23.280666
+  type: 'test'
+  ...
+# Subtest: failed save rolls back auction in memory and storage
+ok 128 - failed save rolls back auction in memory and storage
+  ---
+  duration_ms: 9.669708
+  type: 'test'
+  ...
+# Subtest: failed save rolls back ensureMarketFunds in memory and storage
+ok 129 - failed save rolls back ensureMarketFunds in memory and storage
+  ---
+  duration_ms: 3.189
+  type: 'test'
+  ...
+# Subtest: failed save rolls back reset in memory and storage
+ok 130 - failed save rolls back reset in memory and storage
+  ---
+  duration_ms: 11.711583
+  type: 'test'
+  ...
+# Subtest: failed save rolls back move in memory and storage
+ok 131 - failed save rolls back move in memory and storage
+  ---
+  duration_ms: 1.554958
+  type: 'test'
+  ...
+# Subtest: failed save rolls back leave in memory and storage
+ok 132 - failed save rolls back leave in memory and storage
+  ---
+  duration_ms: 1.613125
+  type: 'test'
+  ...
+# Subtest: market business bodies and unchanged auction pricing helpers match frozen source
+ok 133 - market business bodies and unchanged auction pricing helpers match frozen source
+  ---
+  duration_ms: 52.309334
+  type: 'test'
+  ...
+# Subtest: original API and auction helper signatures are exposed
+ok 134 - original API and auction helper signatures are exposed
+  ---
+  duration_ms: 0.907792
+  type: 'test'
+  ...
+# Subtest: failed save before writing and false-returning wx save preserve ledger and allow retry
+ok 135 - failed save before writing and false-returning wx save preserve ledger and allow retry
+  ---
+  duration_ms: 2.580458
+  type: 'test'
+  ...
+# Subtest: failed constructor save reports unavailable storage without destroying old save
+ok 136 - failed constructor save reports unavailable storage without destroying old save
+  ---
+  duration_ms: 1.7585
+  type: 'test'
+  ...
+# Subtest: malformed auction extension does not overwrite the saved ledger
+ok 137 - malformed auction extension does not overwrite the saved ledger
+  ---
+  duration_ms: 7.276
+  type: 'test'
+  ...
+# Subtest: mismatched repair is rejected and invalid profile randomness leaves inventory unchanged
+ok 138 - mismatched repair is rejected and invalid profile randomness leaves inventory unchanged
+  ---
+  duration_ms: 5.740209
+  type: 'test'
+  ...
+# Subtest: home bridge is a distinct display-only viewer without a repair model
+ok 139 - home bridge is a distinct display-only viewer without a repair model
+  ---
+  duration_ms: 27.338583
+  type: 'test'
+  ...
+# Subtest: latest repair work pose and tray fit are preserved in the native viewer
+ok 140 - latest repair work pose and tray fit are preserved in the native viewer
+  ---
+  duration_ms: 9.113041
+  type: 'test'
+  ...
+# Subtest: native collection receives scoped globals and uses latest shelf pages
+ok 141 - native collection receives scoped globals and uses latest shelf pages
+  ---
+  duration_ms: 40.768291
+  type: 'test'
+  ...
+# Subtest: bootstrap preserves own immutable host getters
+ok 142 - bootstrap preserves own immutable host getters
+  ---
+  duration_ms: 41.88025
+  type: 'test'
+  ...
+# Subtest: bootstrap preserves inherited immutable host getters
+ok 143 - bootstrap preserves inherited immutable host getters
+  ---
+  duration_ms: 17.4945
+  type: 'test'
+  ...
+# Subtest: native runtime binds shim values lexically and keeps debugger exports on GameGlobal
+ok 144 - native runtime binds shim values lexically and keeps debugger exports on GameGlobal
+  ---
+  duration_ms: 27.119666
+  type: 'test'
+  ...
+# Subtest: native verification fixture executes the already wrapped runtime only once
+ok 145 - native verification fixture executes the already wrapped runtime only once
+  ---
+  duration_ms: 11.905375
+  type: 'test'
+  ...
+# Subtest: native subpackage failure permits a later image retry
+ok 146 - native subpackage failure permits a later image retry
+  ---
+  duration_ms: 31.312959
+  type: 'test'
+  ...
+# Subtest: text scratch pixels match target density without changing logical placement
+ok 147 - text scratch pixels match target density without changing logical placement
+  ---
+  duration_ms: 3.5225
+  type: 'test'
+  ...
+# Subtest: offscreen 3D target enables supported multisampling
+ok 148 - offscreen 3D target enables supported multisampling
+  ---
+  duration_ms: 11.967834
+  type: 'test'
+  ...
+# Subtest: sound off immediately stops rubbing and cached effects while music stays independent
+ok 149 - sound off immediately stops rubbing and cached effects while music stays independent
+  ---
+  duration_ms: 9.653291
+  type: 'test'
+  ...
+# Subtest: music-only mute leaves sound effects and rubbing enabled
+ok 150 - music-only mute leaves sound effects and rubbing enabled
+  ---
+  duration_ms: 0.570084
+  type: 'test'
+  ...
+# Subtest: scrolled flat task tabs intersect the fixed original inner clip
+ok 151 - scrolled flat task tabs intersect the fixed original inner clip
+  ---
+  duration_ms: 15.941958
+  type: 'test'
+  ...
+# Subtest: directory item hit regions intersect both top and bottom clip edges
+ok 152 - directory item hit regions intersect both top and bottom clip edges
+  ---
+  duration_ms: 24.639417
+  type: 'test'
+  ...
+# Subtest: original category filters wrap inside the paper content width
+ok 153 - original category filters wrap inside the paper content width
+  ---
+  duration_ms: 6.000042
+  type: 'test'
+  ...
+# Subtest: partially clipped claim buttons keep visible hit area and disabled state
+ok 154 - partially clipped claim buttons keep visible hit area and disabled state
+  ---
+  duration_ms: 19.738125
+  type: 'test'
+  ...
+# Subtest: task source typography and reward row patterns reflow after filtering
+ok 155 - task source typography and reward row patterns reflow after filtering
+  ---
+  duration_ms: 32.434625
+  type: 'test'
+  ...
+# Subtest: invisible controls are omitted and oversized controls retain only positive horizontal intersections
+ok 156 - invisible controls are omitted and oversized controls retain only positive horizontal intersections
+  ---
+  duration_ms: 1.897958
+  type: 'test'
+  ...
+# Subtest: two repacks retain reward aliases and both original UI lookup paths
+ok 157 - two repacks retain reward aliases and both original UI lookup paths
+  ---
+  duration_ms: 378.9065
+  type: 'test'
+  ...
+# Subtest: repeat delta packing rejects encoded UI before writing any source texture
+ok 158 - repeat delta packing rejects encoded UI before writing any source texture
+  ---
+  duration_ms: 242.512958
+  type: 'test'
+  ...
+# Subtest: watergun accelerates actual partial soil removal and preserves saved depths
+ok 159 - watergun accelerates actual partial soil removal and preserves saved depths
+  ---
+  duration_ms: 3.41775
+  type: 'test'
+  ...
+# Subtest: invalid strength and seam tolerances cannot mutate repair progress
+ok 160 - invalid strength and seam tolerances cannot mutate repair progress
+  ---
+  duration_ms: 0.887
+  type: 'test'
+  ...
+# Subtest: gluepen reaches a nearby real seam that original glue cannot reach
+ok 161 - gluepen reaches a nearby real seam that original glue cannot reach
+  ---
+  duration_ms: 0.264667
+  type: 'test'
+  ...
+# Subtest: v3 inventory has 14 kinds, 40 variants and balanced eight-kind M1 grade-two pool
+ok 162 - v3 inventory has 14 kinds, 40 variants and balanced eight-kind M1 grade-two pool
+  ---
+  duration_ms: 6.153375
+  type: 'test'
+  ...
+# Subtest: v3 stock migration preserves paid packages, repairs, session and tools
+ok 163 - v3 stock migration preserves paid packages, repairs, session and tools
+  ---
+  duration_ms: 16.278542
+  type: 'test'
+  ...
+# Subtest: market tools need no prior sale, keep 60 and reject repeat purchase across reload/reset
+ok 164 - market tools need no prior sale, keep 60 and reject repeat purchase across reload/reset
+  ---
+  duration_ms: 8.413125
+  type: 'test'
+  ...
+# Subtest: tool purchase failure makes exactly one failed write and rolls back equipment/coins
+ok 165 - tool purchase failure makes exactly one failed write and rolls back equipment/coins
+  ---
+  duration_ms: 4.087666
+  type: 'test'
+  ...
+# Subtest: no daily toolshop stock remains and trial applies only to one piece once
+ok 166 - no daily toolshop stock remains and trial applies only to one piece once
+  ---
+  duration_ms: 1.956
+  type: 'test'
+  ...
+# Subtest: new ceramic discoveries cannot replace original blue-and-white set members
+ok 167 - new ceramic discoveries cannot replace original blue-and-white set members
+  ---
+  duration_ms: 6.805875
+  type: 'test'
+  ...
+# Subtest: friend modules match privacy default, strict cloud fields and still-held featured choices
+ok 168 - friend modules match privacy default, strict cloud fields and still-held featured choices
+  ---
+  duration_ms: 5.851958
+  type: 'test'
+  ...
+# Subtest: app installs stable late tool delegate and clears the completed piece trial without changing progress
+ok 169 - app installs stable late tool delegate and clears the completed piece trial without changing progress
+  ---
+  duration_ms: 10.364333
+  type: 'test'
+  ...
+# Subtest: app friend profiles are read-only samples; self settings roll back on failed writes
+ok 170 - app friend profiles are read-only samples; self settings roll back on failed writes
+  ---
+  duration_ms: 3.486708
+  type: 'test'
+  ...
+# Subtest: tool feedback retains live water identity, motion and source guide without brush rubbing
+ok 171 - tool feedback retains live water identity, motion and source guide without brush rubbing
+  ---
+  duration_ms: 3.391
+  type: 'test'
+  ...
+# Subtest: latest equipment and market quotation actions retain friend routes without toolshop stock
+ok 172 - latest equipment and market quotation actions retain friend routes without toolshop stock
+  ---
+  duration_ms: 3.938834
+  type: 'test'
+  ...
+# Subtest: equipment UI exposes only defaults and owned tools, never the removed three-slot shop
+ok 173 - equipment UI exposes only defaults and owned tools, never the removed three-slot shop
+  ---
+  duration_ms: 3.730792
+  type: 'test'
+  ...
+# Subtest: friend UI shows private sample state without wallet or auction data
+ok 174 - friend UI shows private sample state without wallet or auction data
+  ---
+  duration_ms: 3.634583
+  type: 'test'
+  ...
+# Subtest: self profile updates discard sold featured choices and failed preference writes stay private
+ok 175 - self profile updates discard sold featured choices and failed preference writes stay private
+  ---
+  duration_ms: 7.466
+  type: 'test'
+  ...
+# Subtest: live tool effects accelerate real wash depth and widen glue tolerance without changing scraper gate
+ok 176 - live tool effects accelerate real wash depth and widen glue tolerance without changing scraper gate
+  ---
+  duration_ms: 4.421708
+  type: 'test'
+  ...
+# Subtest: retry fee, attempt journal and purchased slot roll back together when save fails
+ok 177 - retry fee, attempt journal and purchased slot roll back together when save fails
+  ---
+  duration_ms: 5.745667
+  type: 'test'
+  ...
+# Subtest: real v3 demo album preserves every cabinet heading, caption, and footer Y
+ok 178 - real v3 demo album preserves every cabinet heading, caption, and footer Y
+  ---
+  duration_ms: 272.649708
+  type: 'test'
+  ...
+# Subtest: real private empty self retains captured settings text and footer geometry
+ok 179 - real private empty self retains captured settings text and footer geometry
+  ---
+  duration_ms: 151.492666
+  type: 'test'
+  ...
+# Subtest: additional public rows add CSS row height and gaps only between rows
+ok 180 - additional public rows add CSS row height and gaps only between rows
+  ---
+  duration_ms: 164.244459
+  type: 'test'
+  ...
+# Subtest: empty public cabinet preserves paragraph cascade, padding, and heading margins
+ok 181 - empty public cabinet preserves paragraph cascade, padding, and heading margins
+  ---
+  duration_ms: 150.350417
+  type: 'test'
+  ...
+# Subtest: real atlas wrapping grows featured and public card rows without cumulative approximations
+ok 182 - real atlas wrapping grows featured and public card rows without cumulative approximations
+  ---
+  duration_ms: 115.185792
+  type: 'test'
+  ...
+# Subtest: self choices replace the source empty paragraph with 36px rows and 4px gaps
+ok 183 - self choices replace the source empty paragraph with 36px rows and 4px gaps
+  ---
+  duration_ms: 129.117542
+  type: 'test'
+  ...
+# Subtest: decoded real tool button pixels follow live lock, purchase, and equip states
+ok 184 - decoded real tool button pixels follow live lock, purchase, and equip states
+  ---
+  duration_ms: 306.8515
+  type: 'test'
+  ...
+# Subtest: water contact plays its own quiet loop and stops when contact or sound is lost
+ok 185 - water contact plays its own quiet loop and stops when contact or sound is lost
+  ---
+  duration_ms: 4.27475
+  type: 'test'
+  ...
+1..185
+# tests 185
+# suites 0
+# pass 185
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3211.308916

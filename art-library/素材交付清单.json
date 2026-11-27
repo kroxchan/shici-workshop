@@ -1,0 +1,66 @@
+{
+  "catalogs": 12,
+  "variants": 35,
+  "rewards": 10,
+  "achievements": 14,
+  "verifiedGLB": 105,
+  "inventory": {
+    "models": {
+      "files": 35,
+      "bytes": 93006308
+    },
+    "fragments": {
+      "files": 35,
+      "bytes": 102850944
+    },
+    "animations": {
+      "files": 35,
+      "bytes": 94273944
+    },
+    "textures": {
+      "files": 175,
+      "bytes": 123761039
+    },
+    "thumbnails": {
+      "files": 35,
+      "bytes": 5287689
+    },
+    "comparisons": {
+      "files": 105,
+      "bytes": 11481691
+    },
+    "details": {
+      "files": 35,
+      "bytes": 3269607
+    },
+    "silhouettes": {
+      "files": 12,
+      "bytes": 144313
+    },
+    "portraits": {
+      "files": 12,
+      "bytes": 4670660
+    },
+    "rewards": {
+      "files": 24,
+      "bytes": 5461005
+    },
+    "categories": {
+      "files": 8,
+      "bytes": 93187
+    },
+    "grades": {
+      "files": 10,
+      "bytes": 30110
+    },
+    "achievements": {
+      "files": 28,
+      "bytes": 92086
+    }
+  },
+  "limitations": [
+    "风格化游戏模型，非馆藏扫描复刻",
+    "完整素材库，未压缩为微信发布包",
+    "污层为可接入遮罩；触控擦除与领奖逻辑未接入原游戏"
+  ]
+}

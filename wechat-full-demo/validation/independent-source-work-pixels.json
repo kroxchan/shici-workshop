@@ -1,0 +1,44 @@
+[
+  {
+    "path": "packages/ui/work-collect.png",
+    "width": 780,
+    "height": 1688,
+    "rgbaSHA256": "9e4adfdd92b9ac61cbba4a5eb6e89914cebf815ddbe03c419f10bf1032431f9a"
+  },
+  {
+    "path": "packages/ui/work-clean.png",
+    "width": 780,
+    "height": 1688,
+    "rgbaSHA256": "a85ee2cd95657b884aed9b6c0136a6658f4d12370e712ad47d922a2019cb9932"
+  },
+  {
+    "path": "packages/ui/work-assemble.png",
+    "width": 780,
+    "height": 1688,
+    "rgbaSHA256": "1ab14f5cdcc967b51c573ff3e692e1fa569177399700bbd0f52831b742a85036"
+  },
+  {
+    "path": "packages/ui/work-fill.png",
+    "width": 780,
+    "height": 1688,
+    "rgbaSHA256": "1ab14f5cdcc967b51c573ff3e692e1fa569177399700bbd0f52831b742a85036"
+  },
+  {
+    "path": "packages/ui/work-scrape.png",
+    "width": 780,
+    "height": 1688,
+    "rgbaSHA256": "1ab14f5cdcc967b51c573ff3e692e1fa569177399700bbd0f52831b742a85036"
+  },
+  {
+    "path": "packages/ui/work-polish.png",
+    "width": 780,
+    "height": 1688,
+    "rgbaSHA256": "87413661a749295a0e93fe6a6fbb6956875ddca3462ce6f8479e5b2f358b7e5b"
+  },
+  {
+    "path": "packages/ui/work-finished.png",
+    "width": 780,
+    "height": 1688,
+    "rgbaSHA256": "b5fee60a59a32d5e4f3bf86d6f299e79b757488b9f7f00bb1d8ee0dc68c878d7"
+  }
+]

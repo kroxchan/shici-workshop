@@ -1,0 +1,101 @@
+.repair-hud,.repair-guide,.repair-effects,.repair-tool{display:none}
+.work-position-controls,.joint-legend{display:none}
+.app[data-view=work]:is([data-step=clean],[data-step=fill],[data-step=scrape],[data-step=polish]) .work-position-controls{display:flex;position:absolute;top:242px;left:0;right:0;justify-content:center;gap:8px;z-index:10}
+.work-position-controls button{padding:4px 12px;border:1px solid #b8a885;border-radius:16px;background:#f7efd8ee;color:#4f6b5b;font-size:12px}
+.work-position-controls button[aria-pressed=true]{background:#526c59;color:#fff6dd}
+.app[data-view=work]:is([data-step=fill],[data-step=scrape]) .joint-legend{display:flex;position:absolute;top:215px;left:0;right:0;justify-content:center;gap:15px;margin:0;z-index:10;font-size:12px;color:#4f6152}
+.joint-legend span::before{content:'';display:inline-block;width:19px;height:5px;border-radius:3px;margin-right:4px;vertical-align:middle}
+.joint-legend .unfilled::before{background:#4d3328}
+.joint-legend .filled::before{background:#de7526;height:8px;box-shadow:inset 0 2px #ffdc8c}
+.joint-legend .scraped::before{background:#537068;height:3px}
+.app[data-view=work] .stage{top:194px;height:458px;width:390px;left:0}
+.app[data-view=work] .work-mat{top:193px;height:470px;left:-12px;width:414px;box-shadow:0 10px 22px #69533228}
+.app[data-view=work] .work-tools{display:none}
+.app[data-view=work] .repair-hud{display:block;position:absolute;left:28px;right:28px;top:125px;z-index:10}
+.repair-hud nav{display:flex;justify-content:space-between;border-bottom:1px solid #b0a08066;padding-bottom:12px;gap:5px}
+.repair-hud nav span{font-size:12px;color:#a7987d;transition:color .35s}
+.repair-hud nav span.current{color:#365f6a;font-weight:bold}
+.repair-hud nav span.done{color:#6b8771}
+.repair-status{display:flex;justify-content:space-between;align-items:center;margin:14px 0 9px}
+.repair-status b{font-size:19px;font-weight:400;letter-spacing:2px}.repair-status small{font-size:12px;color:#7c896c}
+.repair-progress{height:4px;border-radius:3px;background:#b5a38438;overflow:hidden}
+.repair-progress i{display:block;width:var(--progress,0%);height:100%;background:#76978a;border-radius:3px;transition:width .2s}
+.app[data-view=work] .repair-guide{display:block;position:absolute;top:673px;left:15px;right:15px;margin:0;text-align:center;font-size:14px;color:#576e62;z-index:9;letter-spacing:1px}
+.app[data-view=work] .bottom-zone{bottom:20px;left:44px;right:44px}
+.app[data-view=work] .bottom-zone .painted-control{display:none}
+.app[data-view=work] .primary{height:48px;border-width:4px;box-shadow:inset 0 0 0 2px #477599,0 4px 0 #987048}
+.app[data-view=work] .primary strong{font-size:23px;letter-spacing:2px}
+.app[data-view=work] .subline{font-size:11px;margin-top:12px}
+.app[data-view=work]:not([data-step=finished]) .bottom-zone{display:none}
+.app[data-view=work] .work-controls{top:706px}
+.app[data-view=work] .work-controls>span{display:none}
+.app[data-view=work] .work-controls>div{margin:0}
+.app[data-view=work] .repair-effects{display:block;position:absolute;inset:0;z-index:11;pointer-events:none;overflow:hidden}
+.repair-particle{position:absolute;width:4px;height:4px;background:#b89b67;border-radius:40%;animation:debris .6s ease-out forwards}
+.repair-particle.polish{display:none}.repair-particle.fill{background:#f6eaca;width:5px;height:5px}.repair-particle.scrape{background:#d6c5a4;width:7px;height:2px;border-radius:60% 0 60% 0;box-shadow:0 1px 1px #78634144}
+@keyframes debris{from{opacity:.9;transform:translate(-2px,-2px)}to{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(110deg)}}
+.app[data-view=work] .repair-tool.active{display:block;position:absolute;z-index:12;width:46px;height:105px;pointer-events:none;transform:translate(-45%,-90%) rotate(22deg);transform-origin:40% 90%;filter:drop-shadow(3px 5px 2px #584b3444)}
+.repair-tool svg{display:none;width:100%;height:100%}
+.repair-tool[data-kind=clean] .brush,.repair-tool[data-kind=fill] .filler,.repair-tool[data-kind=scrape] .scraper,.repair-tool[data-kind=polish] .cloth{display:block}
+.repair-tool[data-kind=polish]{width:72px!important;height:58px!important;transform:translate(-50%,-50%) rotate(var(--lean,-12deg)) scaleX(calc(2 - var(--press,1))) scaleY(var(--press,1))!important;transition:transform 90ms ease-out}
+.repair-tool[data-kind=scrape]{width:56px!important;height:82px!important;transform:translate(-50%,-88%) rotate(var(--lean,18deg)) scaleY(var(--press,1))!important;transition:transform 75ms ease-out}
+.repair-tool[data-kind=scrape].working,.repair-tool[data-kind=polish].working{animation:none}
+.repair-tool.working{animation:tool-rub .16s ease-in-out infinite alternate}
+@keyframes tool-rub{from{rotate:-3deg}to{rotate:3deg}}
+.viewer3d[data-near=true]{filter:drop-shadow(0 0 4px #e9e1c4)}
+.stage-arrive{animation:stage-label .45s ease-out}
+@keyframes stage-label{from{opacity:.3;transform:translateY(8px)}to{opacity:1;transform:none}}
+.app.just-finished[data-view=work] .stage:after{display:none}
+@keyframes glaze-pass{from{transform:translateX(-100%);opacity:0}30%{opacity:1}to{transform:translateX(100%);opacity:0}}
+.app[data-view=work] .toast{top:90px;font-size:12px;max-width:350px;white-space:normal;text-align:center}
+.app[data-view=work] .work-heading{top:42px}
+@media(prefers-reduced-motion:reduce){.repair-tool.working,.repair-particle,.stage-arrive{animation:none}.repair-particle{display:none}}
+.app.reduced .repair-particle{display:none}
+.repair-tool[data-kind=clean].working{animation:none}
+.repair-tool[data-kind=clean]{transform:translate(-45%,-90%) rotate(var(--lean,22deg))!important;transition:transform 80ms linear}
+.bristles{transform-box:fill-box;transform-origin:50% 0%;transform:skewX(var(--bend,0deg)) scaleY(var(--press,1));transition:transform 90ms ease-out}
+.repair-particle.clean{border-radius:60% 40% 60% 40%;background:#a9c8ca;opacity:.75;width:var(--drop,3px);height:var(--drop,3px)}
+.wet-stroke{position:absolute;width:28px;height:12px;border-radius:50%;background:radial-gradient(ellipse,#e8f8f655,#bddedd11 65%,transparent 70%);pointer-events:none;animation:wet-fade .55s ease-out forwards}
+@keyframes wet-fade{to{opacity:0;transform:scale(1.3)}}
+.app.reduced .wet-stroke{display:none}
+@media(prefers-reduced-motion:reduce){.wet-stroke{display:none}.bristles{transition:none}}
+.polish-sheen{position:absolute;width:30px;height:13px;border-radius:50%;background:radial-gradient(ellipse,#fffdf51c,transparent 72%);pointer-events:none;animation:wet-fade .35s ease-out forwards}
+.app.reduced .polish-sheen{display:none}
+@media(prefers-reduced-motion:reduce){.polish-sheen{display:none}.repair-tool[data-kind=polish],.repair-tool[data-kind=scrape]{transition:none}}
+
+/* One continuous table, with small paper labels at its edges. */
+.app[data-view=work] .world{opacity:0;mask-image:none}
+.app[data-view=work] .work-mat{inset:0;width:390px;height:844px;border-radius:0;box-shadow:none;overflow:hidden;background:#9aba9e}
+.app[data-view=work] .work-mat img{height:100%;width:100%;object-fit:cover;object-position:52% center;opacity:.8}
+.app[data-view=work] .work-mat:after{content:"";position:absolute;inset:0;background:linear-gradient(#f5edcd99,transparent 24%,transparent 87%,#a7774599);pointer-events:none}
+.app[data-view=work] .stage{top:116px;left:0;width:390px;height:668px;transition:none}
+.app[data-view=work] .work-heading{top:34px;left:20px;right:24px;align-items:flex-start}
+.app[data-view=work] .work-heading small{font-size:10px;letter-spacing:4px;color:#63765c}
+.app[data-view=work] .work-heading h2{font-size:22px;color:#405c52;margin-top:5px}
+.app[data-view=work] .back{width:44px;height:44px;padding:0;border-radius:50%;border:1px solid #a28b63;background:#f6edcee8;box-shadow:0 3px 0 #866a4933;font-size:30px}
+.app[data-view=work] .back span{display:none}
+.app[data-view=work] .repair-hud{top:112px;left:22px;right:auto;max-width:240px;pointer-events:none;transform:rotate(-2deg)}
+.repair-hud nav{display:none}
+.repair-status{margin:0;gap:14px;align-items:center;padding:11px 17px 12px;background:#fcf3dbe8;border:1px solid #c5b58e;box-shadow:2px 3px 0 #71573315;border-radius:2px 7px 3px 5px}
+.repair-status b{font-size:19px;letter-spacing:3px;color:#46665f}
+.repair-status small{font-size:12px;color:#837b5d}
+.repair-progress{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.app[data-view=work] .repair-guide{top:188px;left:28px;right:28px;text-align:center;font-size:13px;color:#4f6b5b;letter-spacing:.5px;text-shadow:0 1px #fff9d9}
+.tray-caption,.bench-note{display:none;pointer-events:none}
+.app[data-view=work] .tray-caption{display:block;position:absolute;top:764px;left:0;right:0;text-align:center;color:#665840;font-size:12px;letter-spacing:2px;z-index:8}
+.app[data-view=work]:not([data-step=collect]):not([data-step=clean]):not([data-step=assemble]) .tray-caption{display:none}
+.app[data-view=work] .bench-note{display:block;position:absolute;right:28px;bottom:22px;font-size:11px;letter-spacing:4px;color:#705333;z-index:7;opacity:.6}
+.app[data-view=work] .work-tools{display:block}
+.app[data-view=work] .tool-brush{left:28px;top:204px;width:25px;height:94px;transform:rotate(-15deg);opacity:.8}
+.app[data-view=work] .tool-cloth{right:23px;top:231px;width:43px;height:37px;transform:rotate(12deg);opacity:.9}
+.app[data-view=work][data-step=clean] .tool-brush{opacity:.3}
+.app[data-view=work][data-step=polish] .tool-cloth{opacity:.3}
+.app[data-view=work] .toast{top:86px;padding:8px 15px;background:#526c5de8}
+.app[data-view=work] .work-controls{top:auto;bottom:147px;z-index:9}
+.app[data-view=work] .work-controls button{background:#f7efd8df;border-color:#b8a885;box-shadow:0 2px 0 #8f765655}
+.app[data-view=work] .bottom-zone{bottom:60px;left:54px;right:54px}
+.app[data-view=work] .primary{height:53px}
+.app[data-view=work] .subline{letter-spacing:1px;color:#53634c;font-size:11px}
+.app[data-view=work][data-step=finished] .repair-hud{top:121px}
+.app[data-view=work][data-step=finished] .stage{top:160px;height:475px}
+.app[data-view=work][data-step=finished] .repair-guide{top:600px}

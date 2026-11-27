@@ -1,0 +1,539 @@
+{
+  "samples": [
+    {
+      "width": 390,
+      "height": 844,
+      "time": 6000,
+      "originalState": {
+        "phase": "0.000",
+        "hidden": false,
+        "frame": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844,
+          "top": 0,
+          "right": 390,
+          "bottom": 844,
+          "left": 0
+        },
+        "canvas": [
+          390,
+          844
+        ]
+      },
+      "mae": 0.223906306963179,
+      "changedOver8Percent": 0.8883217887957224,
+      "maximum": 59,
+      "regional": {
+        "sky": 0,
+        "person": 0.0071043771043771044,
+        "plate": 0.023256802721088436,
+        "primary": 0.002531908990011099
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "time": 6600,
+      "originalState": {
+        "phase": "0.600",
+        "hidden": false,
+        "frame": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844,
+          "top": 0,
+          "right": 390,
+          "bottom": 844,
+          "left": 0
+        },
+        "canvas": [
+          390,
+          844
+        ]
+      },
+      "mae": 0.22877324097703244,
+      "changedOver8Percent": 0.9013853445133067,
+      "maximum": 59,
+      "regional": {
+        "sky": 0.026241758241758242,
+        "person": 0.0071043771043771044,
+        "plate": 0.023256802721088436,
+        "primary": 0.06794533851276359
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "time": 7250,
+      "originalState": {
+        "phase": "1.250",
+        "hidden": false,
+        "frame": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844,
+          "top": 0,
+          "right": 390,
+          "bottom": 844,
+          "left": 0
+        },
+        "canvas": [
+          390,
+          844
+        ]
+      },
+      "mae": 0.2261291367926439,
+      "changedOver8Percent": 0.9041195771053591,
+      "maximum": 64,
+      "regional": {
+        "sky": 0.03501831501831502,
+        "person": 0.007272727272727273,
+        "plate": 0.023639455782312926,
+        "primary": 0.002531908990011099
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "time": 8500,
+      "originalState": {
+        "phase": "2.500",
+        "hidden": false,
+        "frame": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844,
+          "top": 0,
+          "right": 390,
+          "bottom": 844,
+          "left": 0
+        },
+        "canvas": [
+          390,
+          844
+        ]
+      },
+      "mae": 0.2262374934175882,
+      "changedOver8Percent": 0.90017013002795,
+      "maximum": 61,
+      "regional": {
+        "sky": 0.030901098901098902,
+        "person": 0.007441077441077441,
+        "plate": 0.025935374149659865,
+        "primary": 0.002531908990011099
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "time": 10800,
+      "originalState": {
+        "phase": "4.800",
+        "hidden": false,
+        "frame": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844,
+          "top": 0,
+          "right": 390,
+          "bottom": 844,
+          "left": 0
+        },
+        "canvas": [
+          390,
+          844
+        ]
+      },
+      "mae": 0.2243863166848949,
+      "changedOver8Percent": 0.891359825009114,
+      "maximum": 67,
+      "regional": {
+        "sky": 0.020996336996336996,
+        "person": 0.0071043771043771044,
+        "plate": 0.023256802721088436,
+        "primary": 0.002531908990011099
+      }
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "time": 6000,
+      "originalState": {
+        "phase": "0.000",
+        "hidden": false,
+        "frame": {
+          "x": 0,
+          "y": 0.23077392578125,
+          "width": 375,
+          "height": 811.5384521484375,
+          "top": 0.23077392578125,
+          "right": 375,
+          "bottom": 811.7692260742188,
+          "left": 0
+        },
+        "canvas": [
+          390,
+          844
+        ]
+      },
+      "mae": 1.390201423097975,
+      "changedOver8Percent": 5.148768472906403,
+      "maximum": 118,
+      "regional": {
+        "sky": 0.19456,
+        "person": 5.6713131313131315,
+        "plate": 4.163392857142857,
+        "primary": 0.009087125416204218
+      }
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "time": 6600,
+      "originalState": {
+        "phase": "0.600",
+        "hidden": false,
+        "frame": {
+          "x": 0,
+          "y": 0.23077392578125,
+          "width": 375,
+          "height": 811.5384521484375,
+          "top": 0.23077392578125,
+          "right": 375,
+          "bottom": 811.7692260742188,
+          "left": 0
+        },
+        "canvas": [
+          390,
+          844
+        ]
+      },
+      "mae": 1.4025801860974274,
+      "changedOver8Percent": 5.192446633825944,
+      "maximum": 117,
+      "regional": {
+        "sky": 0.24146285714285715,
+        "person": 5.680673400673401,
+        "plate": 4.163222789115646,
+        "primary": 0.11289539400665927
+      }
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "time": 7250,
+      "originalState": {
+        "phase": "1.250",
+        "hidden": false,
+        "frame": {
+          "x": 0,
+          "y": 0.23077392578125,
+          "width": 375,
+          "height": 811.5384521484375,
+          "top": 0.23077392578125,
+          "right": 375,
+          "bottom": 811.7692260742188,
+          "left": 0
+        },
+        "canvas": [
+          390,
+          844
+        ]
+      },
+      "mae": 1.3979419813902572,
+      "changedOver8Percent": 5.161904761904762,
+      "maximum": 120,
+      "regional": {
+        "sky": 0.24393142857142858,
+        "person": 5.713097643097643,
+        "plate": 4.177423469387755,
+        "primary": 0.009087125416204218
+      }
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "time": 8500,
+      "originalState": {
+        "phase": "2.500",
+        "hidden": false,
+        "frame": {
+          "x": 0,
+          "y": 0.23077392578125,
+          "width": 375,
+          "height": 811.5384521484375,
+          "top": 0.23077392578125,
+          "right": 375,
+          "bottom": 811.7692260742188,
+          "left": 0
+        },
+        "canvas": [
+          390,
+          844
+        ]
+      },
+      "mae": 1.4087093596059113,
+      "changedOver8Percent": 5.203940886699508,
+      "maximum": 118,
+      "regional": {
+        "sky": 0.2457904761904762,
+        "person": 5.817845117845118,
+        "plate": 4.346130952380952,
+        "primary": 0.009087125416204218
+      }
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "time": 10800,
+      "originalState": {
+        "phase": "4.800",
+        "hidden": false,
+        "frame": {
+          "x": 0,
+          "y": 0.23077392578125,
+          "width": 375,
+          "height": 811.5384521484375,
+          "top": 0.23077392578125,
+          "right": 375,
+          "bottom": 811.7692260742188,
+          "left": 0
+        },
+        "canvas": [
+          390,
+          844
+        ]
+      },
+      "mae": 1.3929261083743842,
+      "changedOver8Percent": 5.182266009852217,
+      "maximum": 117,
+      "regional": {
+        "sky": 0.2247009523809524,
+        "person": 5.687710437710438,
+        "plate": 4.163137755102041,
+        "primary": 0.009087125416204218
+      }
+    }
+  ],
+  "errors": [],
+  "source-layers-390": [
+    {
+      "s": ".scenery-motion",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844,
+        "top": 0,
+        "right": 390,
+        "bottom": 844,
+        "left": 0
+      },
+      "opacity": "1",
+      "filter": "none",
+      "transform": "none",
+      "imageRendering": "auto"
+    },
+    {
+      "s": ".hand-motion",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844,
+        "top": 0,
+        "right": 390,
+        "bottom": 844,
+        "left": 0
+      },
+      "opacity": "1",
+      "filter": "none",
+      "transform": "none",
+      "imageRendering": "auto"
+    },
+    {
+      "s": ".scene-body",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844,
+        "top": 0,
+        "right": 390,
+        "bottom": 844,
+        "left": 0
+      },
+      "opacity": "1",
+      "filter": "none",
+      "transform": "none",
+      "imageRendering": "auto"
+    },
+    {
+      "s": ".world",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844,
+        "top": 0,
+        "right": 390,
+        "bottom": 844,
+        "left": 0
+      },
+      "opacity": "1",
+      "filter": "none",
+      "transform": "none",
+      "imageRendering": "auto"
+    },
+    {
+      "s": ".scene-frame",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844,
+        "top": 0,
+        "right": 390,
+        "bottom": 844,
+        "left": 0
+      },
+      "opacity": "1",
+      "filter": "none",
+      "transform": "matrix(1, 0, 0, 1, -195, -422)",
+      "imageRendering": "auto"
+    }
+  ],
+  "environment-390": {
+    "innerWidth": 390,
+    "innerHeight": 844,
+    "dpr": 1,
+    "canvas": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844,
+      "top": 0,
+      "right": 390,
+      "bottom": 844,
+      "left": 0
+    },
+    "backing": [
+      390,
+      844
+    ]
+  },
+  "touch-390": "primary",
+  "source-layers-375": [
+    {
+      "s": ".scenery-motion",
+      "rect": {
+        "x": 0,
+        "y": 0.23077392578125,
+        "width": 375,
+        "height": 811.5384521484375,
+        "top": 0.23077392578125,
+        "right": 375,
+        "bottom": 811.7692260742188,
+        "left": 0
+      },
+      "opacity": "1",
+      "filter": "none",
+      "transform": "none",
+      "imageRendering": "auto"
+    },
+    {
+      "s": ".hand-motion",
+      "rect": {
+        "x": 0,
+        "y": 0.23077392578125,
+        "width": 375,
+        "height": 811.5384521484375,
+        "top": 0.23077392578125,
+        "right": 375,
+        "bottom": 811.7692260742188,
+        "left": 0
+      },
+      "opacity": "1",
+      "filter": "none",
+      "transform": "none",
+      "imageRendering": "auto"
+    },
+    {
+      "s": ".scene-body",
+      "rect": {
+        "x": 0,
+        "y": 0.23077392578125,
+        "width": 375,
+        "height": 811.5384521484375,
+        "top": 0.23077392578125,
+        "right": 375,
+        "bottom": 811.7692260742188,
+        "left": 0
+      },
+      "opacity": "1",
+      "filter": "none",
+      "transform": "none",
+      "imageRendering": "auto"
+    },
+    {
+      "s": ".world",
+      "rect": {
+        "x": 0,
+        "y": 0.23077392578125,
+        "width": 375,
+        "height": 811.5384521484375,
+        "top": 0.23077392578125,
+        "right": 375,
+        "bottom": 811.7692260742188,
+        "left": 0
+      },
+      "opacity": "1",
+      "filter": "none",
+      "transform": "none",
+      "imageRendering": "auto"
+    },
+    {
+      "s": ".scene-frame",
+      "rect": {
+        "x": 0,
+        "y": 0.23077392578125,
+        "width": 375,
+        "height": 811.5384521484375,
+        "top": 0.23077392578125,
+        "right": 375,
+        "bottom": 811.7692260742188,
+        "left": 0
+      },
+      "opacity": "1",
+      "filter": "none",
+      "transform": "matrix(0.961538, 0, 0, 0.961538, -195, -422)",
+      "imageRendering": "auto"
+    }
+  ],
+  "environment-375": {
+    "innerWidth": 375,
+    "innerHeight": 812,
+    "dpr": 1,
+    "canvas": {
+      "x": 0,
+      "y": 0,
+      "width": 375,
+      "height": 812,
+      "top": 0,
+      "right": 375,
+      "bottom": 812,
+      "left": 0
+    },
+    "backing": [
+      375,
+      812
+    ]
+  },
+  "touch-375": "primary"
+}

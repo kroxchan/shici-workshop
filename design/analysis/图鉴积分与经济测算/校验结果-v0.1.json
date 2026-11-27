@@ -1,0 +1,41 @@
+{
+  "status": "passed",
+  "versions": 35,
+  "maximumPoints": 1100,
+  "minimumFullCatalogPoints": 640,
+  "newCoins": 4150,
+  "totalRewardCoins": 10400,
+  "independentEarlyPathChecks": {
+    "A": {
+      "exact_first3_pct": 0,
+      "monte_carlo_first3_pct": 0.0,
+      "sample_size": 100000
+    },
+    "B": {
+      "exact_first3_pct": 0,
+      "monte_carlo_first3_pct": 0.0,
+      "sample_size": 100000
+    },
+    "first_purchase_boundary_113": {
+      "exact_first3_pct": 69.99999999999967,
+      "monte_carlo_first3_pct": 69.806,
+      "sample_size": 100000
+    }
+  },
+  "entryFees": {
+    "defaultCosts": [
+      60,
+      165,
+      540,
+      1300
+    ],
+    "defaultFloor": [
+      2,
+      3,
+      4,
+      4
+    ],
+    "B30": 0.058
+  },
+  "links": "all local document links exist"
+}

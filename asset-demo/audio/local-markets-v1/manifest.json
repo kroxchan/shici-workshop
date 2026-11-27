@@ -1,0 +1,102 @@
+[
+  {
+    "id": "bgm_market_m1",
+    "scene": "market_M1",
+    "marketId": "M1",
+    "name": "巷口旧物摊 · 槐下闲步",
+    "bpm": 92,
+    "key": "D major",
+    "instruments": [
+      "Nylon Guitar",
+      "Grand Piano",
+      "Acoustic Bass",
+      "Wood Block"
+    ],
+    "seconds": 41.739125,
+    "sampleRate": 32000,
+    "channels": 2,
+    "peakDbFS": -3.56,
+    "rmsDbFS": -19.58,
+    "loopJoinPeak": 0.0,
+    "file": "bgm_market_m1.wav",
+    "loop": true,
+    "meter": "2/4",
+    "bars": 32,
+    "origin": "独立原创MIDI作曲；GeneralUser GS v2.0.3 乐器采样本地渲染；非现场演奏、非付费AI生成"
+  },
+  {
+    "id": "bgm_market_m2",
+    "scene": "market_M2",
+    "marketId": "M2",
+    "name": "古玩街 · 老街拾趣",
+    "bpm": 112,
+    "key": "C major",
+    "instruments": [
+      "Marimba",
+      "Nylon Guitar",
+      "Pizzicato Strings",
+      "Acoustic Bass",
+      "Wood Block"
+    ],
+    "seconds": 34.285719,
+    "sampleRate": 32000,
+    "channels": 2,
+    "peakDbFS": -4.9,
+    "rmsDbFS": -19.58,
+    "loopJoinPeak": 0.0,
+    "file": "bgm_market_m2.wav",
+    "loop": true,
+    "meter": "4/4",
+    "bars": 16,
+    "origin": "独立原创MIDI作曲；GeneralUser GS v2.0.3 乐器采样本地渲染；非现场演奏、非付费AI生成"
+  },
+  {
+    "id": "bgm_market_m3",
+    "scene": "market_M3",
+    "marketId": "M3",
+    "name": "河畔雅集 · 水岸清风",
+    "bpm": 88,
+    "key": "F major",
+    "instruments": [
+      "Koto",
+      "Orchestral Harp",
+      "Cello"
+    ],
+    "seconds": 49.090906,
+    "sampleRate": 32000,
+    "channels": 2,
+    "peakDbFS": -3.62,
+    "rmsDbFS": -19.58,
+    "loopJoinPeak": 0.0,
+    "file": "bgm_market_m3.wav",
+    "loop": true,
+    "meter": "6/8",
+    "bars": 24,
+    "origin": "独立原创MIDI作曲；GeneralUser GS v2.0.3 乐器采样本地渲染；非现场演奏、非付费AI生成"
+  },
+  {
+    "id": "bgm_market_m4",
+    "scene": "market_M4",
+    "marketId": "M4",
+    "name": "名家珍藏会 · 华堂会珍",
+    "bpm": 84,
+    "key": "Bb major",
+    "instruments": [
+      "Grand Piano",
+      "Fast Strings",
+      "Orchestral Harp",
+      "Cello"
+    ],
+    "seconds": 45.714281,
+    "sampleRate": 32000,
+    "channels": 2,
+    "peakDbFS": -2.85,
+    "rmsDbFS": -22.09,
+    "loopJoinPeak": 0.0,
+    "file": "bgm_market_m4.wav",
+    "loop": true,
+    "meter": "4/4",
+    "bars": 16,
+    "origin": "独立原创MIDI作曲；GeneralUser GS v2.0.3 乐器采样本地渲染；非现场演奏、非付费AI生成"
+  }
+]

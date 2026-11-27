@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "offline": true,
+  "requests": [],
+  "errors": [],
+  "rewards": 10,
+  "current": {
+    "id": "C001",
+    "name": "花卉青花盘",
+    "grade": 3,
+    "state": {
+      "spread": 0,
+      "dirt": 0,
+      "seam": 0,
+      "polish": 1
+    },
+    "pieces": 6,
+    "replaying": false,
+    "rotating": false,
+    "catalogSource": "inline"
+  },
+  "overflow": false,
+  "images": []
+}

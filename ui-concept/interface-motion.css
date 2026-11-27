@@ -1,0 +1,149 @@
+/* Every control remains in the shared reference frame. */
+.painted-control{display:none;pointer-events:none}
+.app[data-view=home] button>.painted-control{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:fill;opacity:1}
+.app[data-view=home] .cabinet{left:13.19px;top:292.48px;width:87.40px;height:33.41px}
+.app[data-view=home] .market{left:279.51px;top:290.40px;width:99.77px;height:35.06px}
+.app[data-view=home] .wallet{left:9.07px;top:55.28px;width:102.24px;height:39.6px}
+.app[data-view=home] .settings{right:auto;left:335.58px;top:54.87px;width:49.47px;height:48.27px}
+.app[data-view=home] .bottom-zone{left:70.08px;right:auto;top:637.74px;width:259.72px;height:92.41px}
+.app[data-view=home] .primary{overflow:visible}
+.app[data-view=home] .primary:after{
+  content:"";position:absolute;inset:17% 9%;border-radius:15px;pointer-events:none;
+  background:linear-gradient(105deg,transparent 20%,#fffbea00 35%,#fffbea9c 48%,#fffbea00 61%,transparent 80%);
+  background-size:260% 100%;animation:button-sheen 6s ease-in-out 1.8s infinite;opacity:.55;
+}
+.app[data-view=home] .cabinet .painted-control{animation:control-enter .7s cubic-bezier(.18,.9,.28,1.22) .2s backwards}
+.app[data-view=home] .market .painted-control{animation:control-enter .7s cubic-bezier(.18,.9,.28,1.22) .32s backwards}
+.app[data-view=home] .wallet .painted-control,.app[data-view=home] .settings .painted-control{animation:control-enter .65s cubic-bezier(.18,.9,.28,1.22) .1s backwards}
+.app[data-view=home] .primary .painted-control{animation:control-enter .85s cubic-bezier(.18,.9,.28,1.22) .5s backwards}
+.scene-frame{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+button{transition:transform .14s ease,filter .14s ease}
+button.pressed{transform:translateY(2px) scale(.95)!important;filter:brightness(.92)}
+.painted-control{filter:drop-shadow(0 1px 1px #72553725)}
+.app[data-view=home] .place:hover{transform:translateY(-2px) rotate(-.7deg)}
+.app[data-view=home] .settings:hover{transform:rotate(9deg)}
+.app.dialog-open[data-panel=market] .scene-frame{transform:translate(-50%,-50%) scale(calc(var(--scene-scale,1)*1.035))}
+.modal{perspective:1100px}
+.modal[data-kind=collection] .panel{
+  transform-origin:12% 50%;animation:book-open .65s cubic-bezier(.15,.8,.2,1) both;
+  border-left-width:8px;box-shadow:0 9px 0 #755331,0 20px 50px #283e4660,inset 9px 0 12px #bda67722;
+}
+.modal[data-kind=market] .panel{animation:market-open .6s cubic-bezier(.18,.9,.28,1.13) both}
+.modal .item{animation:item-enter .45s ease-out both;animation-delay:calc(.22s + var(--i,0)*.09s)}
+.modal.closing .panel{animation:panel-exit .22s ease-in both}
+.modal.closing .shade{animation:shade-exit .22s ease-in both}
+.market-canopy{height:35px;margin:-2px -16px 15px}
+.market-canopy svg{width:100%;height:100%;overflow:visible}
+.bird-layer{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+.bird{position:absolute;top:0;left:0;width:27px;height:20px;offset-rotate:0deg;opacity:0}
+.bird svg{width:100%;height:100%;overflow:visible}
+.bird-one{offset-path:path("M -25 152 C 34 105 60 132 112 117 C 169 93 204 149 260 113 C 315 76 350 103 418 92");animation:bird-flight 14s linear .5s infinite}
+.bird-two{offset-path:path("M 420 240 C 345 199 320 232 263 189 C 190 133 159 180 101 144 C 50 119 14 150 -22 125");animation:bird-flight 17s linear 6s infinite}
+.bird-two svg{transform:scaleX(-1)}
+.wing{transform-box:view-box;transform-origin:31px 30px;animation:wingbeat .32s ease-in-out infinite}
+.far-wing{animation-delay:-.12s}
+.bird-two .wing{animation-duration:.37s}
+.app[data-view=work] .bird-layer{display:none}
+.app.dialog-open .bird,.app.dialog-open .wing,.app.dialog-open .primary:after{animation-play-state:paused}
+.app.reduced .bird-layer{display:none}
+@media(prefers-reduced-motion:reduce){.bird-layer{display:none}}
+@keyframes control-enter{from{opacity:0;transform:translateY(12px) scale(.88)}to{opacity:1;transform:none}}
+@keyframes button-sheen{0%,65%{background-position:130% 0;opacity:0}70%{opacity:.6}88%{background-position:-30% 0;opacity:.6}100%{background-position:-30% 0;opacity:0}}
+@keyframes book-open{from{opacity:0;transform:translateX(-30px) rotateY(-38deg) scale(.94)}to{opacity:1;transform:none}}
+@keyframes market-open{from{opacity:0;transform:translateY(75px) scale(.92) rotate(-2deg)}to{opacity:1;transform:none}}
+@keyframes item-enter{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
+@keyframes panel-exit{to{opacity:0;transform:translateY(18px) scale(.96)}}
+@keyframes shade-exit{to{opacity:0}}
+@keyframes bird-flight{0%{offset-distance:0%;opacity:0;scale:.78}3%{opacity:1}20%{scale:1}40%{opacity:1}46%{offset-distance:100%;opacity:0;scale:.7}100%{offset-distance:100%;opacity:0}}
+@keyframes wingbeat{0%,100%{transform:rotate(-12deg) scaleY(1)}50%{transform:rotate(16deg) scaleY(.26)}}
+
+/* A single phase owns the cover, layout swap and destination entrance. */
+.stage{transition:none}
+.transition{animation:none;background:#f7eed5;opacity:0}
+.app[data-phase=boot] .transition,.app[data-phase=covered] .transition{opacity:1}
+.app[data-phase=boot] .scene-frame *,.app[data-phase=covered] .scene-frame *{
+  transition:none!important;animation:none!important;
+}
+.app[data-phase=entering] .transition{opacity:1;animation:curtain-rise .7s var(--ease) both}
+.app[data-phase=entering] .scene-frame{animation:scene-arrive 1.45s var(--ease) both}
+.app[data-phase=entering][data-view=work] .work-mat{animation:mat-arrive .8s var(--ease) .12s both}
+.app[data-phase=entering][data-view=work] .viewer3d{animation:dish-arrive .85s var(--ease) .28s both}
+.app[data-phase=entering][data-view=work] .tool-brush{animation:brush-arrive .9s var(--ease) .36s both}
+.app[data-phase=entering][data-view=work] .tool-cloth{animation:cloth-arrive .9s var(--ease) .44s both}
+.app[data-phase=entering][data-view=work] .work-heading,
+.app[data-phase=entering][data-view=work] .work-controls,
+.app[data-phase=entering][data-view=work] .bottom-zone{animation:control-enter .6s var(--ease) .65s both}
+@keyframes curtain-rise{from{clip-path:inset(0)}to{clip-path:inset(0 0 100% 0)}}
+@keyframes scene-arrive{
+  from{transform:translate(-50%,-50%) scale(calc(var(--scene-scale,1)*1.045))}
+  to{transform:translate(-50%,-50%) scale(var(--scene-scale,1))}
+}
+@keyframes mat-arrive{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}
+@keyframes dish-arrive{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes brush-arrive{from{opacity:0;transform:translate(-28px,20px) rotate(-34deg)}to{opacity:1;transform:rotate(-24deg)}}
+@keyframes cloth-arrive{from{opacity:0;transform:translate(28px,20px) rotate(18deg)}to{opacity:1;transform:rotate(9deg)}}
+.app.reduced[data-phase=entering] .transition{opacity:0}
+@media(prefers-reduced-motion:reduce){.app[data-phase=entering] .transition{opacity:0}}
+
+/* The original painted lintel is the scroll's upper roller and title. */
+@property --roll-top{syntax:"<length>";inherits:true;initial-value:0px}
+@property --roll-bottom{syntax:"<length>";inherits:true;initial-value:870px}
+.scene-body{position:absolute;inset:0}
+.home-subjects,.scenery-motion{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+.app[data-view=work] .home-subjects,.app[data-view=work] .scenery-motion{display:none}
+.scroll-head{position:absolute;left:0;top:var(--roll-top);width:390px;height:105px;z-index:18;pointer-events:none}
+.scroll-foot{
+  position:absolute;left:-7px;top:var(--roll-bottom);width:404px;height:25px;z-index:18;
+  border:2px solid #8f633f;border-radius:8px;background:linear-gradient(#efd0a0,#ca985e 46%,#e9bd84 55%,#b67e4d);
+  box-shadow:0 5px 8px #573d3433,inset 0 3px 0 #f8dfb2;
+  pointer-events:none;opacity:0;
+}
+.scroll-foot:before,.scroll-foot:after{content:"";position:absolute;top:-4px;width:12px;height:29px;background:#cd9d68;border:2px solid #8c623e;border-radius:5px}
+.scroll-foot:before{left:1px}.scroll-foot:after{right:1px}
+.scroll-foot i{position:absolute;inset:8px 15px;border-top:1px solid #91674080;border-bottom:1px solid #f8d8a0}
+.scroll-foot{background-image:url("assets/scroll-roller.png");background-size:100% 100%}
+.app[data-view=work] .scroll-head,.app[data-view=work] .scroll-foot{display:none}
+.app[data-view=home][data-phase=boot] .scene-frame,
+.app[data-view=home][data-phase=covered] .scene-frame{--roll-top:357px;--roll-bottom:457px}
+.app[data-view=home][data-phase=boot] .scene-body,
+.app[data-view=home][data-phase=covered] .scene-body{visibility:hidden}
+.app[data-view=home][data-phase=boot] .transition,
+.app[data-view=home][data-phase=covered] .transition{opacity:0}
+.app[data-view=home][data-phase=entering] .transition{opacity:0;animation:none}
+.app[data-view=home][data-phase=entering] .scene-frame{
+  animation:scroll-open 2.7s linear both;
+}
+.app[data-view=home][data-phase=entering] .scene-body{
+  clip-path:inset(var(--roll-top) 0 calc(844px - var(--roll-bottom)) 0);
+  animation:scroll-picture .45s ease-out .32s backwards;
+}
+.app[data-view=home][data-phase=entering] .scroll-foot{animation:roller-away 2.7s linear both}
+.app[data-view=home][data-phase=entering] .home-subjects,
+.app[data-view=home][data-phase=entering] .scenery-motion,
+.app[data-view=home][data-phase=entering] .stage,
+.app[data-view=home][data-phase=entering] .home-contact,
+.app[data-view=home][data-phase=entering] .home-front,
+.app[data-view=home][data-phase=entering] .hand-motion{
+  animation:subjects-land 1.05s cubic-bezier(.18,.75,.24,1) .9s both;
+}
+.app[data-view=home][data-phase=entering] .cabinet .painted-control,
+.app[data-view=home][data-phase=entering] .market .painted-control{animation-delay:1.15s}
+.app[data-view=home][data-phase=entering] .wallet .painted-control,
+.app[data-view=home][data-phase=entering] .settings .painted-control{animation-delay:1.8s}
+.app[data-view=home][data-phase=entering] .primary .painted-control{animation-delay:1.95s;animation-duration:.7s}
+@keyframes scroll-open{
+  0%,12%{--roll-top:357px;--roll-bottom:457px}
+  52%{--roll-top:24px;--roll-bottom:788px}
+  65%,100%{--roll-top:0px;--roll-bottom:870px}
+}
+@keyframes roller-away{0%,55%{opacity:1}67%,100%{opacity:0}}
+@keyframes scroll-picture{from{opacity:0}to{opacity:1}}
+@keyframes subjects-land{
+  0%{translate:0 -28px;filter:opacity(0)}
+  55%{filter:opacity(1)}
+  76%{translate:0 3px}
+  100%{translate:0 0;filter:opacity(1)}
+}
+.app.reduced .scene-body{clip-path:none!important;visibility:visible!important}
+.app.reduced .scroll-head{top:0}
+@media(prefers-reduced-motion:reduce){.scene-body{clip-path:none!important;visibility:visible!important}.scroll-head{top:0}}

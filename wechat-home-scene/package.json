@@ -1,0 +1,1 @@
+{"name":"shici-wechat-home-scene","private":true,"type":"module","scripts":{"capture":"node tools/capture.mjs","test":"node --test tests/*.test.mjs","build":"node tools/build.mjs","verify":"node tools/verify.mjs"},"devDependencies":{"@napi-rs/canvas":"^1.2.1"}}

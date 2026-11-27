@@ -1,0 +1,9 @@
+.material-card{position:relative;background:linear-gradient(145deg,#fffbed,#f4ead0);border-color:var(--material-border,#cbb78d);box-shadow:inset 0 0 0 3px #fff9e970,0 2px 0 #95774b15}
+.material-card[data-kind="CERAMIC"]{--material-border:#a5bbc2;--material-ink:#456e86;--material-paper:#e8f0ef}
+.material-card[data-kind="POTTERY"]{--material-border:#c59d7d;--material-ink:#975f3e;--material-paper:#f4e2ca}
+.material-card[data-kind="JADE"]{--material-border:#9cac89;--material-ink:#587a54;--material-paper:#e6edd9}
+.material-card[data-kind="BRONZE"]{--material-border:#9ca78c;--material-ink:#55756b;--material-paper:#e1e8dc}
+.material-card .material-mark{position:absolute;left:7px;top:7px;width:23px;height:25px;display:grid;place-items:center;border:1px solid var(--material-border);border-radius:3px;background:var(--material-paper);color:var(--material-ink);font-size:15px;line-height:1;box-shadow:1px 1px 0 #fff8df}
+.material-card b{color:var(--material-ink)}
+.material-card small{color:#837457}
+.market-npc .market-npc-portrait{display:block;width:100%;height:100%;filter:drop-shadow(0 2px 1px #756b4b12);pointer-events:none}

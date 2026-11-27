@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>拾瓷工坊 · 原布局首页微信适配</title>
+<style>html,body{margin:0;background:#fbf3d8;overflow:hidden}canvas{display:block;width:100vw;height:100svh;touch-action:none}</style>
+<canvas id="home" aria-label="拾瓷工坊首页"></canvas>
+<script type="module">
+import {createHome} from './src/renderer.mjs';
+const canvas=document.getElementById('home');
+const created=[];
+const scene=await createHome({canvas,width:innerWidth,height:innerHeight,dpr:devicePixelRatio,
+  createCanvas:()=>{const c=document.createElement('canvas');created.push(c);return c;},
+  loadImage:path=>new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>resolve(image);image.onerror=reject;image.src=path;}),
+  onRoute:id=>{window.__lastRoute=id;console.info('[home:route]',id);}
+},await(await fetch('./packages/home/manifest.json')).json());
+window.__homeScene=scene;
+if(new URLSearchParams(location.search).has('manual'))window.__debugCanvases=created;
+canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);scene.down(e.clientX,e.clientY);});
+canvas.addEventListener('pointerup',e=>scene.up(e.clientX,e.clientY));
+canvas.addEventListener('pointercancel',e=>scene.up(e.clientX,e.clientY,true));
+addEventListener('resize',()=>scene.resize(innerWidth,innerHeight,devicePixelRatio));
+document.addEventListener('visibilitychange',()=>document.hidden?scene.pause(performance.now()):scene.resume(performance.now()));
+if(!new URLSearchParams(location.search).has('manual')){const frame=t=>{scene.tick(t);requestAnimationFrame(frame);};requestAnimationFrame(frame);}
+</script></html>

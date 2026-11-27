@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "dsh-game-studio": {
+      "command": "/Users/bytedance/.local/node_modules/node/bin/node",
+      "args": [
+        "/Users/bytedance/.local/share/dsh-game-studio/plugins/game-studio/scripts/mcp-server.mjs"
+      ],
+      "env": {
+        "DSH_GAME_STUDIO_ROOT": "/Users/bytedance/.local/share/dsh-game-studio",
+        "PATH": "/Users/bytedance/.local/node_modules/node/bin:/Users/bytedance/.local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+      }
+    }
+  }
+}

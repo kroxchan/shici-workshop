@@ -1,0 +1,29 @@
+.market-tool-art{position:absolute;left:13px;top:-4px;transform:rotate(-32deg) scale(.82)}
+.repair-tools-open{display:none;position:absolute;right:20px;top:242px;z-index:18;border:1px solid #b8a076;background:#f4e8cc;color:#66533c;border-radius:4px;padding:6px 10px;font:15px "Kaiti SC",serif}
+#app[data-view="work"] .repair-tools-open{display:block}
+.tool-intro,.tool-note{text-align:center}.tool-note{color:#796951;font-size:13px;line-height:1.6}
+.tool-stock{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}
+.tool-card{border:1px solid #c4af85;background:#eee3ca;border-radius:6px;padding:9px 4px;color:#65513a;min-height:125px;font:14px "Kaiti SC",serif;display:flex;flex-direction:column;align-items:center;gap:5px}
+.tool-card small{font-size:12px}.tool-card.empty{justify-content:center;opacity:.65}.tool-equipped{display:grid;gap:8px}.tool-equipped>div{display:flex;gap:5px;align-items:center;flex-wrap:wrap}.tool-equipped span{width:32px;font-size:13px}.tool-equipped button{font:12px "Kaiti SC",serif;background:#eee2c5;border:1px solid #baa477;border-radius:3px;padding:5px;color:#705d41}.tool-equipped button[aria-pressed="true"]{background:#d5dfcd;border-color:#779071}
+.tool-silhouette{position:relative;display:block;width:65px;height:66px;transform:rotate(-22deg)}
+.tool-silhouette.watergun:before{content:"";position:absolute;width:18px;height:54px;left:24px;top:7px;background:linear-gradient(90deg,#8d854b,#c0b870 45%,#8c864b);border:2px solid #6f713d;border-radius:5px;box-shadow:inset 0 9px #a6a05d,inset 0 -8px #a6a05d}
+.tool-silhouette.watergun:after{content:"";position:absolute;left:30px;top:-1px;width:6px;height:14px;background:#977553;border:1px solid #66553a;border-radius:2px}
+.tool-silhouette.gluepen:before{content:"";position:absolute;left:29px;top:8px;width:10px;height:48px;background:linear-gradient(90deg,#976a4c,#dbc1a0);border:1px solid #85694c;border-radius:8px}
+.tool-silhouette.scraper:before{content:"";position:absolute;left:17px;top:10px;width:35px;height:49px;background:linear-gradient(120deg,#beab82,#675846);border:1px solid #655642;border-radius:65% 30% 55% 30%}
+.tool-silhouette.polishcloth:before{content:"";position:absolute;left:9px;top:15px;width:49px;height:38px;background:linear-gradient(130deg,#f4eddc,#c9bda6);border:1px solid #b9ab93;border-radius:10px;box-shadow:inset 0 4px #e7dfca}
+.tool-preview{display:grid;place-items:center;height:110px}.tool-preview .tool-silhouette{scale:1.4}
+#repair-tool[data-equipped="watergun"] .brush{visibility:hidden}
+#repair-tool[data-equipped="watergun"]:before{content:"";position:absolute;width:18px;height:62px;left:14px;top:10px;background:linear-gradient(90deg,#85824a,#c6c080,#8c844f);border:2px solid #74753d;border-radius:5px}
+#repair-tool[data-equipped="watergun"][data-water-active="true"]:after{content:"";position:absolute;width:5px;height:var(--jet-length,30px);left:22px;top:74px;background:linear-gradient(#a9dceca0,#71bfddc0);border-radius:60%;box-shadow:4px 2px 6px #b7e5ef80}
+@media(prefers-reduced-motion:reduce){#repair-tool[data-equipped="watergun"][data-water-active="true"]:after{box-shadow:none}}
+#repair-tool[data-equipped="gluepen"] .filler,
+#repair-tool[data-equipped="scraper"] .scraper,#repair-tool[data-equipped="polishcloth"] .cloth{visibility:hidden}
+#repair-tool[data-equipped="gluepen"]:before{content:"";position:absolute;left:18px;top:20px;width:12px;height:64px;background:linear-gradient(90deg,#a87d55,#e0c6a3,#967048);border:1px solid #846340;border-radius:8px;transform:rotate(var(--bend,0deg));transform-origin:50% 95%}
+#repair-tool[data-equipped="gluepen"]:after{content:"";position:absolute;left:21px;top:84px;width:6px;height:9px;border-radius:70%;background:#f3dfaa}
+#repair-tool[data-equipped="scraper"]:before{content:"";position:absolute;left:7px;top:24px;width:36px;height:52px;background:linear-gradient(110deg,#dacba8,#88735a 70%,#584938);border:1px solid #645139;border-radius:60% 25% 55% 18%;transform:rotate(var(--bend,0deg));transform-origin:50% 60%}
+#repair-tool[data-equipped="polishcloth"]:before{content:"";position:absolute;left:9px;top:12px;width:54px;height:35px;background:linear-gradient(135deg,#f6efdf,#d9ceb7,#f2e8d5);border:1px solid #baab90;border-radius:35% 42% 30% 36%;transform:scaleY(var(--press,1));box-shadow:inset 0 3px 5px #fff7}
+.tool-glue-line{position:absolute;width:27px;height:3px;border-radius:50%;background:#f7e1b3;opacity:.7;pointer-events:none;animation:tool-trace .45s forwards}
+.tool-soft-sheen{width:48px!important;height:20px!important;filter:blur(3px);opacity:.55}
+.repair-particle.horn-shaving{width:7px;height:2px;background:#eadbc0;border-radius:1px}
+@keyframes tool-trace{to{opacity:0}}
+@media(prefers-reduced-motion:reduce){.tool-glue-line,.tool-soft-sheen{display:none}}

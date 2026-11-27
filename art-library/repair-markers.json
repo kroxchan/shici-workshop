@@ -1,0 +1,330 @@
+{
+  "version": "1.0",
+  "note": "游戏揭晓与镜头标记，不是现实修复教程；UV遮罩按每片网格UV共用，游戏接入时维护各片独立擦除进度。",
+  "items": [
+    {
+      "id": "C001",
+      "reveal": {
+        "uvCenter": [
+          0.5,
+          0.48
+        ],
+        "uvRadius": 0.1,
+        "confirmAt": 0.68,
+        "angle": [
+          0.65,
+          0.67,
+          1
+        ],
+        "label": "花卉青花盘"
+      },
+      "completion": {
+        "action": "翻面",
+        "assemblyDuration": 3.38,
+        "liftDuration": 0.8,
+        "inspectionDuration": 2.4
+      },
+      "surface": {
+        "polish": "柔光瓷釉"
+      },
+      "seamWidth": 0.006
+    },
+    {
+      "id": "C002",
+      "reveal": {
+        "uvCenter": [
+          0.5,
+          0.48
+        ],
+        "uvRadius": 0.1,
+        "confirmAt": 0.68,
+        "angle": [
+          0.65,
+          0.67,
+          1
+        ],
+        "label": "莲纹青花碗"
+      },
+      "completion": {
+        "action": "扶正、环绕",
+        "assemblyDuration": 3.38,
+        "liftDuration": 0.8,
+        "inspectionDuration": 2.4
+      },
+      "surface": {
+        "polish": "柔光瓷釉"
+      },
+      "seamWidth": 0.006
+    },
+    {
+      "id": "C003",
+      "reveal": {
+        "uvCenter": [
+          0.5,
+          0.48
+        ],
+        "uvRadius": 0.1,
+        "confirmAt": 0.68,
+        "angle": [
+          0.65,
+          0.67,
+          1
+        ],
+        "label": "缠莲梅瓶"
+      },
+      "completion": {
+        "action": "扶正、环绕",
+        "assemblyDuration": 3.86,
+        "liftDuration": 0.8,
+        "inspectionDuration": 2.4
+      },
+      "surface": {
+        "polish": "柔光瓷釉"
+      },
+      "seamWidth": 0.006
+    },
+    {
+      "id": "C004",
+      "reveal": {
+        "uvCenter": [
+          0.5,
+          0.48
+        ],
+        "uvRadius": 0.1,
+        "confirmAt": 0.68,
+        "angle": [
+          0.65,
+          0.67,
+          1
+        ],
+        "label": "青花天球瓶"
+      },
+      "completion": {
+        "action": "扶正、环绕",
+        "assemblyDuration": 4.34,
+        "liftDuration": 0.8,
+        "inspectionDuration": 2.4
+      },
+      "surface": {
+        "polish": "柔光瓷釉"
+      },
+      "seamWidth": 0.006
+    },
+    {
+      "id": "C005",
+      "reveal": {
+        "uvCenter": [
+          0.5,
+          0.48
+        ],
+        "uvRadius": 0.1,
+        "confirmAt": 0.68,
+        "angle": [
+          0.65,
+          0.67,
+          1
+        ],
+        "label": "莲纹盖罐"
+      },
+      "completion": {
+        "action": "放盖、提起",
+        "assemblyDuration": 4.34,
+        "liftDuration": 0.8,
+        "inspectionDuration": 2.4
+      },
+      "surface": {
+        "polish": "柔光瓷釉"
+      },
+      "seamWidth": 0.006
+    },
+    {
+      "id": "T001",
+      "reveal": {
+        "uvCenter": [
+          0.5,
+          0.48
+        ],
+        "uvRadius": 0.1,
+        "confirmAt": 0.68,
+        "angle": [
+          0.65,
+          0.67,
+          1
+        ],
+        "label": "舞蹈纹陶盆"
+      },
+      "completion": {
+        "action": "扶正、环绕",
+        "assemblyDuration": 3.86,
+        "liftDuration": 0.8,
+        "inspectionDuration": 2.4
+      },
+      "surface": {
+        "polish": "低光泽陶质"
+      },
+      "seamWidth": 0.009
+    },
+    {
+      "id": "T002",
+      "reveal": {
+        "uvCenter": [
+          0.5,
+          0.48
+        ],
+        "uvRadius": 0.1,
+        "confirmAt": 0.68,
+        "angle": [
+          0.65,
+          0.67,
+          1
+        ],
+        "label": "旋涡纹陶罐"
+      },
+      "completion": {
+        "action": "扶正、环绕",
+        "assemblyDuration": 4.34,
+        "liftDuration": 0.8,
+        "inspectionDuration": 2.4
+      },
+      "surface": {
+        "polish": "低光泽陶质"
+      },
+      "seamWidth": 0.009
+    },
+    {
+      "id": "J001",
+      "reveal": {
+        "uvCenter": [
+          0.5,
+          0.48
+        ],
+        "uvRadius": 0.1,
+        "confirmAt": 0.68,
+        "angle": [
+          0.65,
+          0.67,
+          1
+        ],
+        "label": "分节玉琮"
+      },
+      "completion": {
+        "action": "扶正、环绕",
+        "assemblyDuration": 3.86,
+        "liftDuration": 0.8,
+        "inspectionDuration": 2.4
+      },
+      "surface": {
+        "polish": "温润玉色"
+      },
+      "seamWidth": 0.009
+    },
+    {
+      "id": "J002",
+      "reveal": {
+        "uvCenter": [
+          0.5,
+          0.48
+        ],
+        "uvRadius": 0.1,
+        "confirmAt": 0.68,
+        "angle": [
+          0.65,
+          0.67,
+          1
+        ],
+        "label": "C形玉龙"
+      },
+      "completion": {
+        "action": "扶正、环绕",
+        "assemblyDuration": 3.38,
+        "liftDuration": 0.8,
+        "inspectionDuration": 2.4
+      },
+      "surface": {
+        "polish": "温润玉色"
+      },
+      "seamWidth": 0.009
+    },
+    {
+      "id": "B001",
+      "reveal": {
+        "uvCenter": [
+          0.5,
+          0.48
+        ],
+        "uvRadius": 0.1,
+        "confirmAt": 0.68,
+        "angle": [
+          0.65,
+          0.67,
+          1
+        ],
+        "label": "博局纹铜镜"
+      },
+      "completion": {
+        "action": "翻面",
+        "assemblyDuration": 3.38,
+        "liftDuration": 0.8,
+        "inspectionDuration": 2.4
+      },
+      "surface": {
+        "polish": "保留铜色层次"
+      },
+      "seamWidth": 0.009
+    },
+    {
+      "id": "B002",
+      "reveal": {
+        "uvCenter": [
+          0.5,
+          0.48
+        ],
+        "uvRadius": 0.1,
+        "confirmAt": 0.68,
+        "angle": [
+          0.65,
+          0.67,
+          1
+        ],
+        "label": "兽面纹爵"
+      },
+      "completion": {
+        "action": "扶正、环绕",
+        "assemblyDuration": 4.34,
+        "liftDuration": 0.8,
+        "inspectionDuration": 2.4
+      },
+      "surface": {
+        "polish": "保留铜色层次"
+      },
+      "seamWidth": 0.009
+    },
+    {
+      "id": "B003",
+      "reveal": {
+        "uvCenter": [
+          0.5,
+          0.48
+        ],
+        "uvRadius": 0.1,
+        "confirmAt": 0.68,
+        "angle": [
+          0.65,
+          0.67,
+          1
+        ],
+        "label": "四羊方尊"
+      },
+      "completion": {
+        "action": "扶正、环绕",
+        "assemblyDuration": 5.3,
+        "liftDuration": 0.8,
+        "inspectionDuration": 2.4
+      },
+      "surface": {
+        "polish": "保留铜色层次"
+      },
+      "seamWidth": 0.009
+    }
+  ]
+}

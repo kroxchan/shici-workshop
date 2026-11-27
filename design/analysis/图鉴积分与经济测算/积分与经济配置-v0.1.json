@@ -1,0 +1,495 @@
+{
+  "version": "0.1",
+  "status": "proposal",
+  "items": [
+    {
+      "id": "C001",
+      "name": "花卉青花盘",
+      "category": "CERAMIC",
+      "basePoints": 20,
+      "supportedGrades": [
+        1,
+        2,
+        3
+      ],
+      "allowedMarkets": [
+        1,
+        2,
+        3
+      ],
+      "pointsByGrade": {
+        "G1": 20,
+        "G2": 30,
+        "G3": 45
+      }
+    },
+    {
+      "id": "C002",
+      "name": "莲纹青花碗",
+      "category": "CERAMIC",
+      "basePoints": 25,
+      "supportedGrades": [
+        1,
+        2,
+        3
+      ],
+      "allowedMarkets": [
+        1,
+        2,
+        3
+      ],
+      "pointsByGrade": {
+        "G1": 25,
+        "G2": 35,
+        "G3": 50
+      }
+    },
+    {
+      "id": "C003",
+      "name": "缠莲梅瓶",
+      "category": "CERAMIC",
+      "basePoints": 35,
+      "supportedGrades": [
+        1,
+        2,
+        3
+      ],
+      "allowedMarkets": [
+        1,
+        2,
+        3
+      ],
+      "pointsByGrade": {
+        "G1": 35,
+        "G2": 45,
+        "G3": 60
+      }
+    },
+    {
+      "id": "C004",
+      "name": "青花天球瓶",
+      "category": "CERAMIC",
+      "basePoints": 40,
+      "supportedGrades": [
+        2,
+        3,
+        4
+      ],
+      "allowedMarkets": [
+        2,
+        3
+      ],
+      "pointsByGrade": {
+        "G2": 50,
+        "G3": 65,
+        "G4": 90
+      }
+    },
+    {
+      "id": "C005",
+      "name": "莲纹盖罐",
+      "category": "CERAMIC",
+      "basePoints": 45,
+      "supportedGrades": [
+        2,
+        3,
+        4
+      ],
+      "allowedMarkets": [
+        2,
+        3
+      ],
+      "pointsByGrade": {
+        "G2": 55,
+        "G3": 70,
+        "G4": 95
+      }
+    },
+    {
+      "id": "T001",
+      "name": "舞蹈纹陶盆",
+      "category": "PAINTED_POTTERY",
+      "basePoints": 30,
+      "supportedGrades": [
+        2,
+        3,
+        4
+      ],
+      "allowedMarkets": [
+        2,
+        3
+      ],
+      "pointsByGrade": {
+        "G2": 40,
+        "G3": 55,
+        "G4": 80
+      }
+    },
+    {
+      "id": "T002",
+      "name": "旋涡纹陶罐",
+      "category": "PAINTED_POTTERY",
+      "basePoints": 40,
+      "supportedGrades": [
+        2,
+        3,
+        4
+      ],
+      "allowedMarkets": [
+        2,
+        3
+      ],
+      "pointsByGrade": {
+        "G2": 50,
+        "G3": 65,
+        "G4": 90
+      }
+    },
+    {
+      "id": "J001",
+      "name": "分节玉琮",
+      "category": "JADE",
+      "basePoints": 45,
+      "supportedGrades": [
+        2,
+        3,
+        4
+      ],
+      "allowedMarkets": [
+        3,
+        4
+      ],
+      "pointsByGrade": {
+        "G2": 55,
+        "G3": 70,
+        "G4": 95
+      }
+    },
+    {
+      "id": "J002",
+      "name": "C形玉龙",
+      "category": "JADE",
+      "basePoints": 55,
+      "supportedGrades": [
+        3,
+        4,
+        5
+      ],
+      "allowedMarkets": [
+        3,
+        4
+      ],
+      "pointsByGrade": {
+        "G3": 80,
+        "G4": 105,
+        "G5": 145
+      }
+    },
+    {
+      "id": "B001",
+      "name": "博局纹铜镜",
+      "category": "BRONZE",
+      "basePoints": 30,
+      "supportedGrades": [
+        2,
+        3,
+        4
+      ],
+      "allowedMarkets": [
+        3,
+        4
+      ],
+      "pointsByGrade": {
+        "G2": 40,
+        "G3": 55,
+        "G4": 80
+      }
+    },
+    {
+      "id": "B002",
+      "name": "兽面纹爵",
+      "category": "BRONZE",
+      "basePoints": 50,
+      "supportedGrades": [
+        2,
+        3,
+        4
+      ],
+      "allowedMarkets": [
+        3,
+        4
+      ],
+      "pointsByGrade": {
+        "G2": 60,
+        "G3": 75,
+        "G4": 100
+      }
+    },
+    {
+      "id": "B003",
+      "name": "四羊方尊",
+      "category": "BRONZE",
+      "basePoints": 80,
+      "supportedGrades": [
+        4,
+        5
+      ],
+      "allowedMarkets": [
+        4
+      ],
+      "pointsByGrade": {
+        "G4": 130,
+        "G5": 170
+      }
+    }
+  ],
+  "gradeBonus": {
+    "G1": 0,
+    "G2": 10,
+    "G3": 25,
+    "G4": 50,
+    "G5": 90
+  },
+  "scoreRule": "sum of highest completed grade points per catalog ID",
+  "maxPoints": 1100,
+  "milestones": [
+    {
+      "id": "PTS001",
+      "threshold": 20,
+      "coins": 40,
+      "title": "拾瓷学徒"
+    },
+    {
+      "id": "PTS002",
+      "threshold": 80,
+      "coins": 60,
+      "title": "初识器形"
+    },
+    {
+      "id": "PTS003",
+      "threshold": 150,
+      "coins": 100,
+      "title": "修物有方"
+    },
+    {
+      "id": "PTS004",
+      "threshold": 250,
+      "coins": 150,
+      "title": "纹样寻踪"
+    },
+    {
+      "id": "PTS005",
+      "threshold": 400,
+      "coins": 250,
+      "title": "工坊熟手"
+    },
+    {
+      "id": "PTS006",
+      "threshold": 550,
+      "coins": 350,
+      "title": "旧物知音"
+    },
+    {
+      "id": "PTS007",
+      "threshold": 700,
+      "coins": 450,
+      "title": "藏品研习"
+    },
+    {
+      "id": "PTS008",
+      "threshold": 850,
+      "coins": 650,
+      "title": "修复名匠"
+    },
+    {
+      "id": "PTS009",
+      "threshold": 1000,
+      "coins": 900,
+      "title": "博物通识"
+    },
+    {
+      "id": "PTS010",
+      "threshold": 1100,
+      "coins": 1200,
+      "title": "满卷珍藏"
+    }
+  ],
+  "scoreRewardTotal": 4150,
+  "existingAchievementCoins": 6250,
+  "marketThresholds": [
+    0,
+    300,
+    1500,
+    6000
+  ],
+  "gradeProbabilities": [
+    [
+      0.7,
+      0.25,
+      0.05,
+      0.0,
+      0.0
+    ],
+    [
+      0.35,
+      0.45,
+      0.18,
+      0.02,
+      0.0
+    ],
+    [
+      0.1,
+      0.3,
+      0.45,
+      0.14,
+      0.01
+    ],
+    [
+      0.0,
+      0.1,
+      0.35,
+      0.45,
+      0.1
+    ]
+  ],
+  "defaultSaleByGrade": [
+    42,
+    147,
+    504,
+    1680,
+    5460
+  ],
+  "legacyLossProtectionFloorWithoutFees": [
+    2,
+    3,
+    3,
+    4
+  ],
+  "profiles": {
+    "A_safe_baseline": {
+      "prices": [
+        55,
+        150,
+        500,
+        1200
+      ],
+      "entryFees": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "default": false
+    },
+    "B_conditional_30pct": {
+      "prices": [
+        110,
+        210,
+        500,
+        1200
+      ],
+      "entryFees": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "default": false
+    },
+    "C_with_entry_fees": {
+      "prices": [
+        55,
+        150,
+        500,
+        1200
+      ],
+      "entryFees": [
+        5,
+        15,
+        40,
+        100
+      ],
+      "totalCosts": [
+        60,
+        165,
+        540,
+        1300
+      ],
+      "lossProtectionFloor": [
+        2,
+        3,
+        4,
+        4
+      ],
+      "default": true
+    },
+    "B_with_fees_equivalent": {
+      "prices": [
+        105,
+        195,
+        460,
+        1100
+      ],
+      "entryFees": [
+        5,
+        15,
+        40,
+        100
+      ],
+      "totalCosts": [
+        110,
+        210,
+        500,
+        1200
+      ],
+      "lossProtectionFloor": [
+        2,
+        3,
+        3,
+        4
+      ],
+      "default": false
+    }
+  },
+  "onboarding": {
+    "startingCoins": 0,
+    "freeItem": "C001",
+    "grade": 1,
+    "sale": 42,
+    "achievementCoins": 100,
+    "scoreCoins": 40,
+    "firstPaidBalance": 182
+  },
+  "simulationMetric": {
+    "horizonPaidPurchases": 30,
+    "bankrupt": "balance after completed sale and claimed rewards < minimum full purchase cost (entry fee + package); one package per visit",
+    "freeRescueSale": 42
+  },
+  "moneyCap": 999999,
+  "lossProtectionFloorByProfile": {
+    "A_safe_baseline": [
+      2,
+      3,
+      3,
+      4
+    ],
+    "B_conditional_30pct": [
+      2,
+      3,
+      3,
+      4
+    ],
+    "C_with_entry_fees": [
+      2,
+      3,
+      4,
+      4
+    ],
+    "B_with_fees_equivalent": [
+      2,
+      3,
+      3,
+      4
+    ]
+  }
+}

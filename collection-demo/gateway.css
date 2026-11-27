@@ -1,0 +1,7 @@
+#collection-route{position:absolute;left:50%;top:50%;width:390px;height:844px;z-index:35;transform:translate(-50%,-50%) scale(var(--scene-scale,1));transform-origin:center;background:#faf1d9}
+#collection-viewport{width:390px;height:844px;border:0;display:block}
+#collection-curtain{display:none;opacity:0;pointer-events:none}
+.collection-open .scene-frame{visibility:hidden}.collection-open .modal{display:none}
+.collection-opening .scene-frame{pointer-events:none}
+.app[data-view=home] .wallet b{position:absolute;left:43%;top:18%;width:50%;height:60%;display:grid;place-items:center;opacity:1;background:#fcfae8;font-size:15px;color:#342d20;font-weight:600}
+@media(prefers-reduced-motion:reduce){#collection-route{animation:none}}

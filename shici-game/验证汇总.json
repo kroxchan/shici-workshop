@@ -1,0 +1,296 @@
+{
+  "date": "2026-11-26",
+  "tests": {
+    "total": 12,
+    "passed": 12
+  },
+  "actualTouchFlow": {
+    "firstRepairPoints": 20,
+    "achievement": 100,
+    "pointsReward": 40,
+    "firstSale": 42,
+    "afterRewardsAndSale": 182,
+    "marketEntry": 5,
+    "nextPurchase": 55,
+    "finalWallet": 122,
+    "nextRepairStep": "collect"
+  },
+  "allModels": {
+    "results": [
+      {
+        "id": "C001",
+        "grade": 1,
+        "loaded": true,
+        "pieces": 6,
+        "meshes": 18
+      },
+      {
+        "id": "C001",
+        "grade": 2,
+        "loaded": true,
+        "pieces": 6,
+        "meshes": 18
+      },
+      {
+        "id": "C001",
+        "grade": 3,
+        "loaded": true,
+        "pieces": 6,
+        "meshes": 18
+      },
+      {
+        "id": "C002",
+        "grade": 1,
+        "loaded": true,
+        "pieces": 6,
+        "meshes": 18
+      },
+      {
+        "id": "C002",
+        "grade": 2,
+        "loaded": true,
+        "pieces": 6,
+        "meshes": 18
+      },
+      {
+        "id": "C002",
+        "grade": 3,
+        "loaded": true,
+        "pieces": 6,
+        "meshes": 18
+      },
+      {
+        "id": "C003",
+        "grade": 1,
+        "loaded": true,
+        "pieces": 7,
+        "meshes": 21
+      },
+      {
+        "id": "C003",
+        "grade": 2,
+        "loaded": true,
+        "pieces": 7,
+        "meshes": 21
+      },
+      {
+        "id": "C003",
+        "grade": 3,
+        "loaded": true,
+        "pieces": 7,
+        "meshes": 21
+      },
+      {
+        "id": "C004",
+        "grade": 2,
+        "loaded": true,
+        "pieces": 8,
+        "meshes": 24
+      },
+      {
+        "id": "C004",
+        "grade": 3,
+        "loaded": true,
+        "pieces": 8,
+        "meshes": 24
+      },
+      {
+        "id": "C004",
+        "grade": 4,
+        "loaded": true,
+        "pieces": 8,
+        "meshes": 24
+      },
+      {
+        "id": "C005",
+        "grade": 2,
+        "loaded": true,
+        "pieces": 8,
+        "meshes": 25
+      },
+      {
+        "id": "C005",
+        "grade": 3,
+        "loaded": true,
+        "pieces": 8,
+        "meshes": 25
+      },
+      {
+        "id": "C005",
+        "grade": 4,
+        "loaded": true,
+        "pieces": 8,
+        "meshes": 25
+      },
+      {
+        "id": "T001",
+        "grade": 2,
+        "loaded": true,
+        "pieces": 7,
+        "meshes": 21
+      },
+      {
+        "id": "T001",
+        "grade": 3,
+        "loaded": true,
+        "pieces": 7,
+        "meshes": 21
+      },
+      {
+        "id": "T001",
+        "grade": 4,
+        "loaded": true,
+        "pieces": 7,
+        "meshes": 21
+      },
+      {
+        "id": "T002",
+        "grade": 2,
+        "loaded": true,
+        "pieces": 8,
+        "meshes": 30
+      },
+      {
+        "id": "T002",
+        "grade": 3,
+        "loaded": true,
+        "pieces": 8,
+        "meshes": 30
+      },
+      {
+        "id": "T002",
+        "grade": 4,
+        "loaded": true,
+        "pieces": 8,
+        "meshes": 30
+      },
+      {
+        "id": "J001",
+        "grade": 2,
+        "loaded": true,
+        "pieces": 7,
+        "meshes": 29
+      },
+      {
+        "id": "J001",
+        "grade": 3,
+        "loaded": true,
+        "pieces": 7,
+        "meshes": 29
+      },
+      {
+        "id": "J001",
+        "grade": 4,
+        "loaded": true,
+        "pieces": 7,
+        "meshes": 29
+      },
+      {
+        "id": "J002",
+        "grade": 3,
+        "loaded": true,
+        "pieces": 6,
+        "meshes": 20
+      },
+      {
+        "id": "J002",
+        "grade": 4,
+        "loaded": true,
+        "pieces": 6,
+        "meshes": 21
+      },
+      {
+        "id": "J002",
+        "grade": 5,
+        "loaded": true,
+        "pieces": 6,
+        "meshes": 21
+      },
+      {
+        "id": "B001",
+        "grade": 2,
+        "loaded": true,
+        "pieces": 6,
+        "meshes": 25
+      },
+      {
+        "id": "B001",
+        "grade": 3,
+        "loaded": true,
+        "pieces": 6,
+        "meshes": 25
+      },
+      {
+        "id": "B001",
+        "grade": 4,
+        "loaded": true,
+        "pieces": 6,
+        "meshes": 29
+      },
+      {
+        "id": "B002",
+        "grade": 2,
+        "loaded": true,
+        "pieces": 8,
+        "meshes": 29
+      },
+      {
+        "id": "B002",
+        "grade": 3,
+        "loaded": true,
+        "pieces": 8,
+        "meshes": 29
+      },
+      {
+        "id": "B002",
+        "grade": 4,
+        "loaded": true,
+        "pieces": 8,
+        "meshes": 29
+      },
+      {
+        "id": "B003",
+        "grade": 4,
+        "loaded": true,
+        "pieces": 10,
+        "meshes": 38
+      },
+      {
+        "id": "B003",
+        "grade": 5,
+        "loaded": true,
+        "pieces": 10,
+        "meshes": 38
+      }
+    ],
+    "errors": [],
+    "external": []
+  },
+  "nativeSimulation": {
+    "native": {
+      "contexts": 1,
+      "canvases": 48,
+      "packages": [
+        "ceramic"
+      ],
+      "active": "C001",
+      "step": "collect",
+      "wallet": 0
+    },
+    "errors": []
+  },
+  "build": {
+    "mainBytes": 3071438,
+    "totalBytes": 8715155,
+    "mainLimit": 4194304,
+    "packages": {
+      "ceramic": 3040716,
+      "pottery": 809189,
+      "jade": 669385,
+      "bronze": 1124427
+    }
+  },
+  "realDeviceTested": false,
+  "published": false,
+  "adUnitsConnected": false
+}

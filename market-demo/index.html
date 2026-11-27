@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ece5cd">
+<title>拾瓷工坊 · 主页与旧物市场 Demo</title>
+<link rel="stylesheet" href="scene.css">
+<link rel="stylesheet" href="reference-layout.css">
+<link rel="stylesheet" href="interface-motion.css">
+<link rel="stylesheet" href="market-home.css">
+</head>
+<body>
+<main class="layout">
+  <aside class="intro">
+    <span>拾瓷工坊 / 旧物市场</span>
+    <h1>一片一片，<br>拾回好时光。</h1>
+    <p>从熟悉的工坊出发。<br>逛过几摊，把有缘的碎片带回来。</p>
+    <div class="intro-line"></div>
+    <p class="instructions">点击主页右侧「旧物市场」。<br>选市场 → 交入场费 → 逛摊 → 查看 → 购买。</p>
+  </aside>
+  <section class="app" id="app" data-view="home" data-phase="boot" aria-busy="true" aria-label="拾瓷工坊">
+    <div class="scene-frame" id="scene-frame">
+    <div class="scene-body">
+    <div class="world" id="world">
+      <img class="scenery" src="assets/workshop-backdrop.jpg" alt="江南工坊，左侧藏品柜，右侧月洞门">
+      <div class="bird-layer" aria-hidden="true">
+        <div class="bird bird-one"><svg viewBox="0 0 64 48"><g class="wing far-wing"><path d="M30 27Q17 14 4 7Q7 23 25 31Z" fill="#6e8790" stroke="#415c66" stroke-width="1.4"/></g><path d="M42 25Q49 24 52 30L62 31L53 34Q49 39 36 37L20 37L5 44L13 34L3 29L23 31Z" fill="#445f69" stroke="#344b50" stroke-width="1.5"/><path d="M24 32Q33 36 45 32Q45 39 31 37Z" fill="#ece4c5"/><path d="M43 29Q48 25 50 31L47 35L42 34Z" fill="#b87957"/><circle cx="48" cy="29" r="1.3" fill="#253b3e"/><g class="wing near-wing"><path d="M35 31Q26 17 14 3Q14 19 21 28L28 35Z" fill="#536e74" stroke="#334e55" stroke-width="1.5"/><path d="M18 12L29 30M21 20L30 32" stroke="#80918c" stroke-width="1"/></g></svg></div>
+        <div class="bird bird-two"><svg viewBox="0 0 64 48"><g class="wing far-wing"><path d="M30 27Q17 14 4 7Q7 23 25 31Z" fill="#6e8790" stroke="#415c66" stroke-width="1.4"/></g><path d="M42 25Q49 24 52 30L62 31L53 34Q49 39 36 37L20 37L5 44L13 34L3 29L23 31Z" fill="#445f69" stroke="#344b50" stroke-width="1.5"/><path d="M24 32Q33 36 45 32Q45 39 31 37Z" fill="#ece4c5"/><path d="M43 29Q48 25 50 31L47 35L42 34Z" fill="#b87957"/><circle cx="48" cy="29" r="1.3" fill="#253b3e"/><g class="wing near-wing"><path d="M35 31Q26 17 14 3Q14 19 21 28L28 35Z" fill="#536e74" stroke="#334e55" stroke-width="1.5"/><path d="M18 12L29 30M21 20L30 32" stroke="#80918c" stroke-width="1"/></g></svg></div>
+      </div>
+      <button class="place cabinet" id="cabinet" aria-label="打开藏品册"><img class="painted-control" src="assets/cabinet-control.png" alt=""><span>藏品册</span><small>看看修好的宝贝</small></button>
+      <button class="place market" id="market" aria-label="前往旧物市场"><img class="painted-control" src="assets/market-control.png" alt=""><span>旧物市场</span><small>淘一件有缘旧物</small></button>
+    </div>
+    <img class="home-subjects" src="assets/home-subjects.png" alt="修复师与摆着瓷盘的木桌">
+    <div class="topbar">
+      <button class="wallet" id="wallet" aria-label="查看铜钱"><img class="painted-control" src="assets/wallet-control.png" alt=""><span class="coin">◇</span><b>120</b></button>
+      <h2 class="shop-sign" id="sign">拾瓷工坊</h2>
+      <button class="settings" id="settings" aria-label="工坊设置"><img class="painted-control" src="assets/settings-control.png" alt=""><span>⚙</span></button>
+    </div>
+    <header class="work-heading" id="work-heading" hidden>
+      <button class="back" id="back" aria-label="返回工坊">‹ <span>回工坊</span></button>
+      <div><small>今日修复</small><h2>青花折枝盘</h2></div>
+    </header>
+    <div class="work-mat" aria-hidden="true">
+      <img src="assets/worktable.jpg" alt="">
+    </div>
+    <div class="stage" id="stage">
+      <div class="viewer3d" id="viewer3d"></div>
+    </div>
+    <img class="home-contact" src="assets/home-hands.png" alt="" aria-hidden="true">
+    <img class="home-front" src="assets/home-table-front.png" alt="" aria-hidden="true">
+    <div class="work-controls" id="work-controls" hidden>
+      <span>拖动转一圈 · 翻面看底款</span>
+      <div><button id="flip">看底款 ↻</button><button id="replay">重播拼合</button></div>
+    </div>
+    <div class="work-tools" aria-hidden="true">
+      <svg class="tool-brush" viewBox="0 0 80 170"><path d="M35 6Q40 0 45 6L49 115H31Z" fill="#c9985e" stroke="#654a31" stroke-width="3"/><path d="M28 109H52V132H28Z" fill="#899d8d" stroke="#556b62" stroke-width="3"/><path d="M26 131H54L57 163Q40 174 23 163Z" fill="#ddc997" stroke="#8e764b" stroke-width="3"/><path d="M32 134L29 162M40 134V166M48 134L51 162" stroke="#a38b5d" stroke-width="2"/></svg>
+      <svg class="tool-cloth" viewBox="0 0 100 75"><path d="M8 18Q30 4 84 13L94 51L78 65L6 56Z" fill="#f5f0da" stroke="#a58f73" stroke-width="2"/><path d="M10 23L74 28L86 55M26 16L29 54M12 45L70 48" fill="none" stroke="#d6ccb1" stroke-width="3"/></svg>
+    </div>
+    <div class="bottom-zone">
+      <div class="speech" id="speech">碎片里，也藏着一朵完整的花。</div>
+      <button class="primary" id="primary"><img class="painted-control" src="assets/primary-control.png" alt=""><span class="corner left">❧</span><strong>开始修复</strong><span class="corner right">❧</span></button>
+      <p class="subline" id="subline">清洗 · 拼接 · 抛光</p>
+    </div>
+    <section class="market-experience" id="market-experience" hidden aria-label="旧物市场"></section>
+    </div>
+    <img class="scroll-head" src="assets/scroll-head.png" alt="拾瓷工坊">
+    <div class="scroll-foot" aria-hidden="true"><i></i></div>
+    <div class="transition" aria-hidden="true"></div>
+    <div class="toast" id="toast" role="status"></div>
+    </div>
+    <div class="modal" id="modal" hidden>
+      <div class="shade" id="shade"></div>
+      <section class="panel" role="dialog" aria-modal="true" aria-labelledby="panel-title">
+        <header><span>拾瓷小记</span><button id="close" aria-label="关闭">×</button></header>
+        <h2 id="panel-title"></h2>
+        <div id="panel-content"></div>
+      </section>
+    </div>
+  </section>
+</main>
+<script src="assets/viewer3d.js"></script>
+<script src="market-data.js"></script>
+<script src="market-state.js"></script>
+<script src="scene.js"></script>
+<script src="scene-motion.js"></script>
+<script src="market-artwork.js"></script>
+<script src="market-home.js"></script>
+</body>
+</html>

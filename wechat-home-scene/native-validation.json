@@ -1,0 +1,21 @@
+{
+  "dom": false,
+  "network": false,
+  "onScreenCanvases": 1,
+  "offscreenCanvases": 7,
+  "boot": true,
+  "touch": true,
+  "lifecycle": true,
+  "mainBytes": 16377,
+  "packageBytes": 14783730,
+  "logs": [
+    [
+      "[home:ready]",
+      "8f49e3f3748993f9d49502ff3c76265be8db47a6da71d69d7905728abe1e473e"
+    ],
+    [
+      "[home:route]",
+      "primary"
+    ]
+  ]
+}

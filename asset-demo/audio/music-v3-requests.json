@@ -1,0 +1,67 @@
+{
+  "status": "superseded_by_local_sampled_compositions_no_paid_jobs",
+  "localDelivery": {
+    "route": "Original MIDI composition rendered locally with GeneralUser GS v2.0.3 and TinySoundFont 0.3.7",
+    "manifest": "local-v3/manifest.json",
+    "generatedTracks": 4,
+    "paidJobsSubmitted": 0,
+    "creditsSpentOnGeneration": 0,
+    "integratedIntoDemo": true,
+    "note": "User requested a non-membership local synthesis route. Do not resume the superseded paid requests without a new explicit request."
+  },
+  "quote": {
+    "model": "mureka-9",
+    "generationType": "instrumental",
+    "jobs": 4,
+    "estimatedCreditsPerJob": 0.22,
+    "estimatedTotalCredits": 0.88,
+    "availableCredits": 3,
+    "featureAllowed": false,
+    "blocker": "FEATURE_NOT_INCLUDED",
+    "checkedAt": "2026-11-26T18:21:02.710Z",
+    "billingUrl": "chatcut://billing?pricing_source=external_mcp_feature_not_included&pricing_feature=generation.music",
+    "duration": "Generator determines output length; trim a complete phrase for looping after generation.",
+    "approval": "User explicitly authorized four independent instrumental generations for a total of 0.88 credits on 2026-11-27. No generation submitted because live eligibility remains FEATURE_NOT_INCLUDED. Reuse approval if exact scope and price remain within 0.88 credits."
+  },
+  "projectId": "595d9db5-fbdc-4231-946e-89fb7799ad6d",
+  "projectName": "拾瓷工坊 · 四场景独立配乐",
+  "purpose": "Replace four rejected synthesized themes with independent compositions. Existing music assets remain unchanged until replacement audio is available.",
+  "requests": [
+    {
+      "scene": "workshop",
+      "tool": "submit_music",
+      "input": {
+        "generationType": "instrumental",
+        "name": "工坊 · 晴窗慢作",
+        "prompt": "Instrumental background score for a sunny Chinese pottery restoration workshop. Warm natural felt piano melody, delicate nylon-string acoustic guitar arpeggios and a restrained acoustic cello. Relaxed 4/4 around 78 BPM, bright major harmony, intimate but spacious, quietly optimistic. Original lyrical melody with long answering phrases and breathing space, polished acoustic recording character. Harmonically consonant, subtle short room ambience, no synthetic flute, no eerie drones, no detuned instruments, no vocals, no bombastic percussion. Sustained gentle development suitable for repeated listening while cleaning and assembling pottery; make a clean phrase ending for loop editing."
+      }
+    },
+    {
+      "scene": "market",
+      "tool": "submit_music",
+      "input": {
+        "generationType": "instrumental",
+        "name": "市场 · 春日赶集",
+        "prompt": "Original instrumental theme for a bustling friendly Chinese antique street market in daylight. Natural acoustic pipa carries a playful short call-and-response melody, with yangqin, pizzicato acoustic double bass and light woodblock/shaker percussion. Bouncy 2/4 around 106 BPM, bright major pentatonic harmony. Distinct rhythmic folk dance tune with offbeat accents, lively and welcoming but not comedic. Polished natural instrument timbres, consonant tuning, clear dry mix, restrained ornamentation. No piano-led lyrical theme, no sustained cinematic pads, no shrill flute, no synth lead, no eerie atmosphere, no vocals. Develop several contrasting folk phrases and resolve cleanly for loop editing."
+      }
+    },
+    {
+      "scene": "collection",
+      "tool": "submit_music",
+      "input": {
+        "generationType": "instrumental",
+        "name": "藏品室 · 千年华光",
+        "prompt": "Original instrumental orchestral score for a beautiful Chinese museum gallery revealing restored historical treasures. Sweeping legato acoustic string ensemble carries a broad rising melody, harp broken chords and warm mellow French horn responses. Graceful 3/4 around 72 BPM, luminous major harmony. Dignified, expansive, elegant and quietly triumphant, like sunlight crossing a grand gallery. Long melodic arcs, patient harmonic changes, rich consonant orchestration with a natural concert hall sound. No folk dance, no repeated piano/guitar motif, no spooky drones, no glassy synthetic strings, no excessive vibrato, no vocals, no aggressive drums. Finish on a gentle resolved cadence suitable for loop editing."
+      }
+    },
+    {
+      "scene": "auction",
+      "tool": "submit_music",
+      "input": {
+        "generationType": "instrumental",
+        "name": "拍卖 · 举牌有声",
+        "prompt": "Original instrumental score for an elegant upbeat antique auction with confident friendly bidding. Crisp acoustic piano carries a bold short syncopated motif, supported by natural staccato chamber strings, pizzicato bass and restrained soft orchestral snare. Steady 4/4 around 116 BPM, bright consonant major harmony. Purposeful momentum, refined anticipation and satisfying success; grand but not threatening. Distinct rhythmic hook with descending answers and changing chord movement, leave room for bidding clicks and the gavel. Polished acoustic production, no synthetic brass, no shrill flute, no horror tension, no dissonant clusters, no vocals. Moderate dynamic range and a clear resolving phrase ending for loop editing."
+      }
+    }
+  ]
+}

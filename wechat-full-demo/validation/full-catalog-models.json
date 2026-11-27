@@ -1,0 +1,414 @@
+{
+  "variants": [
+    {
+      "itemId": "C006",
+      "grade": 1,
+      "count": 6,
+      "raycastCollect": true,
+      "callback": true,
+      "fullDomainRepair": true,
+      "zeroSoil": true,
+      "finishedSave": true
+    },
+    {
+      "itemId": "C006",
+      "grade": 2,
+      "count": 6,
+      "raycastCollect": true,
+      "callback": true,
+      "fullDomainRepair": true,
+      "zeroSoil": true,
+      "finishedSave": true
+    },
+    {
+      "itemId": "C006",
+      "grade": 3,
+      "count": 6,
+      "raycastCollect": true,
+      "callback": true,
+      "fullDomainRepair": true,
+      "zeroSoil": true,
+      "finishedSave": true
+    },
+    {
+      "itemId": "C007",
+      "grade": 2,
+      "count": 9,
+      "raycastCollect": true,
+      "callback": true,
+      "fullDomainRepair": true,
+      "zeroSoil": true,
+      "finishedSave": true
+    },
+    {
+      "itemId": "C007",
+      "grade": 3,
+      "count": 9,
+      "raycastCollect": true,
+      "callback": true,
+      "fullDomainRepair": true,
+      "zeroSoil": true,
+      "finishedSave": true
+    },
+    {
+      "itemId": "C001",
+      "grade": 1,
+      "count": 6,
+      "raycastCollect": true,
+      "callback": true,
+      "fullDomainRepair": true,
+      "zeroSoil": true,
+      "finishedSave": true
+    },
+    {
+      "itemId": "C001",
+      "grade": 2,
+      "count": 6,
+      "raycastCollect": true,
+      "callback": true,
+      "fullDomainRepair": true,
+      "zeroSoil": true,
+      "finishedSave": true
+    },
+    {
+      "itemId": "C001",
+      "grade": 3,
+      "count": 6,
+      "raycastCollect": true,
+      "callback": true,
+      "fullDomainRepair": true,
+      "zeroSoil": true,
+      "finishedSave": true
+    },
+    {
+      "itemId": "C002",
+      "grade": 1,
+      "count": 6,
+      "raycastCollect": true,
+      "callback": true,
+      "fullDomainRepair": true,
+      "zeroSoil": true,
+      "finishedSave": true
+    },
+    {
+      "itemId": "C002",
+      "grade": 2,
+      "count": 6,
+      "raycastCollect": true,
+      "callback": true,
+      "fullDomainRepair": true,
+      "zeroSoil": true,
+      "finishedSave": true
+    },
+    {
+      "itemId": "C002",
+      "grade": 3,
+      "count": 6,
+      "raycastCollect": true,
+      "callback": true,
+      "fullDomainRepair": true,
+      "zeroSoil": true,
+      "finishedSave": true
+    },
+    {
+      "itemId": "C003",
+      "grade": 1,
+      "count": 7,
+      "raycastCollect": true,
+      "callback": true,
+      "fullDomainRepair": true,
+      "zeroSoil": true,
+      "finishedSave": true
+    },
+    {
+      "itemId": "C003",
+      "grade": 2,
+      "count": 7,
+      "raycastCollect": true,
+      "callback": true,
+      "fullDomainRepair": true,
+      "zeroSoil": true,
+      "finishedSave": true
+    },
+    {
+      "itemId": "C003",
+      "grade": 3,
+      "count": 7,
+      "raycastCollect": true,
+      "callback": true,
+      "fullDomainRepair": true,
+      "zeroSoil": true,
+      "finishedSave": true
+    },
+    {
+      "itemId": "C004",
+      "grade": 2,
+      "count": 8,
+      "raycastCollect": true,
+      "callback": true,
+      "fullDomainRepair": true,
+      "zeroSoil": true,
+      "finishedSave": true
+    },
+    {
+      "itemId": "C004",
+      "grade": 3,
+      "count": 8,
+      "raycastCollect": true,
+      "callback": true,
+      "fullDomainRepair": true,
+      "zeroSoil": true,
+      "finishedSave": true
+    },
+    {
+      "itemId": "C004",
+      "grade": 4,
+      "count": 8,
+      "raycastCollect": true,
+      "callback": true,
+      "fullDomainRepair": true,
+      "zeroSoil": true,
+      "finishedSave": true
+    },
+    {
+      "itemId": "C005",
+      "grade": 2,
+      "count": 8,
+      "raycastCollect": true,
+      "callback": true,
+      "fullDomainRepair": true,
+      "zeroSoil": true,
+      "finishedSave": true
+    },
+    {
+      "itemId": "C005",
+      "grade": 3,
+      "count": 8,
+      "raycastCollect": true,
+      "callback": true,
+      "fullDomainRepair": true,
+      "zeroSoil": true,
+      "finishedSave": true
+    },
+    {
+      "itemId": "C005",
+      "grade": 4,
+      "count": 8,
+      "raycastCollect": true,
+      "callback": true,
+      "fullDomainRepair": true,
+      "zeroSoil": true,
+      "finishedSave": true
+    },
+    {
+      "itemId": "T001",
+      "grade": 2,
+      "count": 7,
+      "raycastCollect": true,
+      "callback": true,
+      "fullDomainRepair": true,
+      "zeroSoil": true,
+      "finishedSave": true
+    },
+    {
+      "itemId": "T001",
+      "grade": 3,
+      "count": 7,
+      "raycastCollect": true,
+      "callback": true,
+      "fullDomainRepair": true,
+      "zeroSoil": true,
+      "finishedSave": true
+    },
+    {
+      "itemId": "T001",
+      "grade": 4,
+      "count": 7,
+      "raycastCollect": true,
+      "callback": true,
+      "fullDomainRepair": true,
+      "zeroSoil": true,
+      "finishedSave": true
+    },
+    {
+      "itemId": "T002",
+      "grade": 2,
+      "count": 8,
+      "raycastCollect": true,
+      "callback": true,
+      "fullDomainRepair": true,
+      "zeroSoil": true,
+      "finishedSave": true
+    },
+    {
+      "itemId": "T002",
+      "grade": 3,
+      "count": 8,
+      "raycastCollect": true,
+      "callback": true,
+      "fullDomainRepair": true,
+      "zeroSoil": true,
+      "finishedSave": true
+    },
+    {
+      "itemId": "T002",
+      "grade": 4,
+      "count": 8,
+      "raycastCollect": true,
+      "callback": true,
+      "fullDomainRepair": true,
+      "zeroSoil": true,
+      "finishedSave": true
+    },
+    {
+      "itemId": "J001",
+      "grade": 2,
+      "count": 7,
+      "raycastCollect": true,
+      "callback": true,
+      "fullDomainRepair": true,
+      "zeroSoil": true,
+      "finishedSave": true
+    },
+    {
+      "itemId": "J001",
+      "grade": 3,
+      "count": 7,
+      "raycastCollect": true,
+      "callback": true,
+      "fullDomainRepair": true,
+      "zeroSoil": true,
+      "finishedSave": true
+    },
+    {
+      "itemId": "J001",
+      "grade": 4,
+      "count": 7,
+      "raycastCollect": true,
+      "callback": true,
+      "fullDomainRepair": true,
+      "zeroSoil": true,
+      "finishedSave": true
+    },
+    {
+      "itemId": "J002",
+      "grade": 3,
+      "count": 6,
+      "raycastCollect": true,
+      "callback": true,
+      "fullDomainRepair": true,
+      "zeroSoil": true,
+      "finishedSave": true
+    },
+    {
+      "itemId": "J002",
+      "grade": 4,
+      "count": 6,
+      "raycastCollect": true,
+      "callback": true,
+      "fullDomainRepair": true,
+      "zeroSoil": true,
+      "finishedSave": true
+    },
+    {
+      "itemId": "J002",
+      "grade": 5,
+      "count": 6,
+      "raycastCollect": true,
+      "callback": true,
+      "fullDomainRepair": true,
+      "zeroSoil": true,
+      "finishedSave": true
+    },
+    {
+      "itemId": "B001",
+      "grade": 2,
+      "count": 6,
+      "raycastCollect": true,
+      "callback": true,
+      "fullDomainRepair": true,
+      "zeroSoil": true,
+      "finishedSave": true
+    },
+    {
+      "itemId": "B001",
+      "grade": 3,
+      "count": 6,
+      "raycastCollect": true,
+      "callback": true,
+      "fullDomainRepair": true,
+      "zeroSoil": true,
+      "finishedSave": true
+    },
+    {
+      "itemId": "B001",
+      "grade": 4,
+      "count": 6,
+      "raycastCollect": true,
+      "callback": true,
+      "fullDomainRepair": true,
+      "zeroSoil": true,
+      "finishedSave": true
+    },
+    {
+      "itemId": "B002",
+      "grade": 2,
+      "count": 8,
+      "raycastCollect": true,
+      "callback": true,
+      "fullDomainRepair": true,
+      "zeroSoil": true,
+      "finishedSave": true
+    },
+    {
+      "itemId": "B002",
+      "grade": 3,
+      "count": 8,
+      "raycastCollect": true,
+      "callback": true,
+      "fullDomainRepair": true,
+      "zeroSoil": true,
+      "finishedSave": true
+    },
+    {
+      "itemId": "B002",
+      "grade": 4,
+      "count": 8,
+      "raycastCollect": true,
+      "callback": true,
+      "fullDomainRepair": true,
+      "zeroSoil": true,
+      "finishedSave": true
+    },
+    {
+      "itemId": "B003",
+      "grade": 4,
+      "count": 10,
+      "raycastCollect": true,
+      "callback": true,
+      "fullDomainRepair": true,
+      "zeroSoil": true,
+      "finishedSave": true
+    },
+    {
+      "itemId": "B003",
+      "grade": 5,
+      "count": 10,
+      "raycastCollect": true,
+      "callback": true,
+      "fullDomainRepair": true,
+      "zeroSoil": true,
+      "finishedSave": true
+    }
+  ],
+  "homeIndependent": true,
+  "homeVisible": true,
+  "homeC005VersusC001": true,
+  "repairPersistence": true,
+  "shelfPages": true,
+  "themes": true,
+  "nativeLabels": true,
+  "swipe": true,
+  "detailRotation": true,
+  "passesReleased": true
+}

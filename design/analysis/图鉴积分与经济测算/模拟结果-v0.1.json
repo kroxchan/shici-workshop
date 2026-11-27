@@ -1,0 +1,2013 @@
+{
+  "kind": "synthetic Monte Carlo; not player observations",
+  "baseline": [
+    {
+      "n": 150000,
+      "seed": 20261126,
+      "prices": [
+        55,
+        150,
+        500,
+        1200
+      ],
+      "points": false,
+      "autoClaim": true,
+      "protection": true,
+      "duplicateProtection": true,
+      "reserve": 0,
+      "scoreScale": 1,
+      "protectionFloor": [
+        2,
+        3,
+        3,
+        4
+      ],
+      "snapshots": {
+        "10": {
+          "paidPurchases": 10,
+          "everBankruptPct": 0.016,
+          "ci95": [
+            0.010752680757870722,
+            0.02380740671490625
+          ],
+          "endBankruptPct": 0.016,
+          "everTopMarketShortPct": 0.9953333333333333,
+          "balanceQuantiles": [
+            1031.0,
+            1625.0,
+            3815.0
+          ],
+          "avgScore": 300.38006666666666,
+          "avgScoreCash": 0.0,
+          "avgFreeRescues": 0.0,
+          "marketUnlockedPct": [
+            100.0,
+            100.0,
+            70.70933333333333,
+            2.248
+          ],
+          "avgProtected": 2.03572
+        },
+        "30": {
+          "paidPurchases": 30,
+          "everBankruptPct": 0.5006666666666667,
+          "ci95": [
+            0.466194288861337,
+            0.5376743082199451
+          ],
+          "endBankruptPct": 0.048,
+          "everTopMarketShortPct": 10.957333333333333,
+          "balanceQuantiles": [
+            2151.0,
+            5309.0,
+            17861.0
+          ],
+          "avgScore": 791.9958,
+          "avgScoreCash": 0.0,
+          "avgFreeRescues": 0.0054466666666666665,
+          "marketUnlockedPct": [
+            100.0,
+            100.0,
+            99.99933333333333,
+            48.20666666666666
+          ],
+          "avgProtected": 4.37012
+        },
+        "60": {
+          "paidPurchases": 60,
+          "everBankruptPct": 1.5913333333333333,
+          "ci95": [
+            1.5292331372228831,
+            1.6559129312745133
+          ],
+          "endBankruptPct": 0.06,
+          "everTopMarketShortPct": 15.612,
+          "balanceQuantiles": [
+            2801.0,
+            18762.0,
+            33753.0
+          ],
+          "avgScore": 931.2338333333333,
+          "avgScoreCash": 0.0,
+          "avgFreeRescues": 0.021806666666666665,
+          "marketUnlockedPct": [
+            100.0,
+            100.0,
+            100.0,
+            79.10933333333332
+          ],
+          "avgProtected": 7.918373333333333
+        },
+        "100": {
+          "paidPurchases": 100,
+          "everBankruptPct": 2.6046666666666667,
+          "ci95": [
+            2.525269978045424,
+            2.6864908560708547
+          ],
+          "endBankruptPct": 0.03666666666666667,
+          "everTopMarketShortPct": 17.612,
+          "balanceQuantiles": [
+            11072.0,
+            34278.0,
+            53459.0
+          ],
+          "avgScore": 984.2019,
+          "avgScoreCash": 0.0,
+          "avgFreeRescues": 0.041453333333333335,
+          "marketUnlockedPct": [
+            100.0,
+            100.0,
+            100.0,
+            92.31333333333333
+          ],
+          "avgProtected": 12.79698
+        }
+      },
+      "marketMixPct": [
+        2.99924,
+        7.257493333333333,
+        30.474413333333334,
+        59.26885333333334
+      ]
+    },
+    {
+      "n": 150000,
+      "seed": 20261126,
+      "prices": [
+        55,
+        150,
+        500,
+        1200
+      ],
+      "points": true,
+      "autoClaim": true,
+      "protection": true,
+      "duplicateProtection": true,
+      "reserve": 0,
+      "scoreScale": 1,
+      "protectionFloor": [
+        2,
+        3,
+        3,
+        4
+      ],
+      "snapshots": {
+        "10": {
+          "paidPurchases": 10,
+          "everBankruptPct": 0.0006666666666666666,
+          "ci95": [
+            0.00011768313355787803,
+            0.003776523017354418
+          ],
+          "endBankruptPct": 0.0006666666666666666,
+          "everTopMarketShortPct": 1.4446666666666668,
+          "balanceQuantiles": [
+            1213.0,
+            1949.0,
+            4407.0
+          ],
+          "avgScore": 313.1385,
+          "avgScoreCash": 354.009,
+          "avgFreeRescues": 0.0,
+          "marketUnlockedPct": [
+            100.0,
+            100.0,
+            86.02,
+            3.3320000000000003
+          ],
+          "avgProtected": 2.0124733333333333
+        },
+        "30": {
+          "paidPurchases": 30,
+          "everBankruptPct": 0.12466666666666666,
+          "ci95": [
+            0.10804160592433416,
+            0.14384624917730987
+          ],
+          "endBankruptPct": 0.006,
+          "everTopMarketShortPct": 5.504666666666667,
+          "balanceQuantiles": [
+            3117.0,
+            9459.0,
+            20770.0
+          ],
+          "avgScore": 819.607,
+          "avgScoreCash": 1662.5346666666667,
+          "avgFreeRescues": 0.0013066666666666667,
+          "marketUnlockedPct": [
+            100.0,
+            100.0,
+            100.0,
+            66.014
+          ],
+          "avgProtected": 4.274933333333333
+        },
+        "60": {
+          "paidPurchases": 60,
+          "everBankruptPct": 0.5553333333333333,
+          "ci95": [
+            0.5189716151079765,
+            0.5942275153816926
+          ],
+          "endBankruptPct": 0.02666666666666667,
+          "everTopMarketShortPct": 7.716666666666666,
+          "balanceQuantiles": [
+            4784.0,
+            23255.0,
+            37182.0
+          ],
+          "avgScore": 939.4484666666667,
+          "avgScoreCash": 2173.1896666666667,
+          "avgFreeRescues": 0.007313333333333333,
+          "marketUnlockedPct": [
+            100.0,
+            100.0,
+            100.0,
+            88.69933333333333
+          ],
+          "avgProtected": 7.854326666666666
+        },
+        "100": {
+          "paidPurchases": 100,
+          "everBankruptPct": 0.998,
+          "ci95": [
+            0.9489373720787324,
+            1.0495724191812907
+          ],
+          "endBankruptPct": 0.015333333333333334,
+          "everTopMarketShortPct": 8.911333333333333,
+          "balanceQuantiles": [
+            19657.0,
+            39033.0,
+            57116.100000000006
+          ],
+          "avgScore": 974.1992666666666,
+          "avgScoreCash": 2408.594666666667,
+          "avgFreeRescues": 0.015186666666666666,
+          "marketUnlockedPct": [
+            100.0,
+            100.0,
+            100.0,
+            96.20400000000001
+          ],
+          "avgProtected": 12.738573333333333
+        }
+      },
+      "marketMixPct": [
+        2.461206666666667,
+        6.1971,
+        23.087993333333333,
+        68.2537
+      ]
+    },
+    {
+      "n": 150000,
+      "seed": 20261126,
+      "prices": [
+        55,
+        150,
+        500,
+        1200
+      ],
+      "points": true,
+      "autoClaim": true,
+      "protection": true,
+      "duplicateProtection": true,
+      "reserve": 1,
+      "scoreScale": 1,
+      "protectionFloor": [
+        2,
+        3,
+        3,
+        4
+      ],
+      "snapshots": {
+        "10": {
+          "paidPurchases": 10,
+          "everBankruptPct": 0.0,
+          "ci95": [
+            0,
+            0.0025609069630051365
+          ],
+          "endBankruptPct": 0.0,
+          "everTopMarketShortPct": 0.0006666666666666666,
+          "balanceQuantiles": [
+            1153.0,
+            1920.0,
+            4317.0
+          ],
+          "avgScore": 307.5373,
+          "avgScoreCash": 346.75966666666665,
+          "avgFreeRescues": 0.0,
+          "marketUnlockedPct": [
+            100.0,
+            100.0,
+            82.56066666666668,
+            3.221333333333333
+          ],
+          "avgProtected": 2.0142066666666665
+        },
+        "30": {
+          "paidPurchases": 30,
+          "everBankruptPct": 0.0,
+          "ci95": [
+            0,
+            0.0025609069630051365
+          ],
+          "endBankruptPct": 0.0,
+          "everTopMarketShortPct": 0.12133333333333333,
+          "balanceQuantiles": [
+            3184.0,
+            9354.0,
+            20640.20000000001
+          ],
+          "avgScore": 816.5412,
+          "avgScoreCash": 1651.2576666666666,
+          "avgFreeRescues": 0.0,
+          "marketUnlockedPct": [
+            100.0,
+            100.0,
+            99.99866666666667,
+            65.736
+          ],
+          "avgProtected": 4.3274333333333335
+        },
+        "60": {
+          "paidPurchases": 60,
+          "everBankruptPct": 0.0,
+          "ci95": [
+            0,
+            0.0025609069630051365
+          ],
+          "endBankruptPct": 0.0,
+          "everTopMarketShortPct": 0.296,
+          "balanceQuantiles": [
+            4896.0,
+            23254.0,
+            37098.20000000001
+          ],
+          "avgScore": 940.3656333333333,
+          "avgScoreCash": 2176.6956666666665,
+          "avgFreeRescues": 0.0,
+          "marketUnlockedPct": [
+            100.0,
+            100.0,
+            100.0,
+            88.92933333333333
+          ],
+          "avgProtected": 7.911946666666666
+        },
+        "100": {
+          "paidPurchases": 100,
+          "everBankruptPct": 0.0,
+          "ci95": [
+            0,
+            0.0025609069630051365
+          ],
+          "endBankruptPct": 0.0,
+          "everTopMarketShortPct": 0.47800000000000004,
+          "balanceQuantiles": [
+            20024.0,
+            39066.0,
+            57130.100000000006
+          ],
+          "avgScore": 975.7391333333334,
+          "avgScoreCash": 2416.5266666666666,
+          "avgFreeRescues": 0.0,
+          "marketUnlockedPct": [
+            100.0,
+            100.0,
+            100.0,
+            96.51933333333334
+          ],
+          "avgProtected": 12.796093333333333
+        }
+      },
+      "marketMixPct": [
+        2.55334,
+        6.567893333333333,
+        22.647166666666667,
+        68.2316
+      ]
+    },
+    {
+      "n": 150000,
+      "seed": 20261126,
+      "prices": [
+        55,
+        150,
+        500,
+        1200
+      ],
+      "points": true,
+      "autoClaim": false,
+      "protection": true,
+      "duplicateProtection": true,
+      "reserve": 0,
+      "scoreScale": 1,
+      "protectionFloor": [
+        2,
+        3,
+        3,
+        4
+      ],
+      "snapshots": {
+        "10": {
+          "paidPurchases": 10,
+          "everBankruptPct": 0.0,
+          "ci95": [
+            0,
+            0.0025609069630051365
+          ],
+          "endBankruptPct": 0.0,
+          "everTopMarketShortPct": 7.779999999999999,
+          "balanceQuantiles": [
+            554.0,
+            1026.0,
+            2199.0
+          ],
+          "avgScore": 252.22316666666666,
+          "avgScoreCash": 40.0,
+          "avgFreeRescues": 0.0,
+          "marketUnlockedPct": [
+            100.0,
+            100.0,
+            28.077333333333332,
+            0.5926666666666667
+          ],
+          "avgProtected": 2.1109933333333335
+        },
+        "30": {
+          "paidPurchases": 30,
+          "everBankruptPct": 2.3146666666666667,
+          "ci95": [
+            2.239783100003605,
+            2.391992587373059
+          ],
+          "endBankruptPct": 0.24866666666666665,
+          "everTopMarketShortPct": 33.36,
+          "balanceQuantiles": [
+            539.0,
+            2870.0,
+            9370.0
+          ],
+          "avgScore": 725.4088666666667,
+          "avgScoreCash": 40.0,
+          "avgFreeRescues": 0.024413333333333332,
+          "marketUnlockedPct": [
+            100.0,
+            100.0,
+            99.83,
+            20.898
+          ],
+          "avgProtected": 5.019393333333333
+        },
+        "60": {
+          "paidPurchases": 60,
+          "everBankruptPct": 7.006,
+          "ci95": [
+            6.87792700656516,
+            7.136275066114189
+          ],
+          "endBankruptPct": 0.19066666666666668,
+          "everTopMarketShortPct": 43.080666666666666,
+          "balanceQuantiles": [
+            976.0,
+            7199.5,
+            24451.0
+          ],
+          "avgScore": 896.9006,
+          "avgScoreCash": 40.0,
+          "avgFreeRescues": 0.10137333333333333,
+          "marketUnlockedPct": [
+            100.0,
+            100.0,
+            100.0,
+            57.845333333333336
+          ],
+          "avgProtected": 8.681886666666667
+        },
+        "100": {
+          "paidPurchases": 100,
+          "everBankruptPct": 9.43,
+          "ci95": [
+            9.283143225929257,
+            9.578934693980525
+          ],
+          "endBankruptPct": 0.09333333333333334,
+          "everTopMarketShortPct": 45.537333333333336,
+          "balanceQuantiles": [
+            2804.0,
+            22678.5,
+            43743.0
+          ],
+          "avgScore": 985.3152333333334,
+          "avgScoreCash": 40.0,
+          "avgFreeRescues": 0.1592,
+          "marketUnlockedPct": [
+            100.0,
+            100.0,
+            100.0,
+            82.49066666666667
+          ],
+          "avgProtected": 13.5893
+        }
+      },
+      "marketMixPct": [
+        5.2613,
+        12.15924,
+        40.345393333333334,
+        42.23406666666666
+      ]
+    }
+  ],
+  "validation": [
+    {
+      "n": 200000,
+      "seed": 20261126,
+      "prices": [
+        110,
+        210,
+        500,
+        1200
+      ],
+      "points": true,
+      "autoClaim": true,
+      "protection": true,
+      "duplicateProtection": true,
+      "reserve": 0,
+      "scoreScale": 1,
+      "protectionFloor": [
+        2,
+        3,
+        3,
+        4
+      ],
+      "snapshots": {
+        "10": {
+          "paidPurchases": 10,
+          "everBankruptPct": 26.9255,
+          "ci95": [
+            26.731543814599647,
+            27.120342565790967
+          ],
+          "endBankruptPct": 5.140000000000001,
+          "everTopMarketShortPct": 31.393500000000003,
+          "balanceQuantiles": [
+            166.0,
+            1218.0,
+            3559.0
+          ],
+          "avgScore": 254.4043,
+          "avgScoreCash": 281.606,
+          "avgFreeRescues": 0.42407,
+          "marketUnlockedPct": [
+            100.0,
+            94.2705,
+            44.128499999999995,
+            1.5875
+          ],
+          "avgProtected": 2.05004
+        },
+        "30": {
+          "paidPurchases": 30,
+          "everBankruptPct": 29.3205,
+          "ci95": [
+            29.12138832212116,
+            29.520406057097787
+          ],
+          "endBankruptPct": 1.4955,
+          "everTopMarketShortPct": 36.63,
+          "balanceQuantiles": [
+            1561.0,
+            5656.0,
+            18755.100000000006
+          ],
+          "avgScore": 737.79585,
+          "avgScoreCash": 1423.834,
+          "avgFreeRescues": 1.328775,
+          "marketUnlockedPct": [
+            100.0,
+            98.9725,
+            95.1395,
+            50.60249999999999
+          ],
+          "avgProtected": 4.82075
+        },
+        "60": {
+          "paidPurchases": 60,
+          "everBankruptPct": 31.045,
+          "ci95": [
+            30.842591903311195,
+            31.248136231222773
+          ],
+          "endBankruptPct": 0.8200000000000001,
+          "everTopMarketShortPct": 38.4165,
+          "balanceQuantiles": [
+            3464.0,
+            20643.0,
+            35070.0
+          ],
+          "avgScore": 927.37015,
+          "avgScoreCash": 2129.81025,
+          "avgFreeRescues": 1.726815,
+          "marketUnlockedPct": [
+            100.0,
+            99.9165,
+            99.7115,
+            82.838
+          ],
+          "avgProtected": 8.457845
+        },
+        "100": {
+          "paidPurchases": 100,
+          "everBankruptPct": 32.144,
+          "ci95": [
+            31.939663801977698,
+            32.3490221157347
+          ],
+          "endBankruptPct": 0.762,
+          "everTopMarketShortPct": 39.3525,
+          "balanceQuantiles": [
+            15080.900000000001,
+            36441.0,
+            54942.0
+          ],
+          "avgScore": 979.176375,
+          "avgScoreCash": 2448.59525,
+          "avgFreeRescues": 2.1733,
+          "marketUnlockedPct": [
+            100.0,
+            99.996,
+            99.992,
+            93.687
+          ],
+          "avgProtected": 13.3858
+        }
+      },
+      "marketMixPct": [
+        7.38456,
+        7.40437,
+        23.901339999999998,
+        61.309729999999995
+      ]
+    },
+    {
+      "n": 200000,
+      "seed": 20261203,
+      "prices": [
+        110,
+        210,
+        500,
+        1200
+      ],
+      "points": true,
+      "autoClaim": true,
+      "protection": true,
+      "duplicateProtection": true,
+      "reserve": 0,
+      "scoreScale": 1,
+      "protectionFloor": [
+        2,
+        3,
+        3,
+        4
+      ],
+      "snapshots": {
+        "10": {
+          "paidPurchases": 10,
+          "everBankruptPct": 27.0945,
+          "ci95": [
+            26.900157080290832,
+            27.289722808159066
+          ],
+          "endBankruptPct": 5.24,
+          "everTopMarketShortPct": 31.5805,
+          "balanceQuantiles": [
+            166.0,
+            1218.0,
+            3558.0
+          ],
+          "avgScore": 254.270975,
+          "avgScoreCash": 281.34725,
+          "avgFreeRescues": 0.42912,
+          "marketUnlockedPct": [
+            100.0,
+            94.227,
+            44.067,
+            1.5824999999999998
+          ],
+          "avgProtected": 2.04696
+        },
+        "30": {
+          "paidPurchases": 30,
+          "everBankruptPct": 29.5325,
+          "ci95": [
+            29.332964805222034,
+            29.732821430260632
+          ],
+          "endBankruptPct": 1.474,
+          "everTopMarketShortPct": 36.8935,
+          "balanceQuantiles": [
+            1552.0,
+            5639.0,
+            18725.100000000006
+          ],
+          "avgScore": 737.3608,
+          "avgScoreCash": 1422.85575,
+          "avgFreeRescues": 1.33275,
+          "marketUnlockedPct": [
+            100.0,
+            98.9225,
+            95.1635,
+            50.532999999999994
+          ],
+          "avgProtected": 4.8183
+        },
+        "60": {
+          "paidPurchases": 60,
+          "everBankruptPct": 31.277,
+          "ci95": [
+            31.074173881768974,
+            31.480545340751696
+          ],
+          "endBankruptPct": 0.839,
+          "everTopMarketShortPct": 38.631,
+          "balanceQuantiles": [
+            3448.0,
+            20644.0,
+            35106.0
+          ],
+          "avgScore": 927.150075,
+          "avgScoreCash": 2130.12475,
+          "avgFreeRescues": 1.73292,
+          "marketUnlockedPct": [
+            100.0,
+            99.9235,
+            99.71900000000001,
+            82.758
+          ],
+          "avgProtected": 8.449365
+        },
+        "100": {
+          "paidPurchases": 100,
+          "everBankruptPct": 32.339,
+          "ci95": [
+            32.134335363990445,
+            32.544343063021124
+          ],
+          "endBankruptPct": 0.7775,
+          "everTopMarketShortPct": 39.552,
+          "balanceQuantiles": [
+            15131.900000000001,
+            36436.0,
+            54987.100000000006
+          ],
+          "avgScore": 979.135675,
+          "avgScoreCash": 2449.0805,
+          "avgFreeRescues": 2.183895,
+          "marketUnlockedPct": [
+            100.0,
+            99.99749999999999,
+            99.99249999999999,
+            93.6555
+          ],
+          "avgProtected": 13.38236
+        }
+      },
+      "marketMixPct": [
+        7.409215,
+        7.3999999999999995,
+        23.9325,
+        61.258285
+      ]
+    },
+    {
+      "n": 200000,
+      "seed": 20261210,
+      "prices": [
+        110,
+        210,
+        500,
+        1200
+      ],
+      "points": true,
+      "autoClaim": true,
+      "protection": true,
+      "duplicateProtection": true,
+      "reserve": 0,
+      "scoreScale": 1,
+      "protectionFloor": [
+        2,
+        3,
+        3,
+        4
+      ],
+      "snapshots": {
+        "10": {
+          "paidPurchases": 10,
+          "everBankruptPct": 26.8,
+          "ci95": [
+            26.60633332356302,
+            26.994557877765818
+          ],
+          "endBankruptPct": 5.09,
+          "everTopMarketShortPct": 31.326500000000003,
+          "balanceQuantiles": [
+            166.0,
+            1218.0,
+            3543.0
+          ],
+          "avgScore": 254.140975,
+          "avgScoreCash": 281.0475,
+          "avgFreeRescues": 0.42466,
+          "marketUnlockedPct": [
+            100.0,
+            94.338,
+            44.073499999999996,
+            1.555
+          ],
+          "avgProtected": 2.04914
+        },
+        "30": {
+          "paidPurchases": 30,
+          "everBankruptPct": 29.2515,
+          "ci95": [
+            29.052527289153208,
+            29.45126974062142
+          ],
+          "endBankruptPct": 1.5035,
+          "everTopMarketShortPct": 36.5815,
+          "balanceQuantiles": [
+            1560.0,
+            5638.0,
+            18709.100000000006
+          ],
+          "avgScore": 737.93785,
+          "avgScoreCash": 1423.03425,
+          "avgFreeRescues": 1.317785,
+          "marketUnlockedPct": [
+            100.0,
+            98.97500000000001,
+            95.224,
+            50.510999999999996
+          ],
+          "avgProtected": 4.81822
+        },
+        "60": {
+          "paidPurchases": 60,
+          "everBankruptPct": 30.968,
+          "ci95": [
+            30.765731957381913,
+            31.17099913501853
+          ],
+          "endBankruptPct": 0.792,
+          "everTopMarketShortPct": 38.3965,
+          "balanceQuantiles": [
+            3442.0,
+            20639.0,
+            35026.0
+          ],
+          "avgScore": 927.24225,
+          "avgScoreCash": 2129.79175,
+          "avgFreeRescues": 1.721265,
+          "marketUnlockedPct": [
+            100.0,
+            99.91799999999999,
+            99.696,
+            82.779
+          ],
+          "avgProtected": 8.459115
+        },
+        "100": {
+          "paidPurchases": 100,
+          "everBankruptPct": 32.0445,
+          "ci95": [
+            31.840332964156737,
+            32.24935677573377
+          ],
+          "endBankruptPct": 0.752,
+          "everTopMarketShortPct": 39.369,
+          "balanceQuantiles": [
+            15147.900000000001,
+            36343.0,
+            54957.0
+          ],
+          "avgScore": 979.248,
+          "avgScoreCash": 2449.45475,
+          "avgFreeRescues": 2.1666,
+          "marketUnlockedPct": [
+            100.0,
+            99.998,
+            99.9935,
+            93.6425
+          ],
+          "avgProtected": 13.39067
+        }
+      },
+      "marketMixPct": [
+        7.37117,
+        7.408015,
+        23.972414999999998,
+        61.248400000000004
+      ]
+    },
+    {
+      "n": 200000,
+      "seed": 20261126,
+      "prices": [
+        110,
+        210,
+        500,
+        1200
+      ],
+      "points": true,
+      "autoClaim": true,
+      "protection": true,
+      "duplicateProtection": true,
+      "reserve": 1,
+      "scoreScale": 1,
+      "protectionFloor": [
+        2,
+        3,
+        3,
+        4
+      ],
+      "snapshots": {
+        "10": {
+          "paidPurchases": 10,
+          "everBankruptPct": 23.1695,
+          "ci95": [
+            22.985107302253507,
+            23.35492336055914
+          ],
+          "endBankruptPct": 3.2125,
+          "everTopMarketShortPct": 45.907,
+          "balanceQuantiles": [
+            182.0,
+            731.0,
+            2886.0
+          ],
+          "avgScore": 188.686925,
+          "avgScoreCash": 201.26025,
+          "avgFreeRescues": 0.23442,
+          "marketUnlockedPct": [
+            100.0,
+            94.1855,
+            24.451999999999998,
+            0.8370000000000001
+          ],
+          "avgProtected": 2.01006
+        },
+        "30": {
+          "paidPurchases": 30,
+          "everBankruptPct": 41.918,
+          "ci95": [
+            41.701908229865126,
+            42.13440223087365
+          ],
+          "endBankruptPct": 4.03,
+          "everTopMarketShortPct": 53.729000000000006,
+          "balanceQuantiles": [
+            398.90000000000146,
+            4447.0,
+            16465.0
+          ],
+          "avgScore": 611.925125,
+          "avgScoreCash": 1101.245,
+          "avgFreeRescues": 1.994165,
+          "marketUnlockedPct": [
+            100.0,
+            98.92450000000001,
+            83.54549999999999,
+            37.409
+          ],
+          "avgProtected": 5.32511
+        },
+        "60": {
+          "paidPurchases": 60,
+          "everBankruptPct": 42.0425,
+          "ci95": [
+            41.826317175981,
+            42.2589885022334
+          ],
+          "endBankruptPct": 0.5,
+          "everTopMarketShortPct": 54.083999999999996,
+          "balanceQuantiles": [
+            2958.0,
+            18053.0,
+            32891.0
+          ],
+          "avgScore": 892.072325,
+          "avgScoreCash": 2011.38925,
+          "avgFreeRescues": 2.60541,
+          "marketUnlockedPct": [
+            100.0,
+            99.919,
+            97.8075,
+            77.43100000000001
+          ],
+          "avgProtected": 9.144895
+        },
+        "100": {
+          "paidPurchases": 100,
+          "everBankruptPct": 42.098,
+          "ci95": [
+            41.88177704078493,
+            42.314526505460776
+          ],
+          "endBankruptPct": 0.056499999999999995,
+          "everTopMarketShortPct": 54.398500000000006,
+          "balanceQuantiles": [
+            12665.900000000001,
+            33952.0,
+            52773.100000000006
+          ],
+          "avgScore": 976.822525,
+          "avgScoreCash": 2439.6115,
+          "avgFreeRescues": 2.70692,
+          "marketUnlockedPct": [
+            100.0,
+            99.9985,
+            99.79299999999999,
+            93.01899999999999
+          ],
+          "avgProtected": 14.06769
+        }
+      },
+      "marketMixPct": [
+        13.30212,
+        7.9190499999999995,
+        22.989245,
+        55.789584999999995
+      ]
+    },
+    {
+      "n": 200000,
+      "seed": 20261126,
+      "prices": [
+        110,
+        210,
+        500,
+        1200
+      ],
+      "points": true,
+      "autoClaim": false,
+      "protection": true,
+      "duplicateProtection": true,
+      "reserve": 0,
+      "scoreScale": 1,
+      "protectionFloor": [
+        2,
+        3,
+        3,
+        4
+      ],
+      "snapshots": {
+        "10": {
+          "paidPurchases": 10,
+          "everBankruptPct": 85.013,
+          "ci95": [
+            84.85589285602707,
+            85.16876215982957
+          ],
+          "endBankruptPct": 16.332,
+          "everTopMarketShortPct": 85.5175,
+          "balanceQuantiles": [
+            69.0,
+            341.0,
+            1210.2000000000116
+          ],
+          "avgScore": 174.8287,
+          "avgScoreCash": 40.0,
+          "avgFreeRescues": 3.252075,
+          "marketUnlockedPct": [
+            100.0,
+            54.905,
+            9.048499999999999,
+            0.23149999999999998
+          ],
+          "avgProtected": 2.02681
+        },
+        "30": {
+          "paidPurchases": 30,
+          "everBankruptPct": 86.9585,
+          "ci95": [
+            86.8102012263716,
+            87.10537905533911
+          ],
+          "endBankruptPct": 5.3225,
+          "everTopMarketShortPct": 88.9595,
+          "balanceQuantiles": [
+            166.0,
+            1401.0,
+            5120.0
+          ],
+          "avgScore": 503.409025,
+          "avgScoreCash": 40.0,
+          "avgFreeRescues": 6.136085,
+          "marketUnlockedPct": [
+            100.0,
+            91.63,
+            66.16149999999999,
+            8.812000000000001
+          ],
+          "avgProtected": 6.072965
+        },
+        "60": {
+          "paidPurchases": 60,
+          "everBankruptPct": 89.2325,
+          "ci95": [
+            89.09589804976106,
+            89.36759487885388
+          ],
+          "endBankruptPct": 5.88,
+          "everTopMarketShortPct": 91.0685,
+          "balanceQuantiles": [
+            167.0,
+            3932.0,
+            19110.100000000006
+          ],
+          "avgScore": 809.001025,
+          "avgScoreCash": 40.0,
+          "avgFreeRescues": 8.37977,
+          "marketUnlockedPct": [
+            100.0,
+            99.3575,
+            96.50750000000001,
+            40.223
+          ],
+          "avgProtected": 10.391075
+        },
+        "100": {
+          "paidPurchases": 100,
+          "everBankruptPct": 89.8325,
+          "ci95": [
+            89.69928248864166,
+            89.96418739166306
+          ],
+          "endBankruptPct": 4.773000000000001,
+          "everTopMarketShortPct": 91.51700000000001,
+          "balanceQuantiles": [
+            186.0,
+            15313.0,
+            38219.100000000006
+          ],
+          "avgScore": 939.5295,
+          "avgScoreCash": 40.0,
+          "avgFreeRescues": 11.3789,
+          "marketUnlockedPct": [
+            100.0,
+            99.976,
+            99.84049999999999,
+            68.5175
+          ],
+          "avgProtected": 15.726535
+        }
+      },
+      "marketMixPct": [
+        21.799635000000002,
+        14.74682,
+        33.516735,
+        29.93681
+      ]
+    }
+  ],
+  "pooled": {
+    "n": 600000,
+    "k": 176209,
+    "ratePct": 29.368166666666667,
+    "ci95": [
+      29.25305696359216,
+      29.483540555843568
+    ]
+  },
+  "heldOut": {
+    "n": 400000,
+    "k": 117568,
+    "ratePct": 29.392,
+    "ci95": [
+      29.251022856475206,
+      29.53337296364036
+    ]
+  },
+  "entryFeeScenarios": [
+    {
+      "n": 150000,
+      "seed": 20261126,
+      "prices": [
+        60,
+        165,
+        540,
+        1300
+      ],
+      "lossReferencePrices": [
+        55,
+        150,
+        500,
+        1200
+      ],
+      "points": true,
+      "autoClaim": true,
+      "protection": true,
+      "duplicateProtection": true,
+      "reserve": 0,
+      "scoreScale": 1,
+      "protectionFloor": [
+        2,
+        3,
+        3,
+        4
+      ],
+      "snapshots": {
+        "10": {
+          "paidPurchases": 10,
+          "everBankruptPct": 0.051333333333333335,
+          "ci95": [
+            0.04107866953404416,
+            0.06414627489781227
+          ],
+          "endBankruptPct": 0.024666666666666667,
+          "everTopMarketShortPct": 1.736,
+          "balanceQuantiles": [
+            1103.0,
+            1776.0,
+            4138.0
+          ],
+          "avgScore": 310.48783333333336,
+          "avgScoreCash": 350.245,
+          "avgFreeRescues": 0.0002666666666666667,
+          "marketUnlockedPct": [
+            100.0,
+            100.0,
+            79.57866666666666,
+            2.9466666666666663
+          ],
+          "avgProtected": 2.0192133333333335
+        },
+        "30": {
+          "paidPurchases": 30,
+          "everBankruptPct": 0.564,
+          "ci95": [
+            0.5273475689941072,
+            0.6031844509383552
+          ],
+          "endBankruptPct": 0.058,
+          "everTopMarketShortPct": 12.421333333333333,
+          "balanceQuantiles": [
+            2242.0,
+            6196.0,
+            18659.100000000006
+          ],
+          "avgScore": 802.7121333333333,
+          "avgScoreCash": 1601.5843333333332,
+          "avgFreeRescues": 0.00636,
+          "marketUnlockedPct": [
+            100.0,
+            100.0,
+            99.99866666666667,
+            54.91733333333333
+          ],
+          "avgProtected": 4.327986666666667
+        },
+        "60": {
+          "paidPurchases": 60,
+          "everBankruptPct": 2.1513333333333335,
+          "ci95": [
+            2.079126130742793,
+            2.2259912555966164
+          ],
+          "endBankruptPct": 0.11,
+          "everTopMarketShortPct": 19.478666666666665,
+          "balanceQuantiles": [
+            2086.0,
+            17763.0,
+            32050.0
+          ],
+          "avgScore": 925.9909333333334,
+          "avgScoreCash": 2116.1633333333334,
+          "avgFreeRescues": 0.029546666666666666,
+          "marketUnlockedPct": [
+            100.0,
+            100.0,
+            100.0,
+            78.42
+          ],
+          "avgProtected": 7.935746666666667
+        },
+        "100": {
+          "paidPurchases": 100,
+          "everBankruptPct": 4.368666666666667,
+          "ci95": [
+            4.266392703057631,
+            4.473277782260991
+          ],
+          "endBankruptPct": 0.07933333333333333,
+          "everTopMarketShortPct": 22.906666666666666,
+          "balanceQuantiles": [
+            4198.0,
+            29399.5,
+            47921.0
+          ],
+          "avgScore": 971.4158666666667,
+          "avgScoreCash": 2413.1966666666667,
+          "avgFreeRescues": 0.07004666666666666,
+          "marketUnlockedPct": [
+            100.0,
+            100.0,
+            100.0,
+            89.29266666666666
+          ],
+          "avgProtected": 12.907506666666666
+        }
+      },
+      "marketMixPct": [
+        2.91232,
+        7.844186666666666,
+        29.168266666666664,
+        60.07522666666667
+      ]
+    },
+    {
+      "n": 150000,
+      "seed": 20261126,
+      "prices": [
+        60,
+        165,
+        540,
+        1300
+      ],
+      "lossReferencePrices": [
+        55,
+        150,
+        500,
+        1200
+      ],
+      "points": true,
+      "autoClaim": true,
+      "protection": true,
+      "duplicateProtection": true,
+      "reserve": 1,
+      "scoreScale": 1,
+      "protectionFloor": [
+        2,
+        3,
+        3,
+        4
+      ],
+      "snapshots": {
+        "10": {
+          "paidPurchases": 10,
+          "everBankruptPct": 0.0,
+          "ci95": [
+            0,
+            0.0025609069630051365
+          ],
+          "endBankruptPct": 0.0,
+          "everTopMarketShortPct": 0.006666666666666667,
+          "balanceQuantiles": [
+            1068.0,
+            1733.0,
+            4014.0
+          ],
+          "avgScore": 297.599,
+          "avgScoreCash": 333.32233333333335,
+          "avgFreeRescues": 0.0,
+          "marketUnlockedPct": [
+            100.0,
+            100.0,
+            73.502,
+            2.627333333333333
+          ],
+          "avgProtected": 2.01866
+        },
+        "30": {
+          "paidPurchases": 30,
+          "everBankruptPct": 0.0,
+          "ci95": [
+            0,
+            0.0025609069630051365
+          ],
+          "endBankruptPct": 0.0,
+          "everTopMarketShortPct": 0.438,
+          "balanceQuantiles": [
+            2368.0,
+            6009.0,
+            18473.100000000006
+          ],
+          "avgScore": 795.8329,
+          "avgScoreCash": 1575.539,
+          "avgFreeRescues": 0.0,
+          "marketUnlockedPct": [
+            100.0,
+            100.0,
+            99.976,
+            54.456
+          ],
+          "avgProtected": 4.44362
+        },
+        "60": {
+          "paidPurchases": 60,
+          "everBankruptPct": 0.0,
+          "ci95": [
+            0,
+            0.0025609069630051365
+          ],
+          "endBankruptPct": 0.0,
+          "everTopMarketShortPct": 1.4393333333333334,
+          "balanceQuantiles": [
+            2410.0,
+            17718.0,
+            31869.0
+          ],
+          "avgScore": 927.8687333333334,
+          "avgScoreCash": 2122.9086666666667,
+          "avgFreeRescues": 0.0,
+          "marketUnlockedPct": [
+            100.0,
+            100.0,
+            100.0,
+            79.13333333333334
+          ],
+          "avgProtected": 8.0674
+        },
+        "100": {
+          "paidPurchases": 100,
+          "everBankruptPct": 0.0,
+          "ci95": [
+            0,
+            0.0025609069630051365
+          ],
+          "endBankruptPct": 0.0,
+          "everTopMarketShortPct": 2.6546666666666665,
+          "balanceQuantiles": [
+            4936.0,
+            29349.0,
+            47914.100000000006
+          ],
+          "avgScore": 975.0081,
+          "avgScoreCash": 2429.744,
+          "avgFreeRescues": 0.0,
+          "marketUnlockedPct": [
+            100.0,
+            100.0,
+            100.0,
+            90.38000000000001
+          ],
+          "avgProtected": 13.025253333333334
+        }
+      },
+      "marketMixPct": [
+        2.9903333333333335,
+        8.544713333333332,
+        28.412300000000002,
+        60.052653333333325
+      ]
+    },
+    {
+      "n": 150000,
+      "seed": 20261126,
+      "prices": [
+        60,
+        165,
+        540,
+        1300
+      ],
+      "lossReferencePrices": [
+        55,
+        150,
+        500,
+        1200
+      ],
+      "points": true,
+      "autoClaim": false,
+      "protection": true,
+      "duplicateProtection": true,
+      "reserve": 0,
+      "scoreScale": 1,
+      "protectionFloor": [
+        2,
+        3,
+        3,
+        4
+      ],
+      "snapshots": {
+        "10": {
+          "paidPurchases": 10,
+          "everBankruptPct": 2.3233333333333333,
+          "ci95": [
+            2.2483106223505196,
+            2.4007979544689384
+          ],
+          "endBankruptPct": 0.7633333333333333,
+          "everTopMarketShortPct": 12.196,
+          "balanceQuantiles": [
+            212.0,
+            926.0,
+            1961.0
+          ],
+          "avgScore": 240.51903333333334,
+          "avgScoreCash": 40.0,
+          "avgFreeRescues": 0.023226666666666666,
+          "marketUnlockedPct": [
+            100.0,
+            100.0,
+            23.189333333333334,
+            0.47400000000000003
+          ],
+          "avgProtected": 2.0983
+        },
+        "30": {
+          "paidPurchases": 30,
+          "everBankruptPct": 6.968666666666667,
+          "ci95": [
+            6.840913369440142,
+            7.098623948716405
+          ],
+          "endBankruptPct": 0.5106666666666666,
+          "everTopMarketShortPct": 46.660666666666664,
+          "balanceQuantiles": [
+            320.0,
+            2063.0,
+            6937.0
+          ],
+          "avgScore": 691.4408333333333,
+          "avgScoreCash": 40.0,
+          "avgFreeRescues": 0.09151333333333334,
+          "marketUnlockedPct": [
+            100.0,
+            100.0,
+            98.98400000000001,
+            15.581999999999999
+          ],
+          "avgProtected": 5.33402
+        },
+        "60": {
+          "paidPurchases": 60,
+          "everBankruptPct": 15.883333333333333,
+          "ci95": [
+            15.699231790341967,
+            16.06918226850912
+          ],
+          "endBankruptPct": 0.432,
+          "everTopMarketShortPct": 61.936,
+          "balanceQuantiles": [
+            413.0,
+            3859.0,
+            19196.100000000006
+          ],
+          "avgScore": 864.9693333333333,
+          "avgScoreCash": 40.0,
+          "avgFreeRescues": 0.24344,
+          "marketUnlockedPct": [
+            100.0,
+            100.0,
+            99.99733333333334,
+            43.74266666666667
+          ],
+          "avgProtected": 9.341473333333333
+        },
+        "100": {
+          "paidPurchases": 100,
+          "everBankruptPct": 21.976,
+          "ci95": [
+            21.767167566699204,
+            22.186267770435418
+          ],
+          "endBankruptPct": 0.2886666666666667,
+          "everTopMarketShortPct": 66.26333333333334,
+          "balanceQuantiles": [
+            665.0,
+            12391.0,
+            34369.100000000006
+          ],
+          "avgScore": 955.8861333333333,
+          "avgScoreCash": 40.0,
+          "avgFreeRescues": 0.3843533333333333,
+          "marketUnlockedPct": [
+            100.0,
+            100.0,
+            100.0,
+            67.75666666666666
+          ],
+          "avgProtected": 14.5654
+        }
+      },
+      "marketMixPct": [
+        7.420833333333333,
+        17.605986666666666,
+        42.664006666666666,
+        32.309173333333334
+      ]
+    },
+    {
+      "n": 150000,
+      "seed": 20261126,
+      "prices": [
+        60,
+        165,
+        540,
+        1300
+      ],
+      "lossReferencePrices": [
+        60,
+        165,
+        540,
+        1300
+      ],
+      "points": true,
+      "autoClaim": true,
+      "protection": true,
+      "duplicateProtection": true,
+      "reserve": 0,
+      "scoreScale": 1,
+      "protectionFloor": [
+        2,
+        3,
+        4,
+        4
+      ],
+      "snapshots": {
+        "10": {
+          "paidPurchases": 10,
+          "everBankruptPct": 0.05466666666666667,
+          "ci95": [
+            0.04404800217199174,
+            0.06784343819940052
+          ],
+          "endBankruptPct": 0.03133333333333333,
+          "everTopMarketShortPct": 1.4353333333333333,
+          "balanceQuantiles": [
+            1121.0,
+            2654.0,
+            5140.0
+          ],
+          "avgScore": 322.8809,
+          "avgScoreCash": 370.2903333333333,
+          "avgFreeRescues": 0.00023333333333333333,
+          "marketUnlockedPct": [
+            100.0,
+            100.0,
+            79.47866666666667,
+            6.296666666666667
+          ],
+          "avgProtected": 2.2559533333333333
+        },
+        "30": {
+          "paidPurchases": 30,
+          "everBankruptPct": 0.058,
+          "ci95": [
+            0.047028163508962086,
+            0.07152977280196596
+          ],
+          "endBankruptPct": 0.0,
+          "everTopMarketShortPct": 1.5773333333333333,
+          "balanceQuantiles": [
+            6916.0,
+            14773.5,
+            22734.0
+          ],
+          "avgScore": 891.8416,
+          "avgScoreCash": 1929.157,
+          "avgFreeRescues": 0.0006733333333333333,
+          "marketUnlockedPct": [
+            100.0,
+            100.0,
+            99.99866666666667,
+            99.98533333333334
+          ],
+          "avgProtected": 5.778926666666667
+        },
+        "60": {
+          "paidPurchases": 60,
+          "everBankruptPct": 0.064,
+          "ci95": [
+            0.05241691272054698,
+            0.07814071628154551
+          ],
+          "endBankruptPct": 0.0013333333333333333,
+          "everTopMarketShortPct": 2.962666666666667,
+          "balanceQuantiles": [
+            13135.0,
+            24107.0,
+            36706.0
+          ],
+          "avgScore": 935.5036,
+          "avgScoreCash": 2132.3213333333333,
+          "avgFreeRescues": 0.00072,
+          "marketUnlockedPct": [
+            100.0,
+            100.0,
+            100.0,
+            100.0
+          ],
+          "avgProtected": 9.456133333333334
+        },
+        "100": {
+          "paidPurchases": 100,
+          "everBankruptPct": 0.076,
+          "ci95": [
+            0.0632743795206011,
+            0.09128263486382028
+          ],
+          "endBankruptPct": 0.0,
+          "everTopMarketShortPct": 3.206,
+          "balanceQuantiles": [
+            20967.0,
+            36156.5,
+            53060.0
+          ],
+          "avgScore": 941.6201333333333,
+          "avgScoreCash": 2166.681,
+          "avgFreeRescues": 0.00096,
+          "marketUnlockedPct": [
+            100.0,
+            100.0,
+            100.0,
+            100.0
+          ],
+          "avgProtected": 14.3594
+        }
+      },
+      "marketMixPct": [
+        2.35238,
+        6.08338,
+        7.622633333333333,
+        83.94160666666667
+      ]
+    },
+    {
+      "n": 150000,
+      "seed": 20261126,
+      "prices": [
+        60,
+        165,
+        540,
+        1300
+      ],
+      "lossReferencePrices": [
+        60,
+        165,
+        540,
+        1300
+      ],
+      "points": true,
+      "autoClaim": true,
+      "protection": true,
+      "duplicateProtection": true,
+      "reserve": 1,
+      "scoreScale": 1,
+      "protectionFloor": [
+        2,
+        3,
+        4,
+        4
+      ],
+      "snapshots": {
+        "10": {
+          "paidPurchases": 10,
+          "everBankruptPct": 0.0,
+          "ci95": [
+            0,
+            0.0025609069630051365
+          ],
+          "endBankruptPct": 0.0,
+          "everTopMarketShortPct": 0.0,
+          "balanceQuantiles": [
+            1121.0,
+            2028.0,
+            5011.0
+          ],
+          "avgScore": 308.64733333333334,
+          "avgScoreCash": 351.418,
+          "avgFreeRescues": 0.0,
+          "marketUnlockedPct": [
+            100.0,
+            100.0,
+            73.66933333333333,
+            5.6226666666666665
+          ],
+          "avgProtected": 2.23054
+        },
+        "30": {
+          "paidPurchases": 30,
+          "everBankruptPct": 0.0,
+          "ci95": [
+            0,
+            0.0025609069630051365
+          ],
+          "endBankruptPct": 0.0,
+          "everTopMarketShortPct": 0.02,
+          "balanceQuantiles": [
+            6716.0,
+            14599.5,
+            22495.100000000006
+          ],
+          "avgScore": 888.7580333333333,
+          "avgScoreCash": 1917.2483333333332,
+          "avgFreeRescues": 0.0,
+          "marketUnlockedPct": [
+            100.0,
+            100.0,
+            99.98666666666666,
+            99.65666666666667
+          ],
+          "avgProtected": 5.82554
+        },
+        "60": {
+          "paidPurchases": 60,
+          "everBankruptPct": 0.0,
+          "ci95": [
+            0,
+            0.0025609069630051365
+          ],
+          "endBankruptPct": 0.0,
+          "everTopMarketShortPct": 0.023333333333333334,
+          "balanceQuantiles": [
+            13194.0,
+            23984.0,
+            36478.100000000006
+          ],
+          "avgScore": 938.0951333333334,
+          "avgScoreCash": 2145.307333333333,
+          "avgFreeRescues": 0.0,
+          "marketUnlockedPct": [
+            100.0,
+            100.0,
+            100.0,
+            100.0
+          ],
+          "avgProtected": 9.513586666666667
+        },
+        "100": {
+          "paidPurchases": 100,
+          "everBankruptPct": 0.0,
+          "ci95": [
+            0,
+            0.0025609069630051365
+          ],
+          "endBankruptPct": 0.0,
+          "everTopMarketShortPct": 0.024666666666666667,
+          "balanceQuantiles": [
+            20936.9,
+            35961.0,
+            52827.0
+          ],
+          "avgScore": 944.5689333333333,
+          "avgScoreCash": 2184.1193333333335,
+          "avgFreeRescues": 0.0,
+          "marketUnlockedPct": [
+            100.0,
+            100.0,
+            100.0,
+            100.0
+          ],
+          "avgProtected": 14.416566666666666
+        }
+      },
+      "marketMixPct": [
+        2.9878733333333334,
+        5.954986666666667,
+        7.671506666666667,
+        83.38563333333333
+      ]
+    },
+    {
+      "n": 150000,
+      "seed": 20261126,
+      "prices": [
+        60,
+        165,
+        540,
+        1300
+      ],
+      "lossReferencePrices": [
+        60,
+        165,
+        540,
+        1300
+      ],
+      "points": true,
+      "autoClaim": false,
+      "protection": true,
+      "duplicateProtection": true,
+      "reserve": 0,
+      "scoreScale": 1,
+      "protectionFloor": [
+        2,
+        3,
+        4,
+        4
+      ],
+      "snapshots": {
+        "10": {
+          "paidPurchases": 10,
+          "everBankruptPct": 2.3053333333333335,
+          "ci95": [
+            2.230599926880248,
+            2.3825095718657163
+          ],
+          "endBankruptPct": 0.7453333333333334,
+          "everTopMarketShortPct": 11.741999999999999,
+          "balanceQuantiles": [
+            212.0,
+            926.0,
+            2396.0
+          ],
+          "avgScore": 243.34206666666665,
+          "avgScoreCash": 40.0,
+          "avgFreeRescues": 0.023053333333333332,
+          "marketUnlockedPct": [
+            100.0,
+            100.0,
+            23.239333333333335,
+            0.914
+          ],
+          "avgProtected": 2.1598466666666667
+        },
+        "30": {
+          "paidPurchases": 30,
+          "everBankruptPct": 3.6053333333333333,
+          "ci95": [
+            3.51217392334121,
+            3.7008689918237145
+          ],
+          "endBankruptPct": 0.0,
+          "everTopMarketShortPct": 12.824,
+          "balanceQuantiles": [
+            3539.0,
+            6133.5,
+            13135.0
+          ],
+          "avgScore": 811.3352,
+          "avgScoreCash": 40.0,
+          "avgFreeRescues": 0.0529,
+          "marketUnlockedPct": [
+            100.0,
+            100.0,
+            99.05000000000001,
+            67.63133333333333
+          ],
+          "avgProtected": 7.02224
+        },
+        "60": {
+          "paidPurchases": 60,
+          "everBankruptPct": 3.6613333333333333,
+          "ci95": [
+            3.5674703342718925,
+            3.7575697126772334
+          ],
+          "endBankruptPct": 0.008,
+          "everTopMarketShortPct": 16.886000000000003,
+          "balanceQuantiles": [
+            6672.0,
+            16004.0,
+            27617.100000000006
+          ],
+          "avgScore": 990.0339333333334,
+          "avgScoreCash": 40.0,
+          "avgFreeRescues": 0.05393333333333333,
+          "marketUnlockedPct": [
+            100.0,
+            100.0,
+            99.99933333333333,
+            99.958
+          ],
+          "avgProtected": 11.049586666666666
+        },
+        "100": {
+          "paidPurchases": 100,
+          "everBankruptPct": 3.780666666666667,
+          "ci95": [
+            3.6853241651106856,
+            3.8783764364738222
+          ],
+          "endBankruptPct": 0.0033333333333333335,
+          "everTopMarketShortPct": 18.228,
+          "balanceQuantiles": [
+            14009.0,
+            28113.0,
+            44225.100000000006
+          ],
+          "avgScore": 1003.3191666666667,
+          "avgScoreCash": 40.0,
+          "avgFreeRescues": 0.05598,
+          "marketUnlockedPct": [
+            100.0,
+            100.0,
+            100.0,
+            100.0
+          ],
+          "avgProtected": 15.9909
+        }
+      },
+      "marketMixPct": [
+        4.8162666666666665,
+        9.9769,
+        12.828746666666666,
+        72.37808666666666
+      ]
+    }
+  ]
+}

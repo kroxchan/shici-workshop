@@ -1,0 +1,99 @@
+{
+  "method": "严格真实命中；同路径60Hz原生触控样本时长",
+  "results": [
+    {
+      "id": "C001",
+      "grade": 2,
+      "brush": {
+        "moves": 120,
+        "effectiveSeconds": 2,
+        "wallSeconds": 6.401369374999998,
+        "passes": 1,
+        "contactCells": 242,
+        "rowGap": 12,
+        "soil": 0
+      },
+      "watergun": {
+        "moves": 120,
+        "effectiveSeconds": 2,
+        "wallSeconds": 5.772241291000002,
+        "passes": 1,
+        "contactCells": 242,
+        "rowGap": 12,
+        "soil": 0
+      },
+      "saving": 0
+    },
+    {
+      "id": "C004",
+      "grade": 2,
+      "brush": {
+        "moves": 40,
+        "effectiveSeconds": 0.6666666666666666,
+        "wallSeconds": 1.9885810829999973,
+        "passes": 1,
+        "contactCells": 68,
+        "rowGap": 12,
+        "soil": 0
+      },
+      "watergun": {
+        "moves": 32,
+        "effectiveSeconds": 0.5333333333333333,
+        "wallSeconds": 1.6847059579999986,
+        "passes": 1,
+        "contactCells": 68,
+        "rowGap": 12,
+        "soil": 0
+      },
+      "saving": 0.19999999999999996
+    },
+    {
+      "id": "T001",
+      "grade": 2,
+      "brush": {
+        "moves": 96,
+        "effectiveSeconds": 1.6,
+        "wallSeconds": 4.536301500000001,
+        "passes": 1,
+        "contactCells": 120,
+        "rowGap": 12,
+        "soil": 0
+      },
+      "watergun": {
+        "moves": 88,
+        "effectiveSeconds": 1.4666666666666666,
+        "wallSeconds": 4.500222667000002,
+        "passes": 1,
+        "contactCells": 120,
+        "rowGap": 12,
+        "soil": 0
+      },
+      "saving": 0.08333333333333337
+    },
+    {
+      "id": "T002",
+      "grade": 2,
+      "brush": {
+        "moves": 40,
+        "effectiveSeconds": 0.6666666666666666,
+        "wallSeconds": 1.9979715840000136,
+        "passes": 1,
+        "contactCells": 109,
+        "rowGap": 12,
+        "soil": 0
+      },
+      "watergun": {
+        "moves": 40,
+        "effectiveSeconds": 0.6666666666666666,
+        "wallSeconds": 1.9906168749999924,
+        "passes": 1,
+        "contactCells": 109,
+        "rowGap": 12,
+        "soil": 0
+      },
+      "saving": 0
+    }
+  ],
+  "median": 0.041666666666666685,
+  "errors": []
+}

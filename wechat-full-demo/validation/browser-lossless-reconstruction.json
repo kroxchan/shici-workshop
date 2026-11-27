@@ -1,0 +1,510 @@
+{
+  "passed": true,
+  "count": 126,
+  "rows": [
+    {
+      "path": "packages/art/C006_G1_inner.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/C006_G2_inner.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/C006_G3_inner.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/C006_G1_outer.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/C006_G2_outer.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/C006_G3_outer.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/C006_G1_lid.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/C006_G2_lid.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/C006_G3_lid.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/C007_G2_inner.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/C007_G3_inner.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/C007_G2_outer.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/C007_G3_outer.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/C007_G2_lid.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/C007_G3_lid.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/C001_G1_inner.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/C001_G2_inner.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/C001_G3_inner.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/C001_G1_outer.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/C001_G2_outer.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/C001_G3_outer.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/C001_G1_lid.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/C001_G2_lid.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/C001_G3_lid.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/C002_G1_inner.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/C002_G2_inner.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/C002_G3_inner.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/C002_G1_outer.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/C002_G2_outer.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/C002_G3_outer.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/C002_G1_lid.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/C002_G2_lid.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/C002_G3_lid.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/C003_G1_inner.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/C003_G2_inner.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/C003_G3_inner.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/C003_G1_outer.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/C003_G2_outer.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/C003_G3_outer.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/C003_G1_lid.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/C003_G2_lid.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/C003_G3_lid.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/C004_G2_inner.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/C004_G3_inner.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/C004_G4_inner.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/C004_G2_outer.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/C004_G3_outer.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/C004_G4_outer.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/C004_G2_lid.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/C004_G3_lid.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/C004_G4_lid.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/C005_G2_inner.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/C005_G3_inner.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/C005_G4_inner.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/C005_G2_outer.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/C005_G3_outer.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/C005_G4_outer.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/C005_G2_lid.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/C005_G3_lid.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/C005_G4_lid.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/T001_G2_inner.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/T001_G3_inner.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/T001_G4_inner.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/T001_G2_outer.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/T001_G3_outer.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/T001_G4_outer.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/T001_G2_lid.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/T001_G3_lid.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/T001_G4_lid.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/T002_G2_inner.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/T002_G3_inner.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/T002_G4_inner.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/T002_G2_outer.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/T002_G3_outer.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/T002_G4_outer.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/T002_G2_lid.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/T002_G3_lid.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/T002_G4_lid.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/J001_G2_inner.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/J001_G3_inner.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/J001_G4_inner.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/J001_G2_outer.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/J001_G3_outer.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/J001_G4_outer.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/J001_G2_lid.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/J001_G3_lid.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/J001_G4_lid.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/J002_G3_inner.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/J002_G4_inner.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/J002_G5_inner.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/J002_G3_outer.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/J002_G4_outer.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/J002_G5_outer.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/J002_G3_lid.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/J002_G4_lid.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/J002_G5_lid.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/B001_G2_inner.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/B001_G3_inner.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/B001_G4_inner.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/B001_G2_outer.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/B001_G3_outer.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/B001_G4_outer.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/B001_G2_lid.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/B001_G3_lid.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/B001_G4_lid.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/B002_G2_inner.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/B002_G3_inner.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/B002_G4_inner.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/B002_G2_outer.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/B002_G3_outer.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/B002_G4_outer.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/B002_G2_lid.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/B002_G3_lid.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/B002_G4_lid.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/B003_G4_inner.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/B003_G5_inner.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/B003_G4_outer.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/B003_G5_outer.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/B003_G4_lid.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/art/B003_G5_lid.jpg",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/ui/work-clean.png",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/ui/work-assemble.png",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/ui/work-fill.png",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/ui/work-scrape.png",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/ui/work-polish.png",
+      "pixelsEqual": true
+    },
+    {
+      "path": "packages/ui/work-finished.png",
+      "pixelsEqual": true
+    }
+  ]
+}

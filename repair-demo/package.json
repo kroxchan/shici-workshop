@@ -1,0 +1,10 @@
+{
+  "name": "repair-demo",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/model.test.mjs tests/motion.test.mjs",
+    "bundle": "node scripts/bundle.mjs",
+    "test:ui": "node --test tests/ui.e2e.mjs"
+  }
+}

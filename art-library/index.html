@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ece5cf">
+  <title>拾瓷工坊 · 器物图鉴</title>
+  <link rel="stylesheet" href="./preview.css">
+</head>
+<body>
+  <div class="workshop">
+    <header class="masthead">
+      <a class="brand" href="./index.html" aria-label="拾瓷工坊首页">
+        <span class="brand-seal" aria-hidden="true">拾</span>
+        <span><strong>拾瓷工坊</strong><small>让旧物，重新有光</small></span>
+      </a>
+      <div class="header-note"><span>器物图鉴</span><small>一器一纹 · 一片一忆</small></div>
+    </header>
+
+    <main class="studio">
+      <section class="stage-column" aria-label="器物工作台">
+        <div class="stage-heading">
+          <div><p class="eyebrow" id="artifact-category">青花瓷器 · 盘</p><h1 id="artifact-name">花卉青花盘</h1></div>
+          <span class="grade-seal" id="grade-seal">佳品<span>G2</span></span>
+        </div>
+        <div class="stage-frame">
+          <div id="stage" aria-label="三维器物，可拖动旋转、双指缩放" tabindex="0">
+            <div class="stage-message" id="stage-message" role="status">正在把器物请上工作台…</div>
+          </div>
+          <span class="corner-mark top-left" aria-hidden="true"></span><span class="corner-mark bottom-right" aria-hidden="true"></span>
+          <div class="stage-caption"><span id="pose-label">修复完成</span><span id="piece-count">逐片成器</span></div>
+          <p class="gesture-hint">拖动赏器 · 滚轮 / 双指缩放</p>
+          <button class="frame-reset" id="frame-reset" type="button" aria-label="回到最佳赏器角度" title="回到最佳赏器角度">归正</button>
+        </div>
+        <div class="stage-tools" aria-label="赏器操作">
+          <button id="rotate" type="button" aria-pressed="false"><span aria-hidden="true">↻</span> 环绕赏器</button>
+          <button id="flip" type="button" aria-pressed="false"><span aria-hidden="true">⇅</span> 翻面细看</button>
+          <button id="replay" class="primary" type="button"><span aria-hidden="true">▷</span> 重温拼合</button>
+        </div>
+        <div class="grade-row"><span>器物品级</span><div id="grades" role="group" aria-label="选择器物品级"></div></div>
+        <p class="studio-note">拾起散落的纹样，慢慢拼回一段时光。</p>
+      </section>
+
+      <aside class="library" aria-label="工坊图鉴">
+        <nav class="tabs" aria-label="工坊分页">
+          <button id="tab-catalog" role="tab" aria-selected="true" aria-controls="panel-catalog" tabindex="0" data-tab="catalog">器物图鉴</button>
+          <button id="tab-repair" role="tab" aria-selected="false" aria-controls="panel-repair" tabindex="-1" data-tab="repair">修复手记</button>
+          <button id="tab-rewards" role="tab" aria-selected="false" aria-controls="panel-rewards" tabindex="-1" data-tab="rewards">纪念好礼</button>
+        </nav>
+        <section id="panel-catalog" class="tab-panel" role="tabpanel" aria-labelledby="tab-catalog">
+          <div class="panel-heading"><h2>满架旧物，待君赏</h2><span id="catalog-count">十二器</span></div>
+          <div class="category-filters" id="categories" role="group" aria-label="筛选器物材质"></div>
+          <p class="thumbnail-note">图鉴小照取自同版三维器物。</p>
+          <div class="artifact-list" id="artifact-list" aria-label="器物列表"></div>
+          <p class="library-footnote">品级为工坊设定，器形与知识参考真实馆藏。</p>
+        </section>
+        <section id="panel-repair" class="tab-panel" role="tabpanel" aria-labelledby="tab-repair" hidden>
+          <div class="panel-heading"><h2>从尘土，到温润</h2><span>修复手记</span></div>
+          <div class="state-buttons" role="group" aria-label="器物修复状态">
+            <button type="button" data-state="dirty" aria-pressed="false">拾得碎片</button>
+            <button type="button" data-state="clean" aria-pressed="false">洗净待合</button>
+            <button type="button" data-state="repaired" aria-pressed="true">修复完成</button>
+          </div>
+          <div class="sliders">
+            <label for="spread"><span>拆片 · 合拢</span><output id="spread-value">完整</output><input id="spread" type="range" min="0" max="1" step="0.01" value="0"></label>
+            <label for="dirt"><span>浮尘 · 清洗</span><output id="dirt-value">洗净</output><input id="dirt" type="range" min="0" max="1" step="0.01" value="0"></label>
+            <label for="seam"><span>接缝 · 填补</span><output id="seam-value">平整</output><input id="seam" type="range" min="0" max="1" step="0.01" value="0"></label>
+            <label for="polish"><span>表面 · 收整</span><output id="polish-value">温润</output><input id="polish" type="range" min="0" max="1" step="0.01" value="1"></label>
+          </div>
+          <article class="knowledge">
+            <span class="eyebrow">一器一记</span><h3 id="knowledge-name">花枝绕过盘心</h3>
+            <p id="knowledge-text"></p>
+            <dl><dt>文物参考</dt><dd id="reference-title"></dd><dt>年代 / 文化</dt><dd id="reference-period"></dd><dt>收藏机构</dt><dd id="reference-museum"></dd></dl>
+            <a id="reference-link" target="_blank" rel="noopener noreferrer">去馆藏页面细读 ↗</a>
+          </article>
+          <details class="concept">
+            <summary>手绘器形构想</summary>
+            <p>原创手绘概念图，供画风与器形构思参考；不是三维模型截图，也不是馆藏实物照片。</p>
+            <div id="concept-image"></div>
+          </details>
+          <div class="export-actions"><button id="capture" type="button">留一张器物照</button><button id="export" type="button">下载三维器物</button></div>
+        </section>
+        <section id="panel-rewards" class="tab-panel" role="tabpanel" aria-labelledby="tab-rewards" hidden>
+          <div class="panel-heading"><h2>把手艺，留在工坊</h2><span>十份纪念</span></div>
+          <p class="reward-intro">青花成册，玉色为铭。每一件修好的旧物，都留下自己的纪念。</p>
+          <div class="reward-list" id="reward-list"></div>
+        </section>
+      </aside>
+    </main>
+    <footer class="footer"><span>拾瓷工坊 · 器物与修复图鉴</span><a href="./catalog.json">素材目录</a></footer>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  </div>
+  <script type="module" src="./assets/preview.js"></script>
+</body>
+</html>

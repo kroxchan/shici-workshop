@@ -1,0 +1,678 @@
+{
+  "assets": 47,
+  "changedGradeWavFiles": 3,
+  "rerenderedGradeWavFiles": 2,
+  "preservedBaselineSHA256": {
+    "clean": "e91bc09aa4f41bf8337d7e0ad70c5d2270b631f5ccb4836036ce313b910e0ada",
+    "fill": "4ba54a48f9e29f941ca34d8ab06252b8a1de48306ed87ac5ac3df29e38c3ef86",
+    "scrape": "a08f71d06bac715378131983473136b13e2b69631605b52b61e00054ab4a2181",
+    "polish": "2c246ab094a13828f43b53c256d8bf8e8f10efaf41a55e233043dcb746eff4c1",
+    "click": "1db9231c4b99b0541ae855343547d68d55451549797eaea74bb8b96028325fce",
+    "page": "8549a99c639ca260577fb7d30636b59a3c3b8c059406c2301560c852ae93d767",
+    "pickup": "bf9d9b87cdb76848d2e3a1833d7ce7cd497d3d50ce23ee8ec3337d98b432648c",
+    "handoff": "3e2ca4b37a9772ec05e851d4539d71303faa881ea8e3a900e99c24ed4f6abe6e",
+    "snap": "9c21f3a357b93ad347c7960f904d2919e61cc961aa5f6c80be30fa2c45140edf",
+    "cleanDone": "a46b861e98c2baf2c803cc4f7d4130ab0f11027242474727e6fefc6322dfa79f",
+    "stage": "4ce59156153dbdb5732e34e05af64ad3109ecd7f3fd1f329457da7697e3692ce",
+    "record": "bd637efc838f95abe83ab1e36d81a8dbe0e994ef7866b23f487f33c58cb00094",
+    "coin": "5ec472ffb668fd7aeb86c1a473fb85ccab2ffff4212154bc153e903fe2c12c9e",
+    "bid": "741079f98dab66d8623e76974275184a58d597934ca6ca6f75a548aabb5989da",
+    "gavel": "d5efcfe0346f6d9f082d4d587c03287f95f95c8dddf18d52fa09a93e9d6bcba8",
+    "unsold": "36ab9708004866d498038bba64e4b30e1178fb8e184b5588cfca179a56f44538",
+    "complete": "6fe08ba4ad37305fe589139180bc5b05b48b1a78afa8015854828de1703b390a",
+    "reward": "ed18cfe26f10373d8da728bd81c510162298b8528dd910497b261d2bb3d3e546",
+    "bgm": "9c244a0bbb1602c3a5d2be002428e017a05b74b73703d52d5f87999c5579dfc1",
+    "bgm_market": "85a03546b34ded39d3cec8d30603334f6f633efd9a87620a8aae7143ea582d3f",
+    "bgm_collection": "47e44ba0a879f52756ebce48ca57bebc18f81f7b59933fbe10c38df1b0f6476d",
+    "bgm_auction": "753818e5466bb64425eb9b2c8e980ba7050e50ea36adac054ff567444c9ee9e1",
+    "bgm_market_m1": "5c7bf02048b536d2af5b940b8252e7d8737bbcd8e2160c3e76b3c5aed9872bcf",
+    "bgm_market_m2": "dd72180bf791660435ac95e4c528b8b06dd261ff00b9823ee902051553061069",
+    "bgm_market_m3": "5dd3f6f0baee2c0614ba641cb28398ef323f38bc4bd3e9806a7630974dfdfc50",
+    "bgm_market_m4": "a5b10ccdc3eb249fdc6ec9ad406b8c26dc7eb55dea2dd71460320958d9d5a5d4",
+    "watergun": "f4bd0218ec45fa9451fa727d8fe019a70fac08cd91db2df8e084092bf234f89b",
+    "gluepen": "f64df6eb04aae08eb4aea34af24d03be7679a674f148a14592ec4618d9dc544a",
+    "scraper": "d3e25aba754d39d7e1601765080cc5a8b55a3c1072759285e7469f0c101e353a",
+    "polishcloth": "7e22c21d387265cd8a1cad465e141d8edc0d69b5e4c06b2b91507fd2e17d6bae",
+    "equip_watergun": "156ab5ea518b0b7f6949040aa5426790dab085eb8fedacc19f5ce4a73958a959",
+    "equip_gluepen": "6cace8e81aaae26d5f56079fdb228fc67b4c81769f16c6e21aa51ae2bd5d6a8d",
+    "equip_scraper": "df4eeea7977ef5e192f27164ee1bd82326ea838a504ade4293a94dd90ee82fc8",
+    "equip_polishcloth": "b5a6f3e8285ba3a067c920c2e87cfc516e094c1bbfd751444639d8a1629e7464",
+    "cabinet_open": "8891b074141f539e8af799f9cd54d33b76c0ec45199c6c40dfc2c1f47ee37b87",
+    "theme_apply": "dcc88033b2ea2f50e73660c226d70dbaa76dd21cfa907586d1754c08f9e39a95",
+    "album_open": "f21fba2cb1c94e737e0aec90dd1e254dd6924100f9e955804bc5bc896cca2085",
+    "finish_g1": "6fe08ba4ad37305fe589139180bc5b05b48b1a78afa8015854828de1703b390a",
+    "finish_g3": "149cc15a2e5319088257cbef09a88f30f79e8aa10a0658e8b9f7845e03bf00cb",
+    "condition_worn": "8cd543a3ebea72fa06bd04a435474f5417dd8c6c2a24c5190a258c66a7014cef",
+    "condition_ordinary": "292fde480647393154a07e7c2f14a1a0b16505daf774cfcbafedb7f0d0577474",
+    "condition_good": "384d8d2729e4f417a3288fdf11f13f4e9f5ea24b4867d93691fc2a6774ce2d19",
+    "condition_fine": "07666c2066a7b25dcb355333f45a2983641ba04efb06aee36be377f3712c53f6",
+    "condition_excellent": "65ac0ecf0528193d3233a9e4227c2c851170e7c5558affb847c966ca57471eb0"
+  },
+  "preservedAssetsSHA256": {
+    "clean": "e91bc09aa4f41bf8337d7e0ad70c5d2270b631f5ccb4836036ce313b910e0ada",
+    "fill": "4ba54a48f9e29f941ca34d8ab06252b8a1de48306ed87ac5ac3df29e38c3ef86",
+    "scrape": "a08f71d06bac715378131983473136b13e2b69631605b52b61e00054ab4a2181",
+    "polish": "2c246ab094a13828f43b53c256d8bf8e8f10efaf41a55e233043dcb746eff4c1",
+    "click": "1db9231c4b99b0541ae855343547d68d55451549797eaea74bb8b96028325fce",
+    "page": "8549a99c639ca260577fb7d30636b59a3c3b8c059406c2301560c852ae93d767",
+    "pickup": "bf9d9b87cdb76848d2e3a1833d7ce7cd497d3d50ce23ee8ec3337d98b432648c",
+    "handoff": "3e2ca4b37a9772ec05e851d4539d71303faa881ea8e3a900e99c24ed4f6abe6e",
+    "snap": "9c21f3a357b93ad347c7960f904d2919e61cc961aa5f6c80be30fa2c45140edf",
+    "cleanDone": "a46b861e98c2baf2c803cc4f7d4130ab0f11027242474727e6fefc6322dfa79f",
+    "stage": "4ce59156153dbdb5732e34e05af64ad3109ecd7f3fd1f329457da7697e3692ce",
+    "record": "bd637efc838f95abe83ab1e36d81a8dbe0e994ef7866b23f487f33c58cb00094",
+    "coin": "5ec472ffb668fd7aeb86c1a473fb85ccab2ffff4212154bc153e903fe2c12c9e",
+    "bid": "741079f98dab66d8623e76974275184a58d597934ca6ca6f75a548aabb5989da",
+    "gavel": "d5efcfe0346f6d9f082d4d587c03287f95f95c8dddf18d52fa09a93e9d6bcba8",
+    "unsold": "36ab9708004866d498038bba64e4b30e1178fb8e184b5588cfca179a56f44538",
+    "complete": "6fe08ba4ad37305fe589139180bc5b05b48b1a78afa8015854828de1703b390a",
+    "reward": "ed18cfe26f10373d8da728bd81c510162298b8528dd910497b261d2bb3d3e546",
+    "bgm": "9c244a0bbb1602c3a5d2be002428e017a05b74b73703d52d5f87999c5579dfc1",
+    "bgm_market": "85a03546b34ded39d3cec8d30603334f6f633efd9a87620a8aae7143ea582d3f",
+    "bgm_collection": "47e44ba0a879f52756ebce48ca57bebc18f81f7b59933fbe10c38df1b0f6476d",
+    "bgm_auction": "753818e5466bb64425eb9b2c8e980ba7050e50ea36adac054ff567444c9ee9e1",
+    "bgm_market_m1": "5c7bf02048b536d2af5b940b8252e7d8737bbcd8e2160c3e76b3c5aed9872bcf",
+    "bgm_market_m2": "dd72180bf791660435ac95e4c528b8b06dd261ff00b9823ee902051553061069",
+    "bgm_market_m3": "5dd3f6f0baee2c0614ba641cb28398ef323f38bc4bd3e9806a7630974dfdfc50",
+    "bgm_market_m4": "a5b10ccdc3eb249fdc6ec9ad406b8c26dc7eb55dea2dd71460320958d9d5a5d4"
+  },
+  "preservedOtherModulesSHA256": {
+    "watergun": "f4bd0218ec45fa9451fa727d8fe019a70fac08cd91db2df8e084092bf234f89b",
+    "gluepen": "f64df6eb04aae08eb4aea34af24d03be7679a674f148a14592ec4618d9dc544a",
+    "scraper": "d3e25aba754d39d7e1601765080cc5a8b55a3c1072759285e7469f0c101e353a",
+    "polishcloth": "7e22c21d387265cd8a1cad465e141d8edc0d69b5e4c06b2b91507fd2e17d6bae",
+    "equip_watergun": "156ab5ea518b0b7f6949040aa5426790dab085eb8fedacc19f5ce4a73958a959",
+    "equip_gluepen": "6cace8e81aaae26d5f56079fdb228fc67b4c81769f16c6e21aa51ae2bd5d6a8d",
+    "equip_scraper": "df4eeea7977ef5e192f27164ee1bd82326ea838a504ade4293a94dd90ee82fc8",
+    "equip_polishcloth": "b5a6f3e8285ba3a067c920c2e87cfc516e094c1bbfd751444639d8a1629e7464",
+    "cabinet_open": "8891b074141f539e8af799f9cd54d33b76c0ec45199c6c40dfc2c1f47ee37b87",
+    "theme_apply": "dcc88033b2ea2f50e73660c226d70dbaa76dd21cfa907586d1754c08f9e39a95",
+    "album_open": "f21fba2cb1c94e737e0aec90dd1e254dd6924100f9e955804bc5bc896cca2085"
+  },
+  "restoredG5SHA256": "2e75b184b6d0db8f51226587fc08e7c75a1dd0abbfae5e0d0b1ccf614b924a4e",
+  "gradeNotes": {
+    "2": [
+      [
+        0,
+        0.24,
+        0,
+        57,
+        86
+      ],
+      [
+        0,
+        0.24,
+        0,
+        65,
+        91
+      ],
+      [
+        0.22,
+        0.16,
+        6,
+        48,
+        82
+      ],
+      [
+        0.22,
+        0.16,
+        6,
+        60,
+        86
+      ],
+      [
+        0.42,
+        0.29,
+        0,
+        60,
+        86
+      ],
+      [
+        0.42,
+        0.29,
+        0,
+        69,
+        89
+      ],
+      [
+        0.68,
+        0.18,
+        6,
+        53,
+        87
+      ],
+      [
+        0.68,
+        0.18,
+        6,
+        65,
+        91
+      ],
+      [
+        0.89,
+        0.26,
+        0,
+        57,
+        84
+      ],
+      [
+        0.89,
+        0.26,
+        0,
+        65,
+        89
+      ],
+      [
+        1.12,
+        0.2,
+        6,
+        48,
+        86
+      ],
+      [
+        1.12,
+        0.2,
+        6,
+        60,
+        84
+      ],
+      [
+        1.35,
+        0.44,
+        0,
+        53,
+        85
+      ],
+      [
+        1.35,
+        0.44,
+        0,
+        57,
+        80
+      ],
+      [
+        1.35,
+        0.44,
+        0,
+        65,
+        89
+      ],
+      [
+        1.35,
+        0.36,
+        6,
+        41,
+        87
+      ],
+      [
+        1.35,
+        0.36,
+        6,
+        53,
+        89
+      ],
+      [
+        1.35,
+        0.36,
+        6,
+        60,
+        84
+      ]
+    ],
+    "4": [
+      [
+        0,
+        0.42,
+        0,
+        53,
+        87
+      ],
+      [
+        0,
+        0.42,
+        0,
+        60,
+        82
+      ],
+      [
+        0,
+        0.42,
+        0,
+        65,
+        91
+      ],
+      [
+        0,
+        0.75,
+        3,
+        41,
+        83
+      ],
+      [
+        0.24,
+        0.34,
+        2,
+        57,
+        81
+      ],
+      [
+        0.52,
+        0.31,
+        2,
+        60,
+        85
+      ],
+      [
+        0.64,
+        0.28,
+        0,
+        48,
+        81
+      ],
+      [
+        0.64,
+        0.28,
+        0,
+        57,
+        81
+      ],
+      [
+        0.64,
+        0.28,
+        0,
+        60,
+        84
+      ],
+      [
+        0.8,
+        0.36,
+        2,
+        65,
+        88
+      ],
+      [
+        0.83,
+        0.43,
+        3,
+        48,
+        81
+      ],
+      [
+        1.12,
+        0.63,
+        2,
+        57,
+        83
+      ],
+      [
+        1.12,
+        0.63,
+        2,
+        60,
+        86
+      ],
+      [
+        1.12,
+        0.63,
+        2,
+        65,
+        89
+      ],
+      [
+        1.12,
+        0.63,
+        3,
+        41,
+        86
+      ],
+      [
+        1.12,
+        0.63,
+        3,
+        53,
+        79
+      ],
+      [
+        1.12,
+        0.59,
+        0,
+        53,
+        87
+      ],
+      [
+        1.12,
+        0.59,
+        0,
+        60,
+        85
+      ],
+      [
+        1.12,
+        0.59,
+        0,
+        65,
+        90
+      ]
+    ],
+    "3": [
+      [
+        0,
+        0.3,
+        5,
+        53,
+        81
+      ],
+      [
+        0.055,
+        0.3,
+        5,
+        60,
+        81
+      ],
+      [
+        0.11,
+        0.32,
+        5,
+        65,
+        84
+      ],
+      [
+        0.18,
+        0.34,
+        5,
+        69,
+        85
+      ],
+      [
+        0.27,
+        0.39,
+        5,
+        72,
+        88
+      ],
+      [
+        0.54,
+        0.31,
+        5,
+        69,
+        81
+      ],
+      [
+        0.67,
+        0.31,
+        5,
+        65,
+        79
+      ],
+      [
+        0.8,
+        0.3,
+        5,
+        60,
+        77
+      ],
+      [
+        1.01,
+        0.5,
+        5,
+        65,
+        83
+      ],
+      [
+        1.01,
+        0.5,
+        5,
+        69,
+        82
+      ],
+      [
+        1.01,
+        0.5,
+        5,
+        72,
+        85
+      ],
+      [
+        0.34,
+        0.42,
+        0,
+        41,
+        61
+      ],
+      [
+        0.34,
+        0.42,
+        0,
+        53,
+        58
+      ],
+      [
+        1.17,
+        0.48,
+        0,
+        48,
+        61
+      ],
+      [
+        1.17,
+        0.48,
+        0,
+        57,
+        60
+      ],
+      [
+        1.17,
+        0.48,
+        0,
+        60,
+        61
+      ],
+      [
+        1.17,
+        0.48,
+        0,
+        65,
+        64
+      ]
+    ],
+    "5": [
+      [
+        0,
+        0.25,
+        5,
+        41,
+        85
+      ],
+      [
+        0.07,
+        0.25,
+        5,
+        48,
+        83
+      ],
+      [
+        0.14,
+        0.25,
+        5,
+        53,
+        88
+      ],
+      [
+        0.21,
+        0.25,
+        5,
+        57,
+        87
+      ],
+      [
+        0.28,
+        0.26,
+        5,
+        60,
+        90
+      ],
+      [
+        0.35,
+        0.4,
+        5,
+        65,
+        93
+      ],
+      [
+        0.42,
+        0.45,
+        5,
+        69,
+        84
+      ],
+      [
+        0.53,
+        1.12,
+        2,
+        41,
+        74
+      ],
+      [
+        0.53,
+        1.12,
+        2,
+        53,
+        72
+      ],
+      [
+        0.53,
+        1.12,
+        2,
+        57,
+        67
+      ],
+      [
+        0.53,
+        1.12,
+        2,
+        60,
+        67
+      ],
+      [
+        1.02,
+        0.71,
+        0,
+        53,
+        81
+      ],
+      [
+        1.02,
+        0.71,
+        0,
+        60,
+        75
+      ],
+      [
+        1.02,
+        0.71,
+        0,
+        65,
+        79
+      ]
+    ]
+  },
+  "gradeInstruments": {
+    "2": [
+      "piano",
+      "pizzicato"
+    ],
+    "3": [
+      "harp",
+      "piano"
+    ],
+    "4": [
+      "piano",
+      "strings",
+      "cello"
+    ],
+    "5": [
+      "harp",
+      "strings",
+      "piano"
+    ]
+  },
+  "stemChecks": [
+    {
+      "grade": 2,
+      "channels": [
+        0,
+        6
+      ],
+      "stemRms": [
+        0.085,
+        0.07000000000000002
+      ],
+      "energyFractions": [
+        0.5958762886597937,
+        0.40412371134020625
+      ],
+      "ensembleOverlap": true
+    },
+    {
+      "grade": 4,
+      "channels": [
+        0,
+        2,
+        3
+      ],
+      "stemRms": [
+        0.075,
+        0.07499999999999998,
+        0.05
+      ],
+      "energyFractions": [
+        0.40909090909090917,
+        0.409090909090909,
+        0.1818181818181819
+      ],
+      "ensembleOverlap": true
+    }
+  ],
+  "conditionHasPitchedLayer": false,
+  "conditionCueAt": 0.84,
+  "generated": [
+    {
+      "id": "finish_g2",
+      "name": "佳品亮相 · 钢琴拨弦应答",
+      "file": "finish_g2.wav",
+      "seconds": 2.15,
+      "loop": false,
+      "sampleRate": 32000,
+      "channels": 2,
+      "peakDbFS": -9.1,
+      "rmsDbFS": -18.42,
+      "origin": "原创独立合奏乐句；GeneralUser GS钢琴/拨弦/弦乐/大提琴采样本地渲染，非付费生成"
+    },
+    {
+      "id": "finish_g4",
+      "name": "名品亮相 · 钢琴弦乐合奏",
+      "file": "finish_g4.wav",
+      "seconds": 2.25,
+      "loop": false,
+      "sampleRate": 32000,
+      "channels": 2,
+      "peakDbFS": -9.23,
+      "rmsDbFS": -18.42,
+      "origin": "原创独立合奏乐句；GeneralUser GS钢琴/拨弦/弦乐/大提琴采样本地渲染，非付费生成"
+    },
+    {
+      "id": "finish_g5",
+      "name": "传世品亮相 · 原版竖琴弦乐展开",
+      "file": "finish_g5.wav",
+      "seconds": 2.3,
+      "loop": false,
+      "sampleRate": 32000,
+      "channels": 2,
+      "peakDbFS": -8.98,
+      "rmsDbFS": -18.42,
+      "origin": "原创独立乐句；GeneralUser GS v2.0.3钢琴/吉他/古筝/竖琴/弦乐采样本地渲染，非付费生成"
+    }
+  ],
+  "paidGenerationJobs": 0,
+  "sampleBank": "GeneralUser GS v2.0.3; license in ../local-v3/"
+}

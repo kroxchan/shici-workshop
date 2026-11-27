@@ -1,0 +1,65 @@
+[
+  {
+    "文件": "01-工坊主界面.png",
+    "宽": 390,
+    "高": 844,
+    "字节": 517169,
+    "来源": "/tmp/shici-all-assets/home.png"
+  },
+  {
+    "文件": "02-旧物市场与货币.png",
+    "宽": 390,
+    "高": 844,
+    "字节": 240729,
+    "来源": "/tmp/shici-material-npc/npc-0.png"
+  },
+  {
+    "文件": "03-藏品室.png",
+    "宽": 390,
+    "高": 844,
+    "字节": 218469,
+    "来源": "/tmp/shici-asset-flow/collection.png"
+  },
+  {
+    "文件": "04-材料夹选择.png",
+    "宽": 390,
+    "高": 844,
+    "字节": 178545,
+    "来源": "/tmp/shici-material-npc/materials.png"
+  },
+  {
+    "文件": "05-碎片清洗.png",
+    "宽": 390,
+    "高": 844,
+    "字节": 232083,
+    "来源": "/tmp/shici-all-assets/T001-clean.png"
+  },
+  {
+    "文件": "06-碎片拼合.png",
+    "宽": 390,
+    "高": 844,
+    "字节": 237923,
+    "来源": "/tmp/shici-reveal-assemble.png"
+  },
+  {
+    "文件": "07-器物补缝.png",
+    "宽": 390,
+    "高": 844,
+    "字节": 310429,
+    "来源": "/tmp/shici-reveal-fill.png"
+  },
+  {
+    "文件": "08-修复完成.png",
+    "宽": 390,
+    "高": 844,
+    "字节": 324090,
+    "来源": "/tmp/shici-all-assets/T001-finished.png"
+  },
+  {
+    "文件": "09-拍卖成交.png",
+    "宽": 390,
+    "高": 844,
+    "字节": 126437,
+    "来源": "/tmp/shici-material-npc/auction-varied.png"
+  }
+]

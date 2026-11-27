@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#e9dcc3">
+  <title>拾瓷工坊 · 藏品室 Demo</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<main id="app" class="entering">
+  <canvas id="painted-room" aria-hidden="true"></canvas>
+  <canvas id="room" aria-label="藏品室三维陈列架，左右拖动翻同品级柜子"></canvas>
+  <img class="room-scroll-head" src="./assets/scroll-head.png" alt="拾瓷工坊">
+  <header>
+    <button id="help" class="back" aria-label="返回原工坊">‹ <span>回工坊</span></button>
+    <div class="heading"><small>每一件，都重新被珍惜</small><h1>藏品室</h1></div>
+    <button id="wallet" class="wallet" aria-label="查看奖励与钱袋"><span class="coin">◇</span><span id="coins">1,280</span><small>文</small></button>
+  </header>
+  <div id="room-caption"><span>一器一段故事 · 修好便永远留下</span><b id="room-stats"></b></div>
+  <nav id="grades" aria-label="按品质逛陈列架"></nav>
+  <div id="shelf-title"><small id="shelf-subtitle"></small><h2 id="shelf-name">普品架</h2><span id="shelf-count"></span></div>
+  <div id="labels" aria-label="架上文物"></div>
+  <div id="loading" role="status">正在打开藏品室…</div>
+  <div id="fallback" hidden>当前环境无法展示三维房间。仍可通过下方图鉴目录查看记录和领取成就。</div>
+  <button id="prev" class="arrow left" aria-label="同品级前一个柜子"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+  <button id="next" class="arrow right" aria-label="同品级后一个柜子"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+  <footer>
+    <div class="room-hint" id="hint" aria-live="polite">左右翻同品级柜子 · 点器物拿近看看</div>
+    <div class="footer-actions">
+      <button id="directory" class="paper-button painted-action"><span>图鉴目录</span></button>
+      <button id="achievement-button" class="achievement-button painted-action"><span>修复成就</span><b id="ready-count"></b></button>
+    </div>
+    <button id="demo-controls">示例进度 · 补入下一件 / 重置</button>
+  </footer>
+  <div id="scrim" hidden></div>
+  <section id="drawer" class="drawer panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <div class="roller"></div>
+    <div class="drawer-head"><div><small id="drawer-eyebrow">修好一件，记下一页</small><h2 id="drawer-title">修复成就</h2></div><button id="drawer-close" type="button" class="round" aria-label="关闭"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5 19 19M19 5 5 19"/></svg></button></div>
+    <div id="drawer-body"></div>
+    <div class="roller bottom"></div>
+  </section>
+  <section id="detail" class="detail" role="dialog" aria-modal="true" aria-labelledby="detail-name" hidden>
+    <div class="detail-top"><span id="detail-grade" class="seal"></span><button id="detail-close" type="button" class="round" aria-label="把器物放回架上"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5 19 19M19 5 5 19"/></svg></button></div>
+    <div id="detail-stage"><canvas id="artifact" aria-label="拖动查看文物的各个角度"></canvas><span id="rotation-hint">拖动旋转 · 看看器物另一面</span><button id="flip" class="paper-button small">翻面看看</button></div>
+    <div class="detail-content"><small id="detail-category"></small><h2 id="detail-name"></h2><p id="detail-knowledge"></p><div id="detail-stats"></div><div id="history"></div><details><summary>文物参考</summary><p id="reference"></p></details></div>
+  </section>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="reward-fx" aria-hidden="true"></div>
+</main>
+<script type="module" src="./assets/demo.js"></script>
+</body>
+</html>

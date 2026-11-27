@@ -1,0 +1,170 @@
+{
+  "version": "all-effects-v3",
+  "replaced": 18,
+  "musicFilesUnchanged": 8,
+  "notes": "All 18 audition-board effects replaced; no bell generators, tuned plucks or melodic completion stings. High frequency energy alone is not a listening quality verdict.",
+  "effects": [
+    {
+      "id": "clean",
+      "name": "擦洗 · 柔和湿布细擦",
+      "seconds": 1.6,
+      "peakDbFS": -6.38,
+      "above2500HzEnergyPercent": 0.74,
+      "beforeSHA256": "58e30c3eb6e52200a8ff7129522492066af534029ad4b83a78cfa587b481fd97",
+      "afterSHA256": "5a7a2802576d9c9af5f0fba3eff73fc856ade433a54765b70bf028f3ca5b23ed"
+    },
+    {
+      "id": "fill",
+      "name": "填缝 · 细料轻抹",
+      "seconds": 1.6,
+      "peakDbFS": -6.38,
+      "above2500HzEnergyPercent": 0.0,
+      "beforeSHA256": "8750769b7a38bf3abb7df90f48d90ad23a3105d2f958494e9c35215f2aa9caee",
+      "afterSHA256": "e03b9d3183867a556db83410d00d921d97ece7dfc9d6f5764c17f02186505af3"
+    },
+    {
+      "id": "scrape",
+      "name": "刮平 · 收敛刮片细擦",
+      "seconds": 1.6,
+      "peakDbFS": -6.38,
+      "above2500HzEnergyPercent": 1.809,
+      "beforeSHA256": "33fa2b8663a3a7e260cd5966b3c24cf70ff969f1778618f932c9d42c7aae017f",
+      "afterSHA256": "fd165c85c51e898fc5671bbabace866b3449aaf40bd62610bb29e65514497d27"
+    },
+    {
+      "id": "polish",
+      "name": "抛光 · 软布轻拭",
+      "seconds": 1.6,
+      "peakDbFS": -6.38,
+      "above2500HzEnergyPercent": 0.0,
+      "beforeSHA256": "783f4d71e642bdb2f8c0dd41d3601476d883e8ec5e916294cf09ff8305f74790",
+      "afterSHA256": "d501e80f09d5bdc632266ad09f1fcd7d30281315c4bdfcc7c66cc196c796bf88"
+    },
+    {
+      "id": "click",
+      "name": "点击 · 低柔木质轻触",
+      "seconds": 0.1,
+      "peakDbFS": -9.9,
+      "above2500HzEnergyPercent": 0.005,
+      "beforeSHA256": "7ef5acfe3c8e60ca5eb056abc5be15e83b9ba2deac6c42c19b249fc1b8dd56db",
+      "afterSHA256": "28497ce339999bf9e8984a7b0428121991180f67bb1812a30d049f23b618c543"
+    },
+    {
+      "id": "page",
+      "name": "翻页 · 柔和纸页轻响",
+      "seconds": 0.3,
+      "peakDbFS": -8.87,
+      "above2500HzEnergyPercent": 4.512,
+      "beforeSHA256": "ec0dc700dd7c9c79f8a77c86a32707e4782d33b3d466ff67d4c111814d996ba6",
+      "afterSHA256": "ab572cea15d94b1066d7d80f914ebf900a443836567a351d64e1b368ced74cc9"
+    },
+    {
+      "id": "pickup",
+      "name": "拾取 · 陶片短促轻碰",
+      "seconds": 0.18,
+      "peakDbFS": -7.96,
+      "above2500HzEnergyPercent": 0.181,
+      "beforeSHA256": "04c0ccfad29e9c4ba636d69fc657135a5547fbff8d43d9280c0ce3b6374216cd",
+      "afterSHA256": "337837bcd98059586e37133491af72932243499985cf1e083e0b723e786f3e8d"
+    },
+    {
+      "id": "handoff",
+      "name": "归盘 · 木托盘轻放",
+      "seconds": 0.23,
+      "peakDbFS": -7.96,
+      "above2500HzEnergyPercent": 0.023,
+      "beforeSHA256": "2e86e483e91acf82f45b7aad21af5f5879d0ad845fd079f9b938f2ad0398c1e7",
+      "afterSHA256": "bb0e5e2d185e7f707b03233ad8e4fa5a0ae79cdbb037f4bbc050e070a1b6976f"
+    },
+    {
+      "id": "snap",
+      "name": "拼接 · 柔和断口轻合",
+      "seconds": 0.18,
+      "peakDbFS": -7.96,
+      "above2500HzEnergyPercent": 0.115,
+      "beforeSHA256": "a973dc18900ca53ba1935039bcd181e6d964e85549e045c41b8df397644c6dab",
+      "afterSHA256": "d5df1b81213f2245bfe372d2cc242df1d78ee74a74d662019fb3e11db76359ec"
+    },
+    {
+      "id": "cleanDone",
+      "name": "单片洗净 · 布面轻收",
+      "seconds": 0.24,
+      "peakDbFS": -9.37,
+      "above2500HzEnergyPercent": 1.16,
+      "beforeSHA256": "7c6eda9f5d1a6e607a8a8fd14a3fd38971c0394073510fe251c429ae9423f9cc",
+      "afterSHA256": "3c9d75f879a7f625e9aef26bdaf7c794d1cece8d39328163aa429f1201646bbe"
+    },
+    {
+      "id": "stage",
+      "name": "工序完成 · 双次柔木轻触",
+      "seconds": 0.32,
+      "peakDbFS": -8.87,
+      "above2500HzEnergyPercent": 0.008,
+      "beforeSHA256": "544f457a37bf296b68306e5ca58480c5dcceedb3e7ead1b9a0d7279e8948968b",
+      "afterSHA256": "63c67a271abab1d584460c8ec49655eb8b794595b7983959ea969f560b289e9a"
+    },
+    {
+      "id": "record",
+      "name": "收入图鉴 · 纸页落印",
+      "seconds": 0.4,
+      "peakDbFS": -7.96,
+      "above2500HzEnergyPercent": 0.798,
+      "beforeSHA256": "30a8797788d832c2daf442dca1df4b1b0636178734bd79b415a9b1186f9f21c8",
+      "afterSHA256": "34b4a2a57121c5933743dcdcc01833fb30a8bdb00e8d6353167dec9ce25802fd"
+    },
+    {
+      "id": "coin",
+      "name": "铜钱 · 哑光铜钱轻落",
+      "seconds": 0.32,
+      "peakDbFS": -8.4,
+      "above2500HzEnergyPercent": 0.013,
+      "beforeSHA256": "d39aa7f7205dac4735771cdd43fd1b25771369bbd3e5f041d3dc37838c9674c1",
+      "afterSHA256": "6085d636bdf58f22fe99c13730bfe86df3f13a09bdb77a2130bab2bc0bbcc78b"
+    },
+    {
+      "id": "bid",
+      "name": "竞价 · 举牌木质轻触",
+      "seconds": 0.18,
+      "peakDbFS": -8.87,
+      "above2500HzEnergyPercent": 0.07,
+      "beforeSHA256": "351d4738ceade83a69337eef5f467a34b8fdf6ea62f14204152d4cf086b27452",
+      "afterSHA256": "4af9a5a1a42e9c7a5c992276e12e236a1faa02cf2e99ed7ba2ea2ae0fe1a25ac"
+    },
+    {
+      "id": "gavel",
+      "name": "拍卖 · 柔化木槌落槌",
+      "seconds": 0.32,
+      "peakDbFS": -6.38,
+      "above2500HzEnergyPercent": 0.004,
+      "beforeSHA256": "a08051d5553b167925e634fb9fd5a4c344e87e7a56d4e7d89d5424a1c9d8b195",
+      "afterSHA256": "71577094c0fb4b0efb95e4fb1ced2549791157e651a6b5ffaabef539ed4d2c5d"
+    },
+    {
+      "id": "unsold",
+      "name": "流拍 · 纸牌轻放",
+      "seconds": 0.35,
+      "peakDbFS": -9.9,
+      "above2500HzEnergyPercent": 0.053,
+      "beforeSHA256": "14a5e440e660ca6e7aca218afb72ec0549c59f17f7129330d9550756115e85a8",
+      "afterSHA256": "06923b31f3cfce4698f3e2d4a55ca76447fb7ed2b7c7bce42f935b6868fddf22"
+    },
+    {
+      "id": "complete",
+      "name": "修复完成 · 成器轻放与布面收拢",
+      "seconds": 0.7,
+      "peakDbFS": -6.94,
+      "above2500HzEnergyPercent": 0.055,
+      "beforeSHA256": "255455b8347cf506b01f61515a8bf8b014b2e222cf0b44fbce95e02a016385f9",
+      "afterSHA256": "07131db36923aaee1eadb29a730c6d5fa7844e5fb48e8385fe6556fb4be84387"
+    },
+    {
+      "id": "reward",
+      "name": "领取奖励 · 铜钱入袋",
+      "seconds": 0.52,
+      "peakDbFS": -7.96,
+      "above2500HzEnergyPercent": 0.145,
+      "beforeSHA256": "57680651194d292c2f0cfab4c327f4083b103da1b6df8ad011f34f259aa9f3bd",
+      "afterSHA256": "3a366b571f72e3dae8dacf8fad96c0fcb2220860f2dff9fe3421cac6158ffb93"
+    }
+  ]
+}

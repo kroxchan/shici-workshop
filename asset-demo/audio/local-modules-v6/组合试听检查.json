@@ -1,0 +1,808 @@
+{
+  "combinations": 25,
+  "clips": 36,
+  "mix": {
+    "effectsVolume": 0.7,
+    "musicVolume": 0.3,
+    "musicBus": 0.22,
+    "duck": 0.63
+  },
+  "checks": [
+    {
+      "id": "g1_worn",
+      "label": "普品 · 品相留痕",
+      "duration": 3.5,
+      "peakDbFS": -15.19,
+      "cues": [
+        [
+          "cabinet_open",
+          0.72
+        ],
+        [
+          "finish_g1",
+          0.78
+        ],
+        [
+          "condition_worn",
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "g1_ordinary",
+      "label": "普品 · 品相一般",
+      "duration": 3.5,
+      "peakDbFS": -14.52,
+      "cues": [
+        [
+          "cabinet_open",
+          0.72
+        ],
+        [
+          "finish_g1",
+          0.78
+        ],
+        [
+          "condition_ordinary",
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "g1_good",
+      "label": "普品 · 品相良好",
+      "duration": 3.5,
+      "peakDbFS": -15.33,
+      "cues": [
+        [
+          "cabinet_open",
+          0.72
+        ],
+        [
+          "finish_g1",
+          0.78
+        ],
+        [
+          "condition_good",
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "g1_fine",
+      "label": "普品 · 品相精良",
+      "duration": 3.5,
+      "peakDbFS": -15.21,
+      "cues": [
+        [
+          "cabinet_open",
+          0.72
+        ],
+        [
+          "finish_g1",
+          0.78
+        ],
+        [
+          "condition_fine",
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "g1_excellent",
+      "label": "普品 · 品相上佳",
+      "duration": 3.5,
+      "peakDbFS": -14.87,
+      "cues": [
+        [
+          "cabinet_open",
+          0.72
+        ],
+        [
+          "finish_g1",
+          0.78
+        ],
+        [
+          "condition_excellent",
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "g2_worn",
+      "label": "佳品 · 品相留痕",
+      "duration": 3.5,
+      "peakDbFS": -14.54,
+      "cues": [
+        [
+          "cabinet_open",
+          0.72
+        ],
+        [
+          "finish_g2",
+          0.78
+        ],
+        [
+          "condition_worn",
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "g2_ordinary",
+      "label": "佳品 · 品相一般",
+      "duration": 3.5,
+      "peakDbFS": -14.54,
+      "cues": [
+        [
+          "cabinet_open",
+          0.72
+        ],
+        [
+          "finish_g2",
+          0.78
+        ],
+        [
+          "condition_ordinary",
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "g2_good",
+      "label": "佳品 · 品相良好",
+      "duration": 3.5,
+      "peakDbFS": -14.54,
+      "cues": [
+        [
+          "cabinet_open",
+          0.72
+        ],
+        [
+          "finish_g2",
+          0.78
+        ],
+        [
+          "condition_good",
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "g2_fine",
+      "label": "佳品 · 品相精良",
+      "duration": 3.5,
+      "peakDbFS": -14.27,
+      "cues": [
+        [
+          "cabinet_open",
+          0.72
+        ],
+        [
+          "finish_g2",
+          0.78
+        ],
+        [
+          "condition_fine",
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "g2_excellent",
+      "label": "佳品 · 品相上佳",
+      "duration": 3.5,
+      "peakDbFS": -14.13,
+      "cues": [
+        [
+          "cabinet_open",
+          0.72
+        ],
+        [
+          "finish_g2",
+          0.78
+        ],
+        [
+          "condition_excellent",
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "g3_worn",
+      "label": "珍品 · 品相留痕",
+      "duration": 3.5,
+      "peakDbFS": -15.99,
+      "cues": [
+        [
+          "cabinet_open",
+          0.72
+        ],
+        [
+          "finish_g3",
+          0.78
+        ],
+        [
+          "condition_worn",
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "g3_ordinary",
+      "label": "珍品 · 品相一般",
+      "duration": 3.5,
+      "peakDbFS": -16.01,
+      "cues": [
+        [
+          "cabinet_open",
+          0.72
+        ],
+        [
+          "finish_g3",
+          0.78
+        ],
+        [
+          "condition_ordinary",
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "g3_good",
+      "label": "珍品 · 品相良好",
+      "duration": 3.5,
+      "peakDbFS": -16.0,
+      "cues": [
+        [
+          "cabinet_open",
+          0.72
+        ],
+        [
+          "finish_g3",
+          0.78
+        ],
+        [
+          "condition_good",
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "g3_fine",
+      "label": "珍品 · 品相精良",
+      "duration": 3.5,
+      "peakDbFS": -15.93,
+      "cues": [
+        [
+          "cabinet_open",
+          0.72
+        ],
+        [
+          "finish_g3",
+          0.78
+        ],
+        [
+          "condition_fine",
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "g3_excellent",
+      "label": "珍品 · 品相上佳",
+      "duration": 3.5,
+      "peakDbFS": -16.07,
+      "cues": [
+        [
+          "cabinet_open",
+          0.72
+        ],
+        [
+          "finish_g3",
+          0.78
+        ],
+        [
+          "condition_excellent",
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "g4_worn",
+      "label": "名品 · 品相留痕",
+      "duration": 3.5,
+      "peakDbFS": -16.82,
+      "cues": [
+        [
+          "cabinet_open",
+          0.72
+        ],
+        [
+          "finish_g4",
+          0.78
+        ],
+        [
+          "condition_worn",
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "g4_ordinary",
+      "label": "名品 · 品相一般",
+      "duration": 3.5,
+      "peakDbFS": -16.81,
+      "cues": [
+        [
+          "cabinet_open",
+          0.72
+        ],
+        [
+          "finish_g4",
+          0.78
+        ],
+        [
+          "condition_ordinary",
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "g4_good",
+      "label": "名品 · 品相良好",
+      "duration": 3.5,
+      "peakDbFS": -16.82,
+      "cues": [
+        [
+          "cabinet_open",
+          0.72
+        ],
+        [
+          "finish_g4",
+          0.78
+        ],
+        [
+          "condition_good",
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "g4_fine",
+      "label": "名品 · 品相精良",
+      "duration": 3.5,
+      "peakDbFS": -16.82,
+      "cues": [
+        [
+          "cabinet_open",
+          0.72
+        ],
+        [
+          "finish_g4",
+          0.78
+        ],
+        [
+          "condition_fine",
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "g4_excellent",
+      "label": "名品 · 品相上佳",
+      "duration": 3.5,
+      "peakDbFS": -16.71,
+      "cues": [
+        [
+          "cabinet_open",
+          0.72
+        ],
+        [
+          "finish_g4",
+          0.78
+        ],
+        [
+          "condition_excellent",
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "g5_worn",
+      "label": "传世品 · 品相留痕",
+      "duration": 3.5,
+      "peakDbFS": -15.56,
+      "cues": [
+        [
+          "cabinet_open",
+          0.72
+        ],
+        [
+          "finish_g5",
+          0.78
+        ],
+        [
+          "condition_worn",
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "g5_ordinary",
+      "label": "传世品 · 品相一般",
+      "duration": 3.5,
+      "peakDbFS": -15.56,
+      "cues": [
+        [
+          "cabinet_open",
+          0.72
+        ],
+        [
+          "finish_g5",
+          0.78
+        ],
+        [
+          "condition_ordinary",
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "g5_good",
+      "label": "传世品 · 品相良好",
+      "duration": 3.5,
+      "peakDbFS": -15.67,
+      "cues": [
+        [
+          "cabinet_open",
+          0.72
+        ],
+        [
+          "finish_g5",
+          0.78
+        ],
+        [
+          "condition_good",
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "g5_fine",
+      "label": "传世品 · 品相精良",
+      "duration": 3.5,
+      "peakDbFS": -15.23,
+      "cues": [
+        [
+          "cabinet_open",
+          0.72
+        ],
+        [
+          "finish_g5",
+          0.78
+        ],
+        [
+          "condition_fine",
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "g5_excellent",
+      "label": "传世品 · 品相上佳",
+      "duration": 3.5,
+      "peakDbFS": -15.66,
+      "cues": [
+        [
+          "cabinet_open",
+          0.72
+        ],
+        [
+          "finish_g5",
+          0.78
+        ],
+        [
+          "condition_excellent",
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "unknown",
+      "label": "品相未记录 · 保留开门与品质确认",
+      "duration": 3.5,
+      "peakDbFS": -16.03,
+      "cues": [
+        [
+          "cabinet_open",
+          0.72
+        ],
+        [
+          "finish_g3",
+          0.78
+        ]
+      ]
+    },
+    {
+      "id": "reduced",
+      "label": "减少动态效果 · 单独品质确认",
+      "duration": 3.5,
+      "peakDbFS": -16.03,
+      "cues": [
+        [
+          "finish_g3",
+          0.6
+        ]
+      ]
+    },
+    {
+      "id": "clean",
+      "label": "清洗 · 原工具",
+      "duration": 3.4,
+      "peakDbFS": -27.18,
+      "cues": [
+        [
+          "clean",
+          0.7,
+          0.098,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "watergun",
+      "label": "清洗 · 新工具",
+      "duration": 3.4,
+      "peakDbFS": -22.12,
+      "cues": [
+        [
+          "equip_watergun",
+          0.35,
+          0.13999999999999999
+        ],
+        [
+          "watergun",
+          0.7,
+          0.098,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fill",
+      "label": "填缝 · 原工具",
+      "duration": 3.4,
+      "peakDbFS": -31.56,
+      "cues": [
+        [
+          "fill",
+          0.7,
+          0.063,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gluepen",
+      "label": "填缝 · 新工具",
+      "duration": 3.4,
+      "peakDbFS": -23.55,
+      "cues": [
+        [
+          "equip_gluepen",
+          0.35,
+          0.13999999999999999
+        ],
+        [
+          "gluepen",
+          0.7,
+          0.063,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "scrape",
+      "label": "刮平 · 原工具",
+      "duration": 3.4,
+      "peakDbFS": -28.6,
+      "cues": [
+        [
+          "scrape",
+          0.7,
+          0.091,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "scraper",
+      "label": "刮平 · 新工具",
+      "duration": 3.4,
+      "peakDbFS": -22.3,
+      "cues": [
+        [
+          "equip_scraper",
+          0.35,
+          0.13999999999999999
+        ],
+        [
+          "scraper",
+          0.7,
+          0.091,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "polish",
+      "label": "抛光 · 原工具",
+      "duration": 3.4,
+      "peakDbFS": -31.24,
+      "cues": [
+        [
+          "polish",
+          0.7,
+          0.063,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "polishcloth",
+      "label": "抛光 · 新工具",
+      "duration": 3.4,
+      "peakDbFS": -22.35,
+      "cues": [
+        [
+          "equip_polishcloth",
+          0.35,
+          0.13999999999999999
+        ],
+        [
+          "polishcloth",
+          0.7,
+          0.063,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "flow",
+      "label": "完整流程 · 购工具、修复、珍品上佳亮相、重播、换柜、好友册、成交",
+      "duration": 32,
+      "peakDbFS": -15.9,
+      "cues": [
+        [
+          "coin",
+          0.1
+        ],
+        [
+          "equip_watergun",
+          0.38
+        ],
+        [
+          "pickup",
+          0.8
+        ],
+        [
+          "watergun",
+          1.3,
+          0.077,
+          2
+        ],
+        [
+          "cleanDone",
+          3.4
+        ],
+        [
+          "handoff",
+          3.8
+        ],
+        [
+          "snap",
+          4.6
+        ],
+        [
+          "snap",
+          5.2
+        ],
+        [
+          "finish_g3",
+          5.38,
+          0.13999999999999999,
+          0.68
+        ],
+        [
+          "equip_gluepen",
+          6.15
+        ],
+        [
+          "gluepen",
+          6.5,
+          0.0595,
+          2
+        ],
+        [
+          "stage",
+          8.6
+        ],
+        [
+          "equip_scraper",
+          9.45
+        ],
+        [
+          "scraper",
+          9.8,
+          0.08399999999999999,
+          2
+        ],
+        [
+          "stage",
+          11.9
+        ],
+        [
+          "equip_polishcloth",
+          12.65
+        ],
+        [
+          "polishcloth",
+          13,
+          0.0595,
+          2
+        ],
+        [
+          "cabinet_open",
+          15.32
+        ],
+        [
+          "finish_g3",
+          15.38
+        ],
+        [
+          "condition_excellent",
+          15.6
+        ],
+        [
+          "cabinet_open",
+          18.62
+        ],
+        [
+          "finish_g3",
+          18.68
+        ],
+        [
+          "condition_excellent",
+          18.9
+        ],
+        [
+          "theme_apply",
+          22
+        ],
+        [
+          "album_open",
+          23.5
+        ],
+        [
+          "bid",
+          25
+        ],
+        [
+          "bid",
+          25.8
+        ],
+        [
+          "gavel",
+          27
+        ],
+        [
+          "coin",
+          27.65
+        ]
+      ]
+    }
+  ],
+  "output": "/Users/bytedance/game/asset-demo/拾瓷工坊-新模块与分档音效试听.html",
+  "listeningClaim": "仅技术混音与浏览器验证，不声称人工耳听"
+}

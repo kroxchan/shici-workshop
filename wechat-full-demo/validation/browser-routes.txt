@@ -1,0 +1,1 @@
+PASS: actual canvas pickup, fee, buy, two batches, reload, collection, directory, settings; no browser errors

@@ -1,0 +1,29 @@
+{
+  "rows": [
+    {
+      "itemId": "C006",
+      "grade": 1,
+      "count": 6,
+      "fixtureBag": true,
+      "touchFullRepair": true,
+      "refreshSaved": true
+    },
+    {
+      "itemId": "C007",
+      "grade": 2,
+      "count": 9,
+      "fixtureBag": true,
+      "touchFullRepair": true,
+      "refreshSaved": true
+    },
+    {
+      "itemId": "C001",
+      "grade": 2,
+      "count": 6,
+      "fixtureBag": true,
+      "touchFullRepair": true,
+      "refreshSaved": true
+    }
+  ],
+  "errors": []
+}

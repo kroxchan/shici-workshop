@@ -1,0 +1,32 @@
+[
+  {
+    "key": "C006_G1",
+    "count": 6,
+    "finished": true,
+    "restoredBetweenStages": true
+  },
+  {
+    "key": "C006_G2",
+    "count": 6,
+    "finished": true,
+    "restoredBetweenStages": true
+  },
+  {
+    "key": "C006_G3",
+    "count": 6,
+    "finished": true,
+    "restoredBetweenStages": true
+  },
+  {
+    "key": "C007_G2",
+    "count": 9,
+    "finished": true,
+    "restoredBetweenStages": true
+  },
+  {
+    "key": "C007_G3",
+    "count": 9,
+    "finished": true,
+    "restoredBetweenStages": true
+  }
+]

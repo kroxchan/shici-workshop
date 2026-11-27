@@ -1,0 +1,43 @@
+# Installed dependencies and local tooling
+node_modules/
+.trae/
+.trae-html-share-packages/
+.screenshots/
+.agents/
+.claude/
+.agent/
+.spark/
+.spark_project
+.playwright-cli/
+.vscode/
+.idea/
+.git/
+
+# Credentials and local environment
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+/飞书*.png
+
+# Rebuildable app outputs, caches and logs
+dist/
+coverage/
+.cache/
+.vite/
+.swc/
+logs/
+*.log
+*.tsbuildinfo
+*.pid
+*.pid.lock
+*.swp
+*.swo
+.DS_Store
+._*
+Thumbs.db
+
+# Keep delivered game.js, runtime.js, assets and ZIP packages:
+# these are part of the playable game delivery.

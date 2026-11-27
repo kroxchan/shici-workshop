@@ -1,0 +1,31 @@
+{
+  "before": {
+    "seconds": 0.34,
+    "peakDbFS": -3.88,
+    "rmsDbFS": -15.14,
+    "engineGain": 0.22,
+    "mixedRMS": 0.026943383988477308,
+    "first20msPeak": 0.63055419921875,
+    "endpoints": [
+      0.0,
+      0.0
+    ],
+    "dominantHz": 879.4
+  },
+  "after": {
+    "seconds": 0.18,
+    "peakDbFS": -6.94,
+    "rmsDbFS": -25.7,
+    "engineGain": 0.18,
+    "mixedRMS": 0.006536212704926994,
+    "first20msPeak": 0.449981689453125,
+    "endpoints": [
+      0.0,
+      0.0
+    ],
+    "dominantHz": 188.9
+  },
+  "mixedRMSChangeDb": -12.3,
+  "stageCuePolicy": "Suppress stage within 180ms after an accepted snap to avoid double assembly confirmation.",
+  "unchangedOtherAssets": 25
+}

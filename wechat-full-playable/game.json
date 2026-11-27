@@ -1,0 +1,46 @@
+{
+  "deviceOrientation": "portrait",
+  "showStatusBar": false,
+  "subpackages": [
+    {
+      "name": "art",
+      "root": "packages/art/"
+    },
+    {
+      "name": "art-1",
+      "root": "packages/art-1/"
+    },
+    {
+      "name": "art-2",
+      "root": "packages/art-2/"
+    },
+    {
+      "name": "art-3",
+      "root": "packages/art-3/"
+    },
+    {
+      "name": "audio",
+      "root": "packages/audio/"
+    },
+    {
+      "name": "audio-1",
+      "root": "packages/audio-1/"
+    },
+    {
+      "name": "home",
+      "root": "packages/home/"
+    },
+    {
+      "name": "ui",
+      "root": "packages/ui/"
+    },
+    {
+      "name": "ui-1",
+      "root": "packages/ui-1/"
+    },
+    {
+      "name": "ui-2",
+      "root": "packages/ui-2/"
+    }
+  ]
+}

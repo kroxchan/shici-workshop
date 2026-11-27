@@ -1,0 +1,65 @@
+/* A tabletop object in the original 390 × 844 coordinate space. */
+.friend-scroll{position:absolute;left:316px;top:407px;width:70px;height:50px;padding:0;border:0;background:none;z-index:9;touch-action:manipulation}
+.friend-scroll-object{position:absolute;left:7px;top:14px;width:54px;height:23px;display:grid;place-items:center;transform:rotate(16deg) skewX(-8deg) scaleY(.8);transition:filter .2s}
+.friend-scroll-object strong{font-size:12px;font-weight:500;letter-spacing:1px;color:#726654;text-shadow:0 1px #fffef6}
+.friend-scroll-seal{display:none}
+.friend-scroll:hover .friend-scroll-object,.friend-scroll:focus-visible .friend-scroll-object{filter:brightness(.85)}
+.app:not([data-view=home]) .friend-scroll{display:none}
+.friend-scroll:focus-visible{outline:2px solid #577d92;outline-offset:1px;border-radius:6px}
+.modal[data-kind=friends] .panel{border-radius:7px;box-shadow:0 7px 0 #755331,0 20px 50px #283e4660,inset 0 0 0 4px #e7d4a8}
+.modal[data-kind=friends] .panel h2{margin:12px 0 9px;letter-spacing:2px}
+.friend-board .friend-subtitle{display:flex;justify-content:center;align-items:center;gap:9px;margin:0 0 14px;font-size:12px;color:#6b7057}
+.friend-subtitle span{border:1px solid #b9a479;border-radius:3px;padding:2px 5px;font-size:10px;color:#7b6648}
+.friend-column-labels{display:flex;justify-content:space-between;border-bottom:1px solid #cdb98e;padding:0 4px 9px;color:#8b785a;font-size:11px}
+.friend-list{padding:0;margin:0;list-style:none}
+.friend-row{display:flex;align-items:center;gap:10px;min-height:52px;border-bottom:1px solid #e0cfa8;padding:8px 2px}
+.friend-rank{width:19px;flex-shrink:0;text-align:center;font:500 15px "PingFang SC",sans-serif;color:#8f8165}
+.friend-rank.rank-1,.friend-rank.rank-2,.friend-rank.rank-3{width:23px;height:28px;line-height:26px;border:1px solid #b59863;border-radius:3px 3px 8px 8px;background:#ecdcad;color:#82642f;font-size:14px}
+.friend-rank.rank-2{background:#e5e5d4;color:#6e7e75;border-color:#a5b1a0}.friend-rank.rank-3{background:#e8cfb5;color:#986b46;border-color:#c09673}
+.friend-avatar{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1px solid #8e9d7b;background:#e2e7cf;color:#647658;font-size:17px;flex-shrink:0;box-shadow:inset 0 0 0 2px #fff9e366}
+.friend-avatar.blue{background:#dce6e1;border-color:#91aaa7;color:#567b7d}.friend-avatar.ochre{background:#ede0be;border-color:#c2a878;color:#92733d}.friend-avatar.rose{background:#eddacf;border-color:#c3a394;color:#9b7560}
+.friend-name{flex:1;min-width:0;font-size:16px;color:#5c533e}
+.friend-name small{display:block;margin-top:4px;font-size:10px;color:#65816c}
+.friend-amount{font:500 15px "PingFang SC",sans-serif;color:#586e65;white-space:nowrap}
+.friend-amount small{margin-left:4px;font:11px "Kaiti SC","STKaiti","KaiTi",serif;color:#8f8065}
+.friend-row.is-self{background:#e7ebd080}
+.friend-personal{margin-top:13px;border:1px solid #a8b48f;border-radius:4px;padding:8px;background:#e7ebd0}
+.friend-board .friend-footnote{text-align:center;margin:14px 0 0;font-size:11px;line-height:1.9;color:#8a7b60}
+.friend-board .panel-action{margin-top:14px}
+button.friend-row{width:100%;border-top:0;border-left:0;border-right:0;border-radius:0;background:transparent;text-align:left;font:inherit;cursor:pointer;touch-action:manipulation}
+button.friend-row.is-self{background:#e7ebd080}
+button.friend-row.friend-personal{border:1px solid #a8b48f;border-radius:4px;background:#e7ebd0}
+button.friend-row:focus-visible{outline:2px solid #577d92;outline-offset:-2px}
+button.friend-row:hover{filter:brightness(.96)}
+.friend-profile-header{display:flex;gap:10px;align-items:center;margin:14px 0 8px}
+.friend-profile-header h3{margin:0;font-size:19px;font-weight:400}
+.panel .friend-profile-header{justify-content:flex-start}
+.panel .friend-profile-header .friend-avatar{font-size:17px;letter-spacing:0}
+.friend-album .friend-profile-summary{font-size:12px;line-height:1.8;color:#6b7057}
+.friend-album .friend-footnote{font-size:11px;line-height:1.8;color:#8a7b60}
+.friend-private,.friend-empty{font-size:12px;line-height:1.8;text-align:center;margin:18px 0}
+.friend-private{padding:25px 10px;border:1px dashed #cdb98e;border-radius:4px}
+.friend-cabinet{--cabinet-back:#865531;--cabinet-frame:#d9a66a;--cabinet-edge:#a8794b;--cabinet-plaque:#fff2d0;--cabinet-ink:#5c533e;background:var(--cabinet-back);border:5px solid var(--cabinet-frame);box-shadow:inset 0 0 0 2px var(--cabinet-edge);border-radius:4px;padding:10px;color:var(--cabinet-plaque)}
+.friend-cabinet[data-theme=ceramic]{--cabinet-back:#44657b;--cabinet-frame:#9db5bd;--cabinet-edge:#38596b;--cabinet-plaque:#ebf0e4;--cabinet-ink:#2a4b60}
+.friend-cabinet[data-theme=pottery]{--cabinet-back:#784937;--cabinet-frame:#a9684c;--cabinet-edge:#613929;--cabinet-plaque:#edc293;--cabinet-ink:#573624}
+.friend-cabinet[data-theme=jade]{--cabinet-back:#4a685a;--cabinet-frame:#829683;--cabinet-edge:#3d594b;--cabinet-plaque:#e4e8c8;--cabinet-ink:#395541}
+.friend-cabinet[data-theme=bronze]{--cabinet-back:#404e44;--cabinet-frame:#777a59;--cabinet-edge:#3c4b40;--cabinet-plaque:#e4d5a7;--cabinet-ink:#3e4a39}
+.friend-cabinet[data-theme=shapes]{--cabinet-back:#625775;--cabinet-frame:#9c829c;--cabinet-edge:#514365;--cabinet-plaque:#efdfda;--cabinet-ink:#534360}
+.friend-cabinet[data-theme=legacy]{--cabinet-back:#544334;--cabinet-frame:#996c3a;--cabinet-edge:#51402d;--cabinet-plaque:#f3d998;--cabinet-ink:#533c24}
+.friend-cabinet h4,.friend-settings h4{font-size:12px;font-weight:400;margin:10px 0;line-height:1.7}
+.friend-grade h5{font-size:12px;margin:12px 0 8px;font-weight:400;border-top:1px solid var(--cabinet-frame);padding-top:10px}
+.friend-item-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.friend-item-grid>.friend-empty{grid-column:1/-1}
+.friend-cabinet .friend-empty{color:var(--cabinet-plaque)}
+.friend-item{min-width:0;margin:0;background:var(--cabinet-plaque);color:var(--cabinet-ink);border-radius:3px;overflow:hidden;padding:4px}
+.friend-item img{display:block;width:100%;height:70px;object-fit:contain}
+.friend-item figcaption{font-size:10px;text-align:center;line-height:1.6;overflow-wrap:anywhere}
+.friend-item small{display:block;font-size:9px;opacity:.8}
+.friend-settings{min-width:0;margin:16px 0 8px;border:1px solid #cdb98e;border-radius:4px;padding:10px}
+.friend-settings legend{font-size:13px;color:#65816c}
+.friend-public{display:flex;align-items:center;gap:6px;font-size:13px;min-height:36px}
+.friend-featured-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.friend-featured-choices label{display:flex;gap:4px;align-items:center;min-height:36px;font-size:12px}
+.friend-settings input{accent-color:#65816c}
+#friend-settings-status{font-size:11px;color:#986b46;line-height:1.7}
+.friend-album .panel-action{margin-top:10px}

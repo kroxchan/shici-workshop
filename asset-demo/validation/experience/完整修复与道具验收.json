@@ -1,0 +1,14 @@
+{
+  "results": [
+    {
+      "id": "C004",
+      "mouse": true,
+      "finished": true,
+      "artifactOnlyRotation": true
+    }
+  ],
+  "errors": [],
+  "allFourConsumedOnce": true,
+  "reloadNoGift": true,
+  "firstUseSaveRollback": true
+}

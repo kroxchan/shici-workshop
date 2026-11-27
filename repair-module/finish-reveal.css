@@ -1,0 +1,58 @@
+/* A short cabinet reveal inside the existing artifact stage. */
+.finish-reveal{position:absolute;inset:0;z-index:8;pointer-events:none;overflow:hidden;isolation:isolate}
+.finish-halo{position:absolute;left:45px;top:80px;width:300px;height:300px;color:var(--reveal-color);opacity:var(--reveal-strength)}
+.finish-base-glow{position:absolute;inset:30px;border-radius:50%;background:radial-gradient(ellipse,#fff9e80d 18%,var(--reveal-color) 65%,transparent 74%);opacity:.18;animation:finish-glow 2.6s ease-out both}
+.finish-ring{position:absolute;inset:0;transform:scale(var(--ring-scale));opacity:.6;animation:finish-ring 2.6s cubic-bezier(.22,1,.36,1) both}
+.finish-ring svg{display:block;width:100%;height:100%}
+.finish-ring[data-ring="2"]{color:var(--reveal-accent);animation-delay:90ms}
+.finish-beam{position:absolute;left:142px;top:-15px;width:16px;height:245px;transform-origin:50% 100%;transform:rotate(var(--beam-angle));background:linear-gradient(transparent,var(--reveal-accent) 55%,transparent);opacity:.14;clip-path:polygon(48% 0,52% 0,100% 100%,0 100%);animation:finish-beam 2.6s ease-out both}
+.finish-gold-dust{position:absolute;width:2px;height:3px;background:var(--reveal-accent);border-radius:50%;opacity:0;animation:finish-dust 1.8s ease-out var(--dust-delay) both}
+.finish-condition-light{position:absolute;left:45px;top:80px;width:300px;height:300px;color:var(--reveal-accent);pointer-events:none}
+.finish-condition-aura{position:absolute;inset:24px;border-radius:50%;background:radial-gradient(ellipse,transparent 28%,var(--reveal-accent) 64%,transparent 73%);opacity:0;animation:finish-condition-aura 2.6s ease-out both}
+.finish-condition-sweep{position:absolute;inset:36px 12px;border-radius:50%;overflow:hidden}
+.finish-condition-sweep:after{content:"";position:absolute;left:-75%;top:-30%;width:55%;height:160%;background:linear-gradient(90deg,transparent,var(--reveal-accent),#fff9e7,transparent);opacity:0;transform:rotate(22deg);animation:finish-condition-sweep 1s ease-in-out var(--sweep-delay) both}
+.finish-condition-arc{position:absolute;inset:0;opacity:0;transform:scale(var(--arc-scale)) rotate(var(--arc-turn));filter:drop-shadow(0 0 3px var(--reveal-accent));animation:finish-condition-arc 2.6s ease-out both}
+.finish-condition-arc svg{display:block;width:100%;height:100%}
+.finish-condition-star{position:absolute;width:13px;height:13px;margin:-6.5px;color:var(--reveal-accent);opacity:0;filter:drop-shadow(0 0 3px #fff7d6);animation:finish-condition-star 1.05s ease-out var(--star-delay) both}
+.finish-condition-star svg{display:block;width:100%;height:100%}
+.finish-door-frame{position:absolute;left:27px;top:65px;width:336px;height:332px;perspective:650px;border:5px solid var(--door-edge);border-radius:13px 13px 5px 5px;box-shadow:inset 0 0 0 2px var(--door-light),0 4px 7px #3e322322;animation:finish-frame 2.6s ease-out both}
+.finish-door-frame:before{content:"";position:absolute;left:4px;right:4px;top:4px;bottom:4px;border:1px solid var(--door-light);border-radius:5px;pointer-events:none}
+.finish-door{position:absolute;top:0;width:50%;height:100%;backface-visibility:hidden;transform-style:preserve-3d;opacity:1;animation:finish-door-left 700ms cubic-bezier(.22,1,.36,1) 120ms both}
+.finish-door svg{display:block;width:100%;height:100%;filter:drop-shadow(0 2px 2px #35251a33)}
+.finish-door.left{left:0;transform-origin:0 50%}
+.finish-door.right{right:0;transform-origin:100% 50%;animation-name:finish-door-right}
+.finish-door.right svg{transform:scaleX(-1)}
+.finish-caption{position:absolute;top:410px;left:20px;right:20px;text-align:center;color:#6e593e;font-size:12px;letter-spacing:1px;animation:finish-caption 2.6s ease-out both;text-shadow:0 1px #fff8df}
+#finish-replay{font-size:12px}
+@keyframes finish-door-left{from{transform:rotateY(0)}to{transform:rotateY(-108deg)}}
+@keyframes finish-door-right{from{transform:rotateY(0)}to{transform:rotateY(108deg)}}
+@keyframes finish-glow{0%,8%{opacity:0;transform:scale(.88)}30%,70%{opacity:.18;transform:scale(1)}100%{opacity:0;transform:scale(1.07)}}
+@keyframes finish-ring{0%,12%{opacity:0;transform:scale(calc(var(--ring-scale)*.84)) rotate(-8deg)}35%,72%{opacity:.65;transform:scale(var(--ring-scale)) rotate(0)}100%{opacity:0;transform:scale(calc(var(--ring-scale)*1.07)) rotate(7deg)}}
+@keyframes finish-beam{0%,12%{opacity:0}40%,65%{opacity:.18}100%{opacity:0}}
+@keyframes finish-dust{0%{opacity:0;transform:translateY(8px)}30%{opacity:.8}100%{opacity:0;transform:translateY(var(--dust-rise))}}
+@keyframes finish-frame{0%,65%{opacity:1}100%{opacity:0}}
+@keyframes finish-caption{0%,25%{opacity:0;transform:translateY(3px)}40%,80%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes finish-condition-aura{0%,15%{opacity:0;transform:scale(.9)}35%,75%{opacity:var(--condition-shine);transform:scale(1)}100%{opacity:0;transform:scale(1.06)}}
+@keyframes finish-condition-sweep{0%{left:-75%;opacity:0}25%,65%{opacity:var(--condition-shine)}100%{left:130%;opacity:0}}
+@keyframes finish-condition-arc{0%,18%{opacity:0}38%,75%{opacity:calc(var(--condition-shine)*1.6)}100%{opacity:0}}
+@keyframes finish-condition-star{0%{opacity:0;transform:scale(.25) rotate(-15deg)}35%{opacity:1;transform:scale(1) rotate(0)}100%{opacity:0;transform:scale(.5) rotate(15deg)}}
+.finish-reveal.static *{animation:none!important}
+.finish-reveal.static .finish-door{display:none}
+.finish-reveal.static .finish-door-frame{border-color:transparent;box-shadow:none}
+.finish-reveal.static .finish-door-frame:before{display:none}
+.finish-reveal.static .finish-gold-dust,.finish-reveal.static .finish-beam{display:none}
+.finish-reveal.static .finish-caption{opacity:1}
+.finish-reveal.static .finish-ring{opacity:.35}
+.finish-reveal.static .finish-base-glow{opacity:.1}
+.finish-reveal.static .finish-condition-aura{opacity:calc(var(--condition-shine)*.5)}
+.finish-reveal.static .finish-condition-arc{opacity:var(--condition-shine)}
+.finish-reveal.static .finish-condition-sweep,.finish-reveal.static .finish-condition-star{display:none}
+@media(prefers-reduced-motion:reduce){
+  .finish-reveal *{animation:none!important}
+  .finish-reveal .finish-door,.finish-reveal .finish-gold-dust,.finish-reveal .finish-beam{display:none}
+  .finish-reveal .finish-door-frame{border-color:transparent;box-shadow:none}
+  .finish-reveal .finish-door-frame:before{display:none}
+  .finish-reveal .finish-caption{opacity:1}
+  .finish-reveal .finish-condition-sweep,.finish-reveal .finish-condition-star{display:none}
+  .finish-reveal .finish-condition-aura,.finish-reveal .finish-condition-arc{opacity:var(--condition-shine)}
+}
