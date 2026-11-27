@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import {workPose} from './work-pose.mjs';
+import {jointAppearance} from './joint-appearance.mjs';
 
 const gridSize=40,span=3.16,textureSize=256;
 const canvas=size=>{const c=document.createElement('canvas');c.width=c.height=size;return c;};
@@ -149,7 +150,7 @@ export function artifactPieces(artifact){
     const qx=Math.floor(x/.01),qz=Math.floor(z/.01),key=`${qx},${qz}`;
     if(jointCache.has(key))return jointCache.get(key);
     const px=(qx+.5)*.01,pz=(qz+.5)*.01,gx=Math.floor(px/.06),gz=Math.floor(pz/.06);
-    let near=-1,dist=.033;
+    let near=-1,dist=.055;
     for(let dx=-1;dx<=1;dx++)for(let dz=-1;dz<=1;dz++)for(const i of jointGrid.get(`${gx+dx},${gz+dz}`)||[]){
       const d=Math.hypot(px-seams[i].x,pz-seams[i].z);if(d<dist){dist=d;near=i;}
     }
@@ -205,7 +206,7 @@ export function artifactPieces(artifact){
             polishOwners[y*textureSize+x]=polishOwner(ax,az);
             const near=nearestJoint(ax,az),pixel=y*textureSize+x;
             const dist=near<0?Infinity:Math.hypot(ax-seams[near].x,az-seams[near].z);
-            joints[pixel]=dist<.025?near:-1;jointDistance[pixel]=dist;
+            joints[pixel]=dist<.055?near:-1;jointDistance[pixel]=dist;
           }
         }
       }
@@ -258,9 +259,10 @@ export function artifactPieces(artifact){
           const joint=s.joints[pixel];
           if(jointStage&&joint>=0){
             const scraped=model.scraped[joint],filled=model.filled[joint];
-            const color=scraped?[233,223,198]:filled?[249,239,212]:[113,101,79];
+            const appearance=jointAppearance({scraped,filled,distance:s.jointDistance[pixel],stage:model.step});
+            const color=appearance.color;
             s.pixels.data[n]=color[0];s.pixels.data[n+1]=color[1];s.pixels.data[n+2]=color[2];
-            s.pixels.data[n+3]=scraped?(s.jointDistance[pixel]<.007?170:0):filled?240:s.jointDistance[pixel]<.012?210:0;
+            s.pixels.data[n+3]=appearance.alpha;
           }
           if(model?.step==='polish'&&!polished){
             s.pixels.data[n]=160;s.pixels.data[n+1]=150;s.pixels.data[n+2]=130;s.pixels.data[n+3]=85;

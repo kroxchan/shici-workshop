@@ -1,0 +1,118 @@
+[
+  {
+    "width": 390,
+    "mode": "original",
+    "errors": []
+  },
+  {
+    "width": 390,
+    "mode": "native",
+    "errors": []
+  },
+  {
+    "width": 390,
+    "stage": "home",
+    "meanRgbDifference": 1.2876164580548466,
+    "pixelsAbove20Average": 0.007807753068416575
+  },
+  {
+    "width": 390,
+    "stage": "materials",
+    "meanRgbDifference": 7.646920190788674,
+    "pixelsAbove20Average": 0.1302801069388747
+  },
+  {
+    "width": 390,
+    "stage": "market-select",
+    "meanRgbDifference": 8.044350012152146,
+    "pixelsAbove20Average": 0.10221852594482926
+  },
+  {
+    "width": 390,
+    "stage": "market-entry",
+    "meanRgbDifference": 6.850588619516345,
+    "pixelsAbove20Average": 0.11255164661562767
+  },
+  {
+    "width": 390,
+    "stage": "market-stall",
+    "meanRgbDifference": 15.117462125815207,
+    "pixelsAbove20Average": 0.20643000364564346
+  },
+  {
+    "width": 390,
+    "stage": "collection",
+    "meanRgbDifference": 6.633851824847086,
+    "pixelsAbove20Average": 0.10086432130270993
+  },
+  {
+    "width": 390,
+    "stage": "directory",
+    "meanRgbDifference": 7.088329890225625,
+    "pixelsAbove20Average": 0.11200252157005712
+  },
+  {
+    "width": 390,
+    "stage": "achievements",
+    "meanRgbDifference": 6.291816796289545,
+    "pixelsAbove20Average": 0.10264688905091748
+  },
+  {
+    "width": 375,
+    "mode": "original",
+    "errors": []
+  },
+  {
+    "width": 375,
+    "mode": "native",
+    "errors": []
+  },
+  {
+    "width": 375,
+    "stage": "home",
+    "meanRgbDifference": 7.906506294471812,
+    "pixelsAbove20Average": 0.11644499178981937
+  },
+  {
+    "width": 375,
+    "stage": "materials",
+    "meanRgbDifference": 13.372109195402299,
+    "pixelsAbove20Average": 0.2030862068965517
+  },
+  {
+    "width": 375,
+    "stage": "market-select",
+    "meanRgbDifference": 14.197339901477832,
+    "pixelsAbove20Average": 0.17452545155993432
+  },
+  {
+    "width": 375,
+    "stage": "market-entry",
+    "meanRgbDifference": 15.068796113847839,
+    "pixelsAbove20Average": 0.21212068965517242
+  },
+  {
+    "width": 375,
+    "stage": "market-stall",
+    "meanRgbDifference": 16.033241379310343,
+    "pixelsAbove20Average": 0.19858292282430212
+  },
+  {
+    "width": 375,
+    "stage": "collection",
+    "meanRgbDifference": 9.91838970990695,
+    "pixelsAbove20Average": 0.14824055829228244
+  },
+  {
+    "width": 375,
+    "stage": "directory",
+    "meanRgbDifference": 7.471968253968254,
+    "pixelsAbove20Average": 0.11694909688013136
+  },
+  {
+    "width": 375,
+    "stage": "achievements",
+    "meanRgbDifference": 7.2804299397920085,
+    "pixelsAbove20Average": 0.11233004926108374
+  }
+]

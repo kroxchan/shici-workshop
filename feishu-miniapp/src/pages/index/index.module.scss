@@ -1,0 +1,50 @@
+@use '@/styles/variables.scss' as *;
+
+.errorPage {
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: $spacing-xl $page-padding;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: $color-bg-page;
+}
+
+.errorCard {
+  width: 100%;
+  max-width: $max-content-width;
+  padding: $spacing-lg;
+  box-sizing: border-box;
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-card;
+}
+
+.title {
+  display: block;
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.description {
+  display: block;
+  margin-top: $spacing-md;
+  font-size: $font-size-md;
+  line-height: $line-height-normal;
+  color: $color-text-secondary;
+}
+
+.retryButton {
+  @include button-reset;
+  width: 100%;
+  min-width: 160rpx;
+  height: $button-height-lg;
+  margin-top: $spacing-xl;
+  border: 1rpx solid transparent;
+  border-radius: $radius-button;
+  background: $color-primary;
+  color: $color-text-white;
+  font-size: $font-size-md;
+  &:active { opacity: 0.9; }
+}

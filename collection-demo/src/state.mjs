@@ -25,7 +25,7 @@ export function validState(s) {
   return s?.version===1 && Number.isSafeInteger(s.coins) && s.coins>=0
     && Array.isArray(s.claimed) && s.claimed.every(id=>catalog.achievements.some(a=>a.id===id))
     && ['original','ceramic','pottery','jade','bronze','shapes','legacy'].includes(s.theme)
-    && Array.isArray(s.records) && s.records.length<=200
+    && Array.isArray(s.records)
     && new Set(s.records.map(r=>r.id)).size===s.records.length
     && s.records.every(r=>typeof r.id==='string' && typeof r.date==='string' &&
       items.find(i=>i.id===r.itemId)?.grades.includes(r.grade) &&

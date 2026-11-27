@@ -1,8 +1,9 @@
+import {MINIMUM_BUDGET,drawUnit} from './economy-config.mjs';
 export const TOOL_DEFINITIONS=Object.freeze({
-  watergun:{name:'竹筒水枪',step:'clean',price:90,radius:1.20,strength:1.35,description:'按住移动喷出水流，泥水溅落；移开或松手立即停水'},
-  gluepen:{name:'软头胶笔',step:'fill',price:120,radius:1,tolerance:1.15,strength:1,description:'沿缝拖动挤出细胶线，软头随方向轻轻弯曲'},
-  scraper:{name:'牛角刮片',step:'scrape',price:150,radius:1.15,strength:1,description:'刮片随拖动方向倾斜，贴缝刮出细屑，短促反馈更清晰'},
-  polishcloth:{name:'细绒抛光布',step:'polish',price:180,radius:1.12,strength:1,description:'绒布随手势压缩，擦过处浮出柔和反光，摩擦声更轻'}
+  watergun:{name:'竹筒水枪',step:'clean',price:10,radius:1.20,strength:1.35,description:'按住移动喷出水流，泥水溅落；移开或松手立即停水'},
+  gluepen:{name:'软头胶笔',step:'fill',price:12,radius:1,tolerance:1.15,strength:1,description:'沿缝拖动挤出细胶线，软头随方向轻轻弯曲'},
+  scraper:{name:'牛角刮片',step:'scrape',price:16,radius:1.15,strength:1,description:'刮片随拖动方向倾斜，贴缝刮出细屑，短促反馈更清晰'},
+  polishcloth:{name:'细绒抛光布',step:'polish',price:22,radius:1.12,strength:1,description:'绒布随手势压缩，擦过处浮出柔和反光，摩擦声更轻'}
 });
 const DEFAULTS={clean:'brush',fill:'glue',scrape:'blade',polish:'cloth'};
 const ids=Object.keys(TOOL_DEFINITIONS);
@@ -41,11 +42,16 @@ export function attachTools(store,{random=Math.random}={}){
     }catch{store.data=before;return {ok:false,message:'暂时无法保存装备，请重试。'};}
   };
   store.populateToolOffers=(d,m)=>{
-    if(!ids.length||random()>=.65)return;
-    const id=ids[Math.floor(random()*ids.length)],slot=Math.floor(random()*12),s=Math.floor(slot/3),i=slot%3;
-    const previous=d.stock[m.id][s][i];
-    d.stock[m.id][s][i]={id:previous.id,marketId:m.id,stallId:s,deliveryId:previous.deliveryId,
-      kind:'tool',toolId:id,price:TOOL_DEFINITIONS[id].price,sold:false};
+    d.toolOfferCycles||={};
+    const cycle=d.toolOfferCycles[m.id]||0,offset=cycle%2*2,offered=ids.slice(offset,offset+2);
+    const extra=drawUnit(random)<.5;
+    if(extra){const others=ids.filter(id=>!offered.includes(id));offered.push(others[Math.floor(drawUnit(random)*others.length)]);}
+    offered.forEach((id,index)=>{
+      const slot=[0,4,8][index],s=Math.floor(slot/3),i=slot%3,previous=d.stock[m.id][s][i];
+      d.stock[m.id][s][i]={id:previous.id,marketId:m.id,stallId:s,deliveryId:previous.deliveryId,
+        economyVersion:2,kind:'tool',toolId:id,price:TOOL_DEFINITIONS[id].price,sold:false};
+    });
+    d.toolOfferCycles[m.id]=cycle+1;
   };
   store.tools={
     buy:(lotId,deliveryId)=>transaction(d=>{
@@ -55,9 +61,9 @@ export function attachTools(store,{random=Math.random}={}){
       const def=typeof id==='string'&&Object.hasOwn(TOOL_DEFINITIONS,id)?TOOL_DEFINITIONS[id]:null;
       if(!def)return {ok:false,message:'找不到这件工具。'};
       if(d.tools.quantities[id]===Number.MAX_SAFE_INTEGER)return {ok:false,message:'工具数量已满。'};
-      if(!Number.isSafeInteger(d.wallet)||d.wallet-def.price<60)return {ok:false,message:'买后须留足 60 文，够下一趟淘旧物。'};
-      d.wallet-=def.price;lot.sold=true;d.tools.quantities[id]++;d.tools.equipped[def.step]=id;
-      return {ok:true,price:def.price};
+      if(!Number.isSafeInteger(lot.price)||lot.price<1||!Number.isSafeInteger(d.wallet)||d.wallet-lot.price<MINIMUM_BUDGET)return {ok:false,message:`买后须留足 ${MINIMUM_BUDGET} 文。`};
+      d.wallet-=lot.price;lot.sold=true;d.tools.quantities[id]++;d.tools.equipped[def.step]=id;
+      return {ok:true,price:lot.price};
     }),
     equip:(step,id)=>transaction(d=>{
       if(!Object.hasOwn(DEFAULTS,step)||id!==DEFAULTS[step]&&(!d.tools.owned.includes(id)||TOOL_DEFINITIONS[id]?.step!==step))

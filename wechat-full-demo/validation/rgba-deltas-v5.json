@@ -1,0 +1,20 @@
+{
+  "savedBytes": 34572,
+  "report": [
+    {
+      "path": "packages/ui/image-65-2.rgba.webp",
+      "saved": 30338,
+      "rgbaEqual": true
+    },
+    {
+      "path": "packages/art-2/PAINTED_POTTERY.rgba.webp",
+      "saved": -1232,
+      "base": true
+    },
+    {
+      "path": "packages/ui/image-125-11.rgba.webp",
+      "saved": 5466,
+      "rgbaEqual": true
+    }
+  ]
+}

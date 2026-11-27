@@ -26,6 +26,9 @@ export async function createRepair(host,three,selection,onEvent,saved){
     viewer.setRepair(model,event=>{stage();onEvent(event);});viewer.setState('work',model.step==='finished',false);stage();
     await viewer.ready;
     return{viewer,model,domain:{count:domain.count,cells:domain.cells,seams:domain.seams},pass,
+      setPanMode(value){viewer.setPanMode(value);},
+      resetWorkPosition(){viewer.resetWorkPosition();},
+      getWorkBounds(){return viewer.getWorkBounds();},
       tick(t){currentTime=t;const q=queue.splice(0);for(const cb of q)cb(t);},
       setHome(value){home=value;stage();viewer.setState(value?'home':'work',model.step==='finished',false);viewer.renderNow();},
       dispatch:(type,p)=>pass.surface.dispatch(type,p),dispose(){queue.length=0;viewer.dispose();}};

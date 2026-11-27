@@ -1,0 +1,64 @@
+{
+  "converted": 7,
+  "passed": true,
+  "files": [
+    {
+      "source": "bronze.webp",
+      "target": "bronze.png",
+      "sourceBytes": 190248,
+      "targetBytes": 245800,
+      "RGBAEqual": true
+    },
+    {
+      "source": "ceramic.webp",
+      "target": "ceramic.png",
+      "sourceBytes": 233630,
+      "targetBytes": 311509,
+      "RGBAEqual": true
+    },
+    {
+      "source": "jade.webp",
+      "target": "jade.png",
+      "sourceBytes": 200038,
+      "targetBytes": 299253,
+      "RGBAEqual": true
+    },
+    {
+      "source": "legacy.webp",
+      "target": "legacy.png",
+      "sourceBytes": 153262,
+      "targetBytes": 199080,
+      "RGBAEqual": true
+    },
+    {
+      "source": "original.webp",
+      "target": "original.jpg",
+      "sourceBytes": 721818,
+      "targetBytes": 448527,
+      "RGBAEqual": false,
+      "jpegQuality": 98,
+      "subsampling": "4:4:4",
+      "pixelDifference": {
+        "meanAbsoluteError": 0.6485944444444445,
+        "RMSE": 1.0947272618226778,
+        "maxChannelError": 11
+      }
+    },
+    {
+      "source": "pottery.webp",
+      "target": "pottery.png",
+      "sourceBytes": 268770,
+      "targetBytes": 377775,
+      "RGBAEqual": true
+    },
+    {
+      "source": "shapes.webp",
+      "target": "shapes.png",
+      "sourceBytes": 200240,
+      "targetBytes": 273902,
+      "RGBAEqual": true
+    }
+  ],
+  "losslessPNG": 6,
+  "JPEG": 1
+}

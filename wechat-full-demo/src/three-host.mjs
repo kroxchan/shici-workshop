@@ -32,7 +32,9 @@ export function createThreeHost(host){
   renderer.outputColorSpace=THREE.SRGBColorSpace;
   installTextures(host.loadImage);
   const passes=new Set(),scene=new THREE.Scene(),camera=new THREE.OrthographicCamera(-1,1,1,-1,0,2);
-  const ui=host.createCanvas();ui.width=780;ui.height=1688;
+  const ui=host.createCanvas();
+  function sizeUI(){ui.width=Math.round(host.width*Math.min(host.dpr,2));ui.height=Math.round(host.height*Math.min(host.dpr,2));}
+  sizeUI();
   const uiTexture=new THREE.CanvasTexture(ui);uiTexture.colorSpace=THREE.SRGBColorSpace;
   const quad=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.MeshBasicMaterial({map:uiTexture,toneMapped:false,depthTest:false}));
   scene.add(quad);
@@ -69,6 +71,6 @@ export function createThreeHost(host){
     uiTexture.needsUpdate=true;renderer.setRenderTarget(null);renderer.setClearColor('#fbf3d8',1);renderer.toneMapping=THREE.NoToneMapping;
     renderer.render(scene,camera);
   }
-  return{renderer,ui,context:ui.getContext('2d'),pass,present,resize(width,height,dpr){host.width=width;host.height=height;host.dpr=dpr;renderer.setPixelRatio(Math.min(dpr,2));renderer.setSize(width,height,false);},
+  return{renderer,ui,context:ui.getContext('2d'),pass,present,resize(width,height,dpr){host.width=width;host.height=height;host.dpr=dpr;renderer.setPixelRatio(Math.min(dpr,2));renderer.setSize(width,height,false);sizeUI();},
     inspect:()=>({contexts:1,api:'webgl2',passes:passes.size,samples:[...passes].map(p=>p.target.samples),renderSizes:[...passes].map(p=>({width:p.target.width,height:p.target.height}))}),dispose(){for(const p of [...passes])p.release();uiTexture.dispose();quad.geometry.dispose();quad.material.dispose();renderer.dispose();}};
 }

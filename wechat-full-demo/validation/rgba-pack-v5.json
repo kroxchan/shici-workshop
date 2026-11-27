@@ -1,0 +1,437 @@
+{
+  "savedBytes": 2348986,
+  "report": [
+    {
+      "from": "packages/art/C002-shards.png",
+      "to": "packages/art/C002-shards.rgba.webp",
+      "saved": 14502,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/art-1/C003-shards.png",
+      "to": "packages/art-1/C003-shards.rgba.webp",
+      "saved": 8948,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/art-1/C004-shards.png",
+      "to": "packages/art-1/C004-shards.rgba.webp",
+      "saved": 10168,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/art-1/C005-shards.png",
+      "to": "packages/art-1/C005-shards.rgba.webp",
+      "saved": 15145,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/art-1/C006-shards.png",
+      "to": "packages/art-1/C006-shards.rgba.webp",
+      "saved": 11614,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/art-1/C007-shards.png",
+      "to": "packages/art-1/C007-shards.rgba.webp",
+      "saved": 14194,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/art-2/J001-shards.png",
+      "to": "packages/art-2/J001-shards.rgba.webp",
+      "saved": 10958,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/art-2/J002-shards.png",
+      "to": "packages/art-2/J002-shards.rgba.webp",
+      "saved": 8795,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/art-3/T001-shards.png",
+      "to": "packages/art-3/T001-shards.rgba.webp",
+      "saved": 13925,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/art-3/T002-shards.png",
+      "to": "packages/art-3/T002-shards.rgba.webp",
+      "saved": 12829,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/art-3/cabinet-bronze.png",
+      "to": "packages/art-3/cabinet-bronze.rgba.webp",
+      "saved": 59824,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/art-3/cabinet-ceramic.png",
+      "to": "packages/art-3/cabinet-ceramic.rgba.webp",
+      "saved": 85862,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/art-3/cabinet-jade.png",
+      "to": "packages/art-3/cabinet-jade.rgba.webp",
+      "saved": 100226,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/art-4/cabinet-legacy.png",
+      "to": "packages/art-4/cabinet-legacy.rgba.webp",
+      "saved": 67969,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/art-4/cabinet-pottery.png",
+      "to": "packages/art-4/cabinet-pottery.rgba.webp",
+      "saved": 102372,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/art-4/cabinet-preview-bronze.png",
+      "to": "packages/art-4/cabinet-preview-bronze.rgba.webp",
+      "saved": 53163,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/art-4/cabinet-preview-ceramic.png",
+      "to": "packages/art-4/cabinet-preview-ceramic.rgba.webp",
+      "saved": 78203,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/art-4/cabinet-preview-jade.png",
+      "to": "packages/art-4/cabinet-preview-jade.rgba.webp",
+      "saved": 99694,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/art-4/cabinet-preview-legacy.png",
+      "to": "packages/art-4/cabinet-preview-legacy.rgba.webp",
+      "saved": 55842,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/art-4/cabinet-preview-pottery.png",
+      "to": "packages/art-4/cabinet-preview-pottery.rgba.webp",
+      "saved": 93836,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/art-4/cabinet-preview-shapes.png",
+      "to": "packages/art-4/cabinet-preview-shapes.rgba.webp",
+      "saved": 87977,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/art-4/cabinet-shapes.png",
+      "to": "packages/art-4/cabinet-shapes.rgba.webp",
+      "saved": 97408,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/home/cabinet-hd.webp",
+      "to": "packages/home/cabinet-hd.rgba.webp",
+      "saved": 2040,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/home/market-hd.webp",
+      "to": "packages/home/market-hd.rgba.webp",
+      "saved": 934,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/home/primary-hd.webp",
+      "to": "packages/home/primary-hd.rgba.webp",
+      "saved": 2286,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/home/settings-hd.webp",
+      "to": "packages/home/settings-hd.rgba.webp",
+      "saved": 310,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/home/sheen-0.png",
+      "to": "packages/home/sheen-0.rgba.webp",
+      "saved": 3349,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/home/sheen-2.png",
+      "to": "packages/home/sheen-2.rgba.webp",
+      "saved": 822,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/home/wallet-hd.webp",
+      "to": "packages/home/wallet-hd.rgba.webp",
+      "saved": 706,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/ui/image-102-2.png",
+      "to": "packages/ui/image-102-2.rgba.webp",
+      "saved": 26847,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/ui/image-102-3.png",
+      "to": "packages/ui/image-102-3.rgba.webp",
+      "saved": 18144,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/ui/image-102-4.png",
+      "to": "packages/ui/image-102-4.rgba.webp",
+      "saved": 19129,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/ui/image-107-2.png",
+      "to": "packages/ui/image-107-2.rgba.webp",
+      "saved": 26404,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/ui/image-107-3.png",
+      "to": "packages/ui/image-107-3.rgba.webp",
+      "saved": 18680,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/ui/image-116-4.png",
+      "to": "packages/ui/image-116-4.rgba.webp",
+      "saved": 16998,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/ui/image-121-4.png",
+      "to": "packages/ui/image-121-4.rgba.webp",
+      "saved": 26225,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/ui/image-49-0.png",
+      "to": "packages/ui/image-49-0.rgba.webp",
+      "saved": 25327,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/ui/image-50-3.png",
+      "to": "packages/ui/image-50-3.rgba.webp",
+      "saved": 21996,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/ui/image-55-2.png",
+      "to": "packages/ui/image-55-2.rgba.webp",
+      "saved": 15248,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/ui/image-55-3.png",
+      "to": "packages/ui/image-55-3.rgba.webp",
+      "saved": 22550,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/ui/image-55-4.png",
+      "to": "packages/ui/image-55-4.rgba.webp",
+      "saved": 29435,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/ui-1/image-65-2.png",
+      "to": "packages/ui-1/image-65-2.rgba.webp",
+      "saved": 30463,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/ui-1/market-gluepen-0.png",
+      "to": "packages/ui-1/market-gluepen-0.rgba.webp",
+      "saved": 653,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/ui-1/market-gluepen-1.png",
+      "to": "packages/ui-1/market-gluepen-1.rgba.webp",
+      "saved": 868,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/ui-1/market-gluepen-2.png",
+      "to": "packages/ui-1/market-gluepen-2.rgba.webp",
+      "saved": 1019,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/ui-1/market-polishcloth-0.png",
+      "to": "packages/ui-1/market-polishcloth-0.rgba.webp",
+      "saved": 1674,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/ui-1/market-polishcloth-1.png",
+      "to": "packages/ui-1/market-polishcloth-1.rgba.webp",
+      "saved": 1851,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/ui-1/market-polishcloth-2.png",
+      "to": "packages/ui-1/market-polishcloth-2.rgba.webp",
+      "saved": 1437,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/ui-1/market-scraper-0.png",
+      "to": "packages/ui-1/market-scraper-0.rgba.webp",
+      "saved": 786,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/ui-1/market-scraper-1.png",
+      "to": "packages/ui-1/market-scraper-1.rgba.webp",
+      "saved": 1092,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/ui-1/market-scraper-2.png",
+      "to": "packages/ui-1/market-scraper-2.rgba.webp",
+      "saved": 1037,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/ui-1/market-watergun-0.png",
+      "to": "packages/ui-1/market-watergun-0.rgba.webp",
+      "saved": 1193,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/ui-1/market-watergun-1.png",
+      "to": "packages/ui-1/market-watergun-1.rgba.webp",
+      "saved": 1603,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/ui-1/market-watergun-2.png",
+      "to": "packages/ui-1/market-watergun-2.rgba.webp",
+      "saved": 1755,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/ui-1/underlay-market-M1-stall-0-0.webp",
+      "to": "packages/ui-1/underlay-market-M1-stall-0-0.rgba.webp",
+      "saved": 24506,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/ui-1/underlay-market-M1-stall-0-1.png",
+      "to": "packages/ui-1/underlay-market-M1-stall-0-1.rgba.webp",
+      "saved": 60180,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/ui-1/underlay-market-M1-stall-1-1.png",
+      "to": "packages/ui-1/underlay-market-M1-stall-1-1.rgba.webp",
+      "saved": 63107,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/ui-1/underlay-market-M1-stall-2-0.webp",
+      "to": "packages/ui-1/underlay-market-M1-stall-2-0.rgba.webp",
+      "saved": 24464,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/ui-1/underlay-market-M1-stall-2-1.png",
+      "to": "packages/ui-1/underlay-market-M1-stall-2-1.rgba.webp",
+      "saved": 60461,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/ui-1/underlay-market-M1-stall-3-1.png",
+      "to": "packages/ui-1/underlay-market-M1-stall-3-1.rgba.webp",
+      "saved": 70796,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/ui-1/underlay-market-M2-stall-0-0.webp",
+      "to": "packages/ui-1/underlay-market-M2-stall-0-0.rgba.webp",
+      "saved": 27138,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/ui-1/underlay-market-M3-stall-0-0.webp",
+      "to": "packages/ui-1/underlay-market-M3-stall-0-0.rgba.webp",
+      "saved": 24582,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/ui-1/underlay-market-M3-stall-3-0.webp",
+      "to": "packages/ui-1/underlay-market-M3-stall-3-0.rgba.webp",
+      "saved": 24966,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/ui-2/underlay-market-M4-stall-0-0.webp",
+      "to": "packages/ui-2/underlay-market-M4-stall-0-0.rgba.webp",
+      "saved": 27038,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/ui-2/underlay-market-select-0.png",
+      "to": "packages/ui-2/underlay-market-select-0.rgba.webp",
+      "saved": 201497,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/ui-2/v5-market-M1-stall-0.png",
+      "to": "packages/ui-2/v5-market-M1-stall-0.rgba.webp",
+      "saved": 44122,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/ui-2/v5-market-M1-stall-1.png",
+      "to": "packages/ui-2/v5-market-M1-stall-1.rgba.webp",
+      "saved": 43720,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/ui-2/v5-market-M1-stall-3.png",
+      "to": "packages/ui-2/v5-market-M1-stall-3.rgba.webp",
+      "saved": 45781,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/ui-2/v5-market-M2-stall-0.png",
+      "to": "packages/ui-2/v5-market-M2-stall-0.rgba.webp",
+      "saved": 46419,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/ui-2/v5-market-M2-stall-3.png",
+      "to": "packages/ui-2/v5-market-M2-stall-3.rgba.webp",
+      "saved": 43894,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/ui-2/v5-market-M3-stall-0.png",
+      "to": "packages/ui-2/v5-market-M3-stall-0.rgba.webp",
+      "saved": 45750,
+      "rgbaEqual": true
+    },
+    {
+      "from": "packages/ui-2/v5-market-select.png",
+      "to": "packages/ui-2/v5-market-select.rgba.webp",
+      "saved": 44250,
+      "rgbaEqual": true
+    }
+  ]
+}

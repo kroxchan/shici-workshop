@@ -38,12 +38,12 @@ function init(){
   function inspect(lot){
     if(ui.state.busy||!lot||lot.sold)return;
     const d=defs[lot.toolId];if(!d)return;
-    const enough=store.data.wallet-d.price>=60;
+    const price=lot.price,enough=store.data.wallet-price>=60;
     ui.panel(d.name,`<div class="tool-preview"><span class="tool-silhouette ${lot.toolId}"></span></div><p>${d.description}</p>
       <p class="tool-note">一次性 · 用于一件瓷器的${steps[d.step]}工序 · 首次有效使用扣除一件</p>
-      <div class="market-cost-list"><div class="market-cost-row"><span>摊主报价</span><b>${d.price} 文</b></div><div class="market-cost-row"><span>钱袋余额</span><b>${store.data.wallet} 文</b></div></div>
-      <p class="tool-note">${enough?'买后留有 '+(store.data.wallet-d.price)+' 文。':'买后需留足 60 文，够下一趟淘旧物。'}</p>
-      <button id="tool-buy" class="panel-action" ${enough?'':'disabled'}>买下 · ${d.price} 文</button>
+      <div class="market-cost-list"><div class="market-cost-row"><span>摊主报价</span><b>${price} 文</b></div><div class="market-cost-row"><span>钱袋余额</span><b>${store.data.wallet} 文</b></div></div>
+      <p class="tool-note">${enough?'买后留有 '+(store.data.wallet-price)+' 文。':'买后需留足 60 文，够下一趟淘旧物。'}</p>
+      <button id="tool-buy" class="panel-action" ${enough?'':'disabled'}>买下 · ${price} 文</button>
       ${lot.toolId==='watergun'&&!store.data.tools.trialUsed?'<button id="tool-trial" class="panel-action secondary">借回试洗一片 · 免费</button>':''}
       <button id="tool-return" class="panel-action secondary">放回，继续逛</button>`,()=>{
       $('tool-return').onclick=ui.closeModal;

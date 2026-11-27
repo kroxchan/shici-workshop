@@ -1,27 +1,37 @@
 import catalog from '../art-library/catalog.json' with {type:'json'};
+import {VALUES,LEGACY_VALUES,CONDITION_MULTIPLIERS,drawUnit} from './economy-config.mjs';
+import {conditionAppearance} from '../repair-module/src/condition-appearance.mjs';
 
-export const VALUES=Object.freeze([40,140,480,1600,5200]);
+export {VALUES};
 const CAP=999999,clone=value=>JSON.parse(JSON.stringify(value));
 const money=n=>Number.isSafeInteger(n)&&n>=0&&n<=CAP;
 const itemFor=id=>catalog.items.find(item=>item.id===id);
-const ITEM_FACTORS=Object.freeze({C001:1,C002:1.04,C003:1.12,C004:1.16,C005:1.1,C006:1.06,C007:1.13,T001:1,T002:1.12,J001:1.1,J002:1.18,B001:1.05,B002:1.14,B003:1.22});
-const validProfile=(p,grade,itemId=p?.itemId)=>p&&p.version===1&&p.grade===grade&&p.itemId===itemId&&
-  itemFor(itemId)?.grades.includes(grade)&&money(p.appraisal)&&p.appraisal>=VALUES[grade-1]*.7&&p.appraisal<=VALUES[grade-1]*1.4&&
-  p.step===Math.round(VALUES[grade-1]*.05)&&p.suggestedReserve===Math.round(p.appraisal*.8)&&
-  Array.isArray(p.budgets)&&p.budgets.length===3&&p.budgets.every(b=>money(b)&&b>=p.appraisal*.7&&b<=p.appraisal*1.4);
-export function createAuctionProfile(itemId,grade,random=Math.random){
+const validProfile=(p,grade,itemId=p?.itemId)=>{
+  if(!p||p.grade!==grade||p.itemId!==itemId||!itemFor(itemId)?.grades.includes(grade)||
+    !money(p.appraisal)||!Array.isArray(p.budgets)||p.budgets.length!==3)return false;
+  if(p.version===1)return p.appraisal>=LEGACY_VALUES[grade-1]*.7&&p.appraisal<=LEGACY_VALUES[grade-1]*1.4&&
+    p.step===Math.round(LEGACY_VALUES[grade-1]*.05)&&p.suggestedReserve===Math.round(p.appraisal*.8)&&
+    p.budgets.every(b=>money(b)&&b>=p.appraisal*.7&&b<=p.appraisal*1.4);
+  const multiplier=CONDITION_MULTIPLIERS[conditionAppearance(p.condition).rank??0];
+  return p.version===2&&(p.condition===null||Number.isInteger(p.condition)&&p.condition>=0&&p.condition<=100)&&
+    Number.isFinite(p.marketFactor)&&p.marketFactor>=.95&&p.marketFactor<1.05&&p.conditionMultiplier===multiplier&&
+    p.appraisal===Math.round(VALUES[grade-1]*multiplier*p.marketFactor)&&
+    p.step===Math.max(1,Math.round(p.appraisal*.1))&&p.suggestedReserve===p.appraisal-2*p.step&&
+    p.budgets.every(b=>b===p.appraisal);
+};
+export function createAuctionProfile(itemId,grade,random=Math.random,condition=null){
   if(!itemFor(itemId)?.grades.includes(grade))throw new RangeError('无效器物或品级');
-  const draw=()=>{const r=random();if(!Number.isFinite(r)||r<0||r>=1)throw new RangeError('无效行情随机值');return r;};
-  const appraisal=Math.round(VALUES[grade-1]*ITEM_FACTORS[itemId]*(.94+draw()*.12));
-  const preference=itemFor(itemId).category==='PAINTED_POTTERY'?[.02,.07,0]:[.06,.02,.04];
-  return {version:1,itemId,grade,appraisal,step:Math.round(VALUES[grade-1]*.05),
-    suggestedReserve:Math.round(appraisal*.8),budgets:preference.map(p=>Math.round(appraisal*(.82+draw()*.42+p)))};
+  if(condition!==null&&(!Number.isInteger(condition)||condition<0||condition>100))throw new RangeError('无效品相');
+  const marketFactor=.95+drawUnit(random)*.1,conditionMultiplier=CONDITION_MULTIPLIERS[conditionAppearance(condition).rank??0];
+  const appraisal=Math.round(VALUES[grade-1]*conditionMultiplier*marketFactor),step=Math.max(1,Math.round(appraisal*.1));
+  return {version:2,itemId,grade,condition,conditionMultiplier,marketFactor,appraisal,step,
+    suggestedReserve:appraisal-2*step,budgets:[appraisal,appraisal,appraisal]};
 }
 export function auctionPlan(grade,reserve,profile){
   if(!Number.isInteger(grade)||grade<1||grade>5)throw new RangeError('无效品级');
   if(!money(reserve)||reserve===0)throw new RangeError('底价须为 1～999999 的整数');
   if(profile&&!validProfile(profile,grade))throw new RangeError('拍卖行情无法读取');
-  const value=VALUES[grade-1],step=profile?.step||Math.round(value*.05),budgets=profile?.budgets||[Math.round(value*.9),Math.round(value*1.1),value];
+  const value=VALUES[grade-1],step=profile?.step||Math.max(1,Math.round(value*.1)),budgets=profile?.budgets||[value,value,value];
   const bids=[];let price=0,leader=-1,round=0,changed=true;
   while(changed){
     changed=false;round++;
@@ -61,7 +71,7 @@ function readyAward(id,records){
   return Boolean(cat)&&catalog.items.filter(i=>i.category===cat).every(i=>unique.some(r=>r.id===i.id));
 }
 const awards=catalog.achievements.map((a,i)=>({...a,coins:[100,80,120,400,1000,1800,150,600,2000][i]||0}));
-export function attachAuction(store,{storage=globalThis.localStorage,data,assets,random=Math.random}={}){
+export function attachAuction(store,{storage=globalThis.localStorage,data,assets,random=Math.random,Date=globalThis.Date}={}){
   if(store.auction)return store;
   if(store.data.auctionVersion!==1){
     const records=[],byDate=new Map();
@@ -93,7 +103,7 @@ export function attachAuction(store,{storage=globalThis.localStorage,data,assets
     new Set(store.data.repairs.map(r=>r.batchId)).size!==store.data.repairs.length||
     !Array.isArray(store.data.auctionClaimed)||!store.data.auctionClaimed.every(id=>awards.some(a=>a.id===id))||
     !Array.isArray(store.data.auctionLedger)||!store.data.auctionLedger.every(t=>t&&typeof t.id==='string'&&
-      ['sale','reward','fee'].includes(t.type)&&money(t.amount)))throw new Error('拍卖存档无法读取');
+      ['sale','reward','fee','aid'].includes(t.type)&&money(t.amount)))throw new Error('拍卖存档无法读取');
   if(!store.data.reliefLedger)store.data.reliefLedger=[];
   if(!Array.isArray(store.data.reliefLedger)||!store.data.reliefLedger.every(e=>
     e&&money(e.amount)&&e.amount>0&&typeof e.at==='string'))throw new Error('补助存档无法读取');
@@ -124,35 +134,50 @@ export function attachAuction(store,{storage=globalThis.localStorage,data,assets
   store.auctionOffer=batchId=>{
     const r=store.getRepair(batchId);
     if(!r)return {ok:false,message:'请先修复完成，再带去拍卖。'};
-    const attempts=r.auctionAttempts,fee=Math.round(VALUES[r.grade-1]*.1)*attempts;
+    const attempts=r.auctionAttempts,fee=Math.round((r.auctionProfile?.version===1?LEGACY_VALUES:VALUES)[r.grade-1]*.1)*attempts;
     if(attempts>=CAP||!money(fee))return {ok:false,message:'本件重拍手续费已超出钱袋上限，暂不能再拍。'};
     return {ok:true,attempts,attempt:attempts+1,fee};
   };
-  store.ensureMarketFunds=()=>transaction(d=>{
-    if(d.purchases.length||d.repairs.some(r=>!r.sold))return {ok:true,amount:0};
+  store.marketFundsOffer=()=>{
+    const d=store.data;
+    const unsold=d.repairs.find(r=>!r.sold);
+    if(unsold)return {ok:true,amount:0,kind:'sale',batchId:unsold.batchId};
+    if(d.purchases.length)return {ok:true,amount:0,kind:'repair'};
     const cheapest=data.markets.reduce((a,b)=>a.entry+a.price<=b.entry+b.price?a:b);
     const visit=d.session,remaining=visit?.marketId===cheapest.id?cheapest.price:cheapest.entry+cheapest.price;
-    if(d.wallet>=remaining)return {ok:true,amount:0};
-    const amount=remaining-d.wallet;
+    return {ok:true,kind:d.wallet<remaining?'cash':'none',amount:Math.max(0,remaining-d.wallet),marketId:cheapest.id,target:remaining};
+  };
+  store.ensureMarketFunds=()=>transaction(d=>{
+    const offer=store.marketFundsOffer();
+    if(!offer.amount)return offer;
+    const {amount}=offer,visit=d.session;
     // Assistance always supports the cheapest market; an unaffordable higher
     // tier visit ends without refunding or subsidising its already paid ticket.
-    if(visit&&visit.marketId!==cheapest.id)d.session=null;
+    if(visit&&visit.marketId!==offer.marketId)d.session=null;
     d.wallet+=amount;d.maxWallet=Math.max(d.maxWallet,d.wallet);
     d.reliefLedger.push({amount,at:new Date().toISOString()});
     if(d.reliefLedger.length>500)d.reliefLedger.shift();
-    return {ok:true,amount,marketId:cheapest.id};
+    return offer;
   });
   store.recordRepair=record=>{
     const existing=store.getRepair(record?.batchId);
     if(existing)return {ok:true,record:existing};
+    if(record?.condition!==undefined&&(!Number.isInteger(record.condition)||record.condition<0||record.condition>100))
+      return {ok:false,message:'修复品相须为 0～100 的整数。'};
     if(!itemFor(record?.itemId)?.grades.includes(record?.grade)||typeof record?.batchId!=='string'||
       !record.batchId.length||record.batchId.length>120)return {ok:false,message:'找不到这件修复品。'};
     const purchased=store.data.purchases.find(p=>p.batchId===record.batchId);
     if(purchased?.batchId===record.batchId&&(purchased.itemId!==record.itemId||purchased.grade!==record.grade))
       return {ok:false,message:'修复品与购买包裹不一致。'};
     return transaction(d=>{
-      if(d.repairs.length>=200)return {ok:false,message:'修复记录已满，请先备份存档。'};
+      // Keep cumulative discovery and sale history; sold records must not impose
+      // a lifetime repair quota. Persistence failure still rolls back atomically.
       const next=normalRecord({...record,id:'REPAIR-'+record.batchId,sold:false,price:0});
+      next.auctionProfile||=createAuctionProfile(next.itemId,next.grade,random,next.condition??null);
+      if(purchased&&!purchased.inspectionGift&&purchased.purchaseCost>0){
+        const progress=!d.repairs.some(r=>r.itemId===next.itemId&&r.grade>=next.grade);
+        d.discoveryMisses=progress?0:Math.min(3,(d.discoveryMisses||0)+1);
+      }
       d.repairs.push(next);return {ok:true,record:next};
     });
   };
@@ -165,40 +190,41 @@ export function attachAuction(store,{storage=globalThis.localStorage,data,assets
     if(record.auctionProfile)return {ok:true,profile:clone(record.auctionProfile)};
     return transaction(d=>{
       const r=d.repairs.find(r=>r.batchId===batchId);
-      r.auctionProfile=createAuctionProfile(r.itemId,r.grade,random);
+      r.auctionProfile=createAuctionProfile(r.itemId,r.grade,random,r.condition??null);
       return {ok:true,profile:clone(r.auctionProfile)};
     });
   };
-  store.auction=(batchId,reserve,expectedAttempts)=>{
+  store.auction=(batchId,reserve,expectedAttempts,assistance=false)=>{
     const record=store.getRepair(batchId);
     if(!record)return {ok:false,message:'请先修复完成，再带去拍卖。'};
     if(record.sold)return {ok:true,...record.auction,sold:true,price:record.price,batchId,alreadySold:true};
-    if(!money(reserve)||!reserve)return {ok:false,message:'底价须为 1～999999 的整数'};
+    if(!assistance&&(!money(reserve)||!reserve))return {ok:false,message:'底价须为 1～999999 的整数'};
     const offer=store.auctionOffer(batchId);
     if(!offer.ok)return offer;
     if(expectedAttempts!==undefined&&expectedAttempts!==offer.attempts)
       return {ok:false,message:'本轮已开拍，请重新打开拍卖页查看下次费用。'};
-    if(store.data.wallet<offer.fee)return {ok:false,message:`本次重拍需 ${offer.fee} 文手续费，钱袋不足。`};
+    if(assistance&&store.data.wallet>=offer.fee)return {ok:false,message:'钱袋足够正常开拍。'};
+    if(!assistance&&store.data.wallet<offer.fee)return {ok:false,message:`本次重拍需 ${offer.fee} 文手续费，钱袋不足。`,assistance:true};
     return transaction(d=>{
       const r=d.repairs.find(r=>r.batchId===batchId);
-      r.auctionProfile||=createAuctionProfile(r.itemId,r.grade,random);
-      const plan=auctionPlan(r.grade,reserve,r.auctionProfile);
-      const result={ok:true,...plan,batchId,fee:offer.fee,attempt:offer.attempt,at:new Date().toISOString()};
-      const balance=d.wallet-offer.fee+plan.price;
+      r.auctionProfile||=createAuctionProfile(r.itemId,r.grade,random,r.condition??null);
+      const fee=assistance?0:offer.fee;
+      const plan=auctionPlan(r.grade,assistance?r.auctionProfile.suggestedReserve:reserve,r.auctionProfile);
+      if(assistance&&!plan.sold)Object.assign(plan,{sold:true,price:r.auctionProfile.suggestedReserve,buyer:0,bids:[{round:1,buyer:0,price:r.auctionProfile.suggestedReserve}]});
+      const result={ok:true,...plan,batchId,fee,assistance,attempt:offer.attempt,at:new Date().toISOString()};
+      const balance=d.wallet-fee+plan.price;
       if(!money(balance))return {ok:false,message:'钱袋已满，成交暂未结算，器物仍在工坊。'};
-      d.wallet-=offer.fee;
+      d.wallet-=fee;
       r.auctionAttempts=offer.attempt;r.lastAuction=result;
-      if(offer.fee)d.auctionLedger.push({id:`fee:${batchId}:${offer.attempt}`,type:'fee',batchId,amount:offer.fee,at:result.at});
+      if(fee)d.auctionLedger.push({id:`fee:${batchId}:${offer.attempt}`,type:'fee',batchId,amount:fee,at:result.at});
+      if(assistance)d.auctionLedger.push({id:`aid:${batchId}:${offer.attempt}`,type:'aid',batchId,amount:offer.fee,at:result.at});
       if(plan.sold){
         d.wallet+=plan.price;d.maxWallet=Math.max(d.maxWallet,d.wallet);
         r.sold=true;r.price=plan.price;r.auction=result;
         d.auctionLedger.push({id:'sale:'+batchId,type:'sale',batchId,amount:plan.price,at:result.at});
         const purchase=d.purchases.find(p=>p.batchId===batchId);
         if(purchase){
-          const m=data.markets.find(m=>m.id===purchase.marketId);
-          const stall=d.stock[m.id][purchase.stallId],slot=stall.findIndex(lot=>lot.id===purchase.stockId);
-          if(slot>=0&&stall[slot].sold&&stall[slot].kind!=='tool'&&stall[slot].deliveryId===purchase.deliveryId)
-            stall[slot]={...stall[slot],...assets.makeLot(m,purchase.stallId,slot,1,{previousItemId:purchase.itemId,stock:d.stock[m.id]}),sold:false};
+          // Sold slots stay sold until the next paid visit, including fragments.
           d.purchases=d.purchases.filter(p=>p.batchId!==batchId);
           d.purchase=d.purchases.at(-1)||null;
         }
@@ -206,6 +232,7 @@ export function attachAuction(store,{storage=globalThis.localStorage,data,assets
       d.lastAuction=result;return result;
     });
   };
+  store.auctionAssistance=(batchId,expectedAttempts)=>store.auction(batchId,null,expectedAttempts,true);
   store.claimAwards=ids=>transaction(d=>{
     if(!Array.isArray(ids)||!ids.every(id=>typeof id==='string'))return {ok:false,message:'无效奖励请求。'};
     const selected=awards.filter(a=>ids.includes(a.id)&&!d.auctionClaimed.includes(a.id)&&readyAward(a.id,d.repairs));

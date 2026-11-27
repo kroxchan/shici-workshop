@@ -1,0 +1,55 @@
+{
+  "passed": true,
+  "result": {
+    "version": 2,
+    "markets": [
+      {
+        "entry": 5,
+        "price": 55,
+        "odds": [
+          60,
+          35,
+          5,
+          0,
+          0
+        ]
+      },
+      {
+        "entry": 15,
+        "price": 175,
+        "odds": [
+          20,
+          40,
+          35,
+          5,
+          0
+        ]
+      },
+      {
+        "entry": 40,
+        "price": 570,
+        "odds": [
+          5,
+          20,
+          35,
+          35,
+          5
+        ]
+      },
+      {
+        "entry": 100,
+        "price": 830,
+        "odds": [
+          0,
+          8,
+          32,
+          48,
+          12
+        ]
+      }
+    ],
+    "gifts": 40,
+    "view": "home"
+  },
+  "errors": []
+}

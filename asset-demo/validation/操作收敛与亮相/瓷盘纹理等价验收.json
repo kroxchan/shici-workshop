@@ -1,0 +1,13 @@
+{
+  "eventCount": 105,
+  "eventP50": 1.2999999970197678,
+  "eventP95": 2.0999999940395355,
+  "eventMax": 10.299999997019768,
+  "frameP95": 17.300000000000182,
+  "longTaskCount": 1,
+  "longTaskMax": 130,
+  "polished": 1748,
+  "total": 1748,
+  "step": "finished",
+  "textureComparison": "incremental matches full repaint"
+}

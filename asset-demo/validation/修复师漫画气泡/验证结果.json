@@ -1,0 +1,17 @@
+{
+  "checks": [
+    {
+      "hit": {
+        "face": "restorer-talk",
+        "shoulder": "restorer-talk",
+        "artifact": "stage",
+        "cabinet": "cabinet",
+        "market": "market",
+        "bodyRight": 376.9200134277344,
+        "bodyBottom": 283
+      }
+    },
+    "native touch toggle, outside dismiss, Escape, exact text, no modal, original controls, no state writes, view cleanup, 320px and reduced motion"
+  ],
+  "errors": []
+}

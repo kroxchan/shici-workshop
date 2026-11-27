@@ -1,0 +1,977 @@
+{
+  "passed": true,
+  "quality": 92,
+  "subsampling": "4:2:0",
+  "source": "frozen v5 final opaque textures, not difference carriers",
+  "metrics": {
+    "quality": 92,
+    "subsampling": "4:2:0",
+    "bytes": 4717441,
+    "meanAbsoluteError": 1.6923195944892035,
+    "RMSE": 3.5836267572961984,
+    "maxChannelError": 78
+  },
+  "files": 120,
+  "rows": [
+    {
+      "source": "packages/art/B001_G2_inner.webp",
+      "target": "packages/art/B001_G2_inner.jpg",
+      "meanAbsoluteError": 0.9163729349772135,
+      "RMSE": 1.3901910569138716,
+      "maxChannelError": 12,
+      "bytes": 22323
+    },
+    {
+      "source": "packages/art/B001_G2_lid.webp",
+      "target": "packages/art/B001_G2_lid.jpg",
+      "meanAbsoluteError": 0.919281005859375,
+      "RMSE": 1.396357347806584,
+      "maxChannelError": 11,
+      "bytes": 22381
+    },
+    {
+      "source": "packages/art/B001_G2_outer.webp",
+      "target": "packages/art/B001_G2_outer.jpg",
+      "meanAbsoluteError": 2.105604807535807,
+      "RMSE": 3.4706587937986653,
+      "maxChannelError": 31,
+      "bytes": 52988
+    },
+    {
+      "source": "packages/art/B001_G3_inner.webp",
+      "target": "packages/art/B001_G3_inner.jpg",
+      "meanAbsoluteError": 0.9163729349772135,
+      "RMSE": 1.3901910569138716,
+      "maxChannelError": 12,
+      "bytes": 22323
+    },
+    {
+      "source": "packages/art/B001_G3_lid.webp",
+      "target": "packages/art/B001_G3_lid.jpg",
+      "meanAbsoluteError": 0.919281005859375,
+      "RMSE": 1.396357347806584,
+      "maxChannelError": 11,
+      "bytes": 22381
+    },
+    {
+      "source": "packages/art/B001_G3_outer.webp",
+      "target": "packages/art/B001_G3_outer.jpg",
+      "meanAbsoluteError": 2.4156812032063804,
+      "RMSE": 3.9626506082852044,
+      "maxChannelError": 35,
+      "bytes": 62161
+    },
+    {
+      "source": "packages/art/B001_G4_inner.webp",
+      "target": "packages/art/B001_G4_inner.jpg",
+      "meanAbsoluteError": 0.9163729349772135,
+      "RMSE": 1.3901910569138716,
+      "maxChannelError": 12,
+      "bytes": 22323
+    },
+    {
+      "source": "packages/art/B001_G4_lid.webp",
+      "target": "packages/art/B001_G4_lid.jpg",
+      "meanAbsoluteError": 0.919281005859375,
+      "RMSE": 1.396357347806584,
+      "maxChannelError": 11,
+      "bytes": 22381
+    },
+    {
+      "source": "packages/art/B001_G4_outer.webp",
+      "target": "packages/art/B001_G4_outer.jpg",
+      "meanAbsoluteError": 2.809586842854818,
+      "RMSE": 4.23053472531465,
+      "maxChannelError": 33,
+      "bytes": 73384
+    },
+    {
+      "source": "packages/art/B002_G2_inner.webp",
+      "target": "packages/art/B002_G2_inner.jpg",
+      "meanAbsoluteError": 0.9209721883138021,
+      "RMSE": 1.3962890488398727,
+      "maxChannelError": 12,
+      "bytes": 22420
+    },
+    {
+      "source": "packages/art/B002_G2_lid.webp",
+      "target": "packages/art/B002_G2_lid.jpg",
+      "meanAbsoluteError": 0.9216626485188802,
+      "RMSE": 1.394894564163709,
+      "maxChannelError": 12,
+      "bytes": 22694
+    },
+    {
+      "source": "packages/art/B002_G2_outer.webp",
+      "target": "packages/art/B002_G2_outer.jpg",
+      "meanAbsoluteError": 2.171868642171224,
+      "RMSE": 3.631150388418324,
+      "maxChannelError": 41,
+      "bytes": 50926
+    },
+    {
+      "source": "packages/art/B002_G3_inner.webp",
+      "target": "packages/art/B002_G3_inner.jpg",
+      "meanAbsoluteError": 0.9209721883138021,
+      "RMSE": 1.3962890488398727,
+      "maxChannelError": 12,
+      "bytes": 22420
+    },
+    {
+      "source": "packages/art/B002_G3_lid.webp",
+      "target": "packages/art/B002_G3_lid.jpg",
+      "meanAbsoluteError": 0.9216626485188802,
+      "RMSE": 1.394894564163709,
+      "maxChannelError": 12,
+      "bytes": 22694
+    },
+    {
+      "source": "packages/art/B002_G3_outer.webp",
+      "target": "packages/art/B002_G3_outer.jpg",
+      "meanAbsoluteError": 2.4249979654947915,
+      "RMSE": 3.9862386496266558,
+      "maxChannelError": 40,
+      "bytes": 58766
+    },
+    {
+      "source": "packages/art/B002_G4_inner.webp",
+      "target": "packages/art/B002_G4_inner.jpg",
+      "meanAbsoluteError": 0.9209721883138021,
+      "RMSE": 1.3962890488398727,
+      "maxChannelError": 12,
+      "bytes": 22420
+    },
+    {
+      "source": "packages/art/B002_G4_lid.webp",
+      "target": "packages/art/B002_G4_lid.jpg",
+      "meanAbsoluteError": 0.9216626485188802,
+      "RMSE": 1.394894564163709,
+      "maxChannelError": 12,
+      "bytes": 22694
+    },
+    {
+      "source": "packages/art/B002_G4_outer.webp",
+      "target": "packages/art/B002_G4_outer.jpg",
+      "meanAbsoluteError": 2.8172899881998696,
+      "RMSE": 4.248545229388774,
+      "maxChannelError": 38,
+      "bytes": 70213
+    },
+    {
+      "source": "packages/art/B003_G4_inner.webp",
+      "target": "packages/art/B003_G4_inner.jpg",
+      "meanAbsoluteError": 0.9121233622233073,
+      "RMSE": 1.3859313161913436,
+      "maxChannelError": 14,
+      "bytes": 22046
+    },
+    {
+      "source": "packages/art/B003_G4_lid.webp",
+      "target": "packages/art/B003_G4_lid.jpg",
+      "meanAbsoluteError": 0.9228769938151041,
+      "RMSE": 1.4003129881721978,
+      "maxChannelError": 12,
+      "bytes": 22344
+    },
+    {
+      "source": "packages/art/B003_G4_outer.webp",
+      "target": "packages/art/B003_G4_outer.jpg",
+      "meanAbsoluteError": 2.1805699666341147,
+      "RMSE": 3.636173260647148,
+      "maxChannelError": 39,
+      "bytes": 50991
+    },
+    {
+      "source": "packages/art/B003_G5_inner.webp",
+      "target": "packages/art/B003_G5_inner.jpg",
+      "meanAbsoluteError": 0.9121233622233073,
+      "RMSE": 1.3859313161913436,
+      "maxChannelError": 14,
+      "bytes": 22046
+    },
+    {
+      "source": "packages/art/B003_G5_lid.webp",
+      "target": "packages/art/B003_G5_lid.jpg",
+      "meanAbsoluteError": 0.9228769938151041,
+      "RMSE": 1.4003129881721978,
+      "maxChannelError": 12,
+      "bytes": 22344
+    },
+    {
+      "source": "packages/art/B003_G5_outer.webp",
+      "target": "packages/art/B003_G5_outer.jpg",
+      "meanAbsoluteError": 2.4286460876464844,
+      "RMSE": 3.9868866228475515,
+      "maxChannelError": 39,
+      "bytes": 58838
+    },
+    {
+      "source": "packages/art/C001_G1_inner.webp",
+      "target": "packages/art/C001_G1_inner.jpg",
+      "meanAbsoluteError": 2.4128952026367188,
+      "RMSE": 5.112021784346465,
+      "maxChannelError": 63,
+      "bytes": 58554
+    },
+    {
+      "source": "packages/art/C001_G1_lid.webp",
+      "target": "packages/art/C001_G1_lid.jpg",
+      "meanAbsoluteError": 2.373925526936849,
+      "RMSE": 5.0810229361375,
+      "maxChannelError": 63,
+      "bytes": 57288
+    },
+    {
+      "source": "packages/art/C001_G1_outer.webp",
+      "target": "packages/art/C001_G1_outer.jpg",
+      "meanAbsoluteError": 1.8494771321614583,
+      "RMSE": 4.3709654597460466,
+      "maxChannelError": 69,
+      "bytes": 38922
+    },
+    {
+      "source": "packages/art/C001_G2_inner.webp",
+      "target": "packages/art/C001_G2_inner.jpg",
+      "meanAbsoluteError": 2.6119066874186196,
+      "RMSE": 5.371115411888137,
+      "maxChannelError": 69,
+      "bytes": 63748
+    },
+    {
+      "source": "packages/art/C001_G2_lid.webp",
+      "target": "packages/art/C001_G2_lid.jpg",
+      "meanAbsoluteError": 2.5859285990397134,
+      "RMSE": 5.365643186099604,
+      "maxChannelError": 69,
+      "bytes": 62539
+    },
+    {
+      "source": "packages/art/C001_G2_outer.webp",
+      "target": "packages/art/C001_G2_outer.jpg",
+      "meanAbsoluteError": 2.8835220336914062,
+      "RMSE": 6.126165992665723,
+      "maxChannelError": 68,
+      "bytes": 58222
+    },
+    {
+      "source": "packages/art/C001_G3_inner.webp",
+      "target": "packages/art/C001_G3_inner.jpg",
+      "meanAbsoluteError": 2.7888882954915366,
+      "RMSE": 5.60247486014104,
+      "maxChannelError": 67,
+      "bytes": 68437
+    },
+    {
+      "source": "packages/art/C001_G3_lid.webp",
+      "target": "packages/art/C001_G3_lid.jpg",
+      "meanAbsoluteError": 2.771397908528646,
+      "RMSE": 5.609064658531513,
+      "maxChannelError": 67,
+      "bytes": 67358
+    },
+    {
+      "source": "packages/art/C001_G3_outer.webp",
+      "target": "packages/art/C001_G3_outer.jpg",
+      "meanAbsoluteError": 3.5774129231770835,
+      "RMSE": 6.832383934995808,
+      "maxChannelError": 61,
+      "bytes": 76162
+    },
+    {
+      "source": "packages/art/C002_G1_inner.webp",
+      "target": "packages/art/C002_G1_inner.jpg",
+      "meanAbsoluteError": 2.4362169901529946,
+      "RMSE": 5.147691193102742,
+      "maxChannelError": 70,
+      "bytes": 59075
+    },
+    {
+      "source": "packages/art/C002_G1_lid.webp",
+      "target": "packages/art/C002_G1_lid.jpg",
+      "meanAbsoluteError": 2.379072825113932,
+      "RMSE": 5.088243000033762,
+      "maxChannelError": 77,
+      "bytes": 57323
+    },
+    {
+      "source": "packages/art/C002_G1_outer.webp",
+      "target": "packages/art/C002_G1_outer.jpg",
+      "meanAbsoluteError": 1.8466542561848958,
+      "RMSE": 4.342043607802355,
+      "maxChannelError": 64,
+      "bytes": 38396
+    },
+    {
+      "source": "packages/art/C002_G2_inner.webp",
+      "target": "packages/art/C002_G2_inner.jpg",
+      "meanAbsoluteError": 2.6605428059895835,
+      "RMSE": 5.4341511553596735,
+      "maxChannelError": 76,
+      "bytes": 64681
+    },
+    {
+      "source": "packages/art/C002_G2_lid.webp",
+      "target": "packages/art/C002_G2_lid.jpg",
+      "meanAbsoluteError": 2.5976130167643228,
+      "RMSE": 5.379581125585086,
+      "maxChannelError": 77,
+      "bytes": 62824
+    },
+    {
+      "source": "packages/art/C002_G2_outer.webp",
+      "target": "packages/art/C002_G2_outer.jpg",
+      "meanAbsoluteError": 2.864007314046224,
+      "RMSE": 6.057760581849407,
+      "maxChannelError": 71,
+      "bytes": 57568
+    },
+    {
+      "source": "packages/art/C002_G3_inner.webp",
+      "target": "packages/art/C002_G3_inner.jpg",
+      "meanAbsoluteError": 2.8612340291341147,
+      "RMSE": 5.688433112986781,
+      "maxChannelError": 74,
+      "bytes": 69903
+    },
+    {
+      "source": "packages/art/C002_G3_lid.webp",
+      "target": "packages/art/C002_G3_lid.jpg",
+      "meanAbsoluteError": 2.785527547200521,
+      "RMSE": 5.6275692193886355,
+      "maxChannelError": 77,
+      "bytes": 67570
+    },
+    {
+      "source": "packages/art/C002_G3_outer.webp",
+      "target": "packages/art/C002_G3_outer.jpg",
+      "meanAbsoluteError": 3.6620445251464844,
+      "RMSE": 6.874452233889759,
+      "maxChannelError": 62,
+      "bytes": 77701
+    },
+    {
+      "source": "packages/art-1/C003_G1_inner.webp",
+      "target": "packages/art-1/C003_G1_inner.jpg",
+      "meanAbsoluteError": 0.677300771077474,
+      "RMSE": 1.016531671618891,
+      "maxChannelError": 7,
+      "bytes": 12711
+    },
+    {
+      "source": "packages/art-1/C003_G1_lid.webp",
+      "target": "packages/art-1/C003_G1_lid.jpg",
+      "meanAbsoluteError": 2.3806610107421875,
+      "RMSE": 5.090661108904829,
+      "maxChannelError": 74,
+      "bytes": 57302
+    },
+    {
+      "source": "packages/art-1/C003_G1_outer.webp",
+      "target": "packages/art-1/C003_G1_outer.jpg",
+      "meanAbsoluteError": 1.8958333333333333,
+      "RMSE": 4.428934776764717,
+      "maxChannelError": 63,
+      "bytes": 39748
+    },
+    {
+      "source": "packages/art-1/C003_G2_inner.webp",
+      "target": "packages/art-1/C003_G2_inner.jpg",
+      "meanAbsoluteError": 0.677300771077474,
+      "RMSE": 1.016531671618891,
+      "maxChannelError": 7,
+      "bytes": 12711
+    },
+    {
+      "source": "packages/art-1/C003_G2_lid.webp",
+      "target": "packages/art-1/C003_G2_lid.jpg",
+      "meanAbsoluteError": 2.600428263346354,
+      "RMSE": 5.381523254758258,
+      "maxChannelError": 78,
+      "bytes": 62811
+    },
+    {
+      "source": "packages/art-1/C003_G2_outer.webp",
+      "target": "packages/art-1/C003_G2_outer.jpg",
+      "meanAbsoluteError": 2.8997777303059897,
+      "RMSE": 6.089955666333183,
+      "maxChannelError": 65,
+      "bytes": 58486
+    },
+    {
+      "source": "packages/art-1/C003_G3_inner.webp",
+      "target": "packages/art-1/C003_G3_inner.jpg",
+      "meanAbsoluteError": 0.677300771077474,
+      "RMSE": 1.016531671618891,
+      "maxChannelError": 7,
+      "bytes": 12711
+    },
+    {
+      "source": "packages/art-1/C003_G3_lid.webp",
+      "target": "packages/art-1/C003_G3_lid.jpg",
+      "meanAbsoluteError": 2.7923583984375,
+      "RMSE": 5.636154530767765,
+      "maxChannelError": 78,
+      "bytes": 67560
+    },
+    {
+      "source": "packages/art-1/C003_G3_outer.webp",
+      "target": "packages/art-1/C003_G3_outer.jpg",
+      "meanAbsoluteError": 3.671911875406901,
+      "RMSE": 6.931439934694522,
+      "maxChannelError": 58,
+      "bytes": 76981
+    },
+    {
+      "source": "packages/art-1/C004_G2_inner.webp",
+      "target": "packages/art-1/C004_G2_inner.jpg",
+      "meanAbsoluteError": 0.669640858968099,
+      "RMSE": 1.0099419071625353,
+      "maxChannelError": 8,
+      "bytes": 12406
+    },
+    {
+      "source": "packages/art-1/C004_G2_lid.webp",
+      "target": "packages/art-1/C004_G2_lid.jpg",
+      "meanAbsoluteError": 2.383472442626953,
+      "RMSE": 5.092488076007699,
+      "maxChannelError": 76,
+      "bytes": 57354
+    },
+    {
+      "source": "packages/art-1/C004_G2_outer.webp",
+      "target": "packages/art-1/C004_G2_outer.jpg",
+      "meanAbsoluteError": 2.169666290283203,
+      "RMSE": 4.894104001495849,
+      "maxChannelError": 67,
+      "bytes": 44882
+    },
+    {
+      "source": "packages/art-1/C004_G3_inner.webp",
+      "target": "packages/art-1/C004_G3_inner.jpg",
+      "meanAbsoluteError": 0.669640858968099,
+      "RMSE": 1.0099419071625353,
+      "maxChannelError": 8,
+      "bytes": 12406
+    },
+    {
+      "source": "packages/art-1/C004_G3_lid.webp",
+      "target": "packages/art-1/C004_G3_lid.jpg",
+      "meanAbsoluteError": 2.602942148844401,
+      "RMSE": 5.38213011499986,
+      "maxChannelError": 76,
+      "bytes": 62874
+    },
+    {
+      "source": "packages/art-1/C004_G3_outer.webp",
+      "target": "packages/art-1/C004_G3_outer.jpg",
+      "meanAbsoluteError": 3.1786168416341147,
+      "RMSE": 6.464444064935893,
+      "maxChannelError": 70,
+      "bytes": 63035
+    },
+    {
+      "source": "packages/art-1/C004_G4_inner.webp",
+      "target": "packages/art-1/C004_G4_inner.jpg",
+      "meanAbsoluteError": 0.669640858968099,
+      "RMSE": 1.0099419071625353,
+      "maxChannelError": 8,
+      "bytes": 12406
+    },
+    {
+      "source": "packages/art-1/C004_G4_lid.webp",
+      "target": "packages/art-1/C004_G4_lid.jpg",
+      "meanAbsoluteError": 2.7897516886393228,
+      "RMSE": 5.629121979659129,
+      "maxChannelError": 76,
+      "bytes": 67739
+    },
+    {
+      "source": "packages/art-1/C004_G4_outer.webp",
+      "target": "packages/art-1/C004_G4_outer.jpg",
+      "meanAbsoluteError": 3.943192799886068,
+      "RMSE": 7.213163694172102,
+      "maxChannelError": 61,
+      "bytes": 82308
+    },
+    {
+      "source": "packages/art-1/C005_G2_inner.webp",
+      "target": "packages/art-1/C005_G2_inner.jpg",
+      "meanAbsoluteError": 0.6766484578450521,
+      "RMSE": 1.0159254363325587,
+      "maxChannelError": 8,
+      "bytes": 12671
+    },
+    {
+      "source": "packages/art-1/C005_G2_lid.webp",
+      "target": "packages/art-1/C005_G2_lid.jpg",
+      "meanAbsoluteError": 2.3780593872070312,
+      "RMSE": 5.0914970673547,
+      "maxChannelError": 76,
+      "bytes": 57316
+    },
+    {
+      "source": "packages/art-1/C005_G2_outer.webp",
+      "target": "packages/art-1/C005_G2_outer.jpg",
+      "meanAbsoluteError": 1.8427022298177083,
+      "RMSE": 4.341136850745556,
+      "maxChannelError": 64,
+      "bytes": 38388
+    },
+    {
+      "source": "packages/art-1/C005_G3_inner.webp",
+      "target": "packages/art-1/C005_G3_inner.jpg",
+      "meanAbsoluteError": 0.6766484578450521,
+      "RMSE": 1.0159254363325587,
+      "maxChannelError": 8,
+      "bytes": 12671
+    },
+    {
+      "source": "packages/art-1/C005_G3_lid.webp",
+      "target": "packages/art-1/C005_G3_lid.jpg",
+      "meanAbsoluteError": 2.597606658935547,
+      "RMSE": 5.382630484003846,
+      "maxChannelError": 76,
+      "bytes": 62740
+    },
+    {
+      "source": "packages/art-1/C005_G3_outer.webp",
+      "target": "packages/art-1/C005_G3_outer.jpg",
+      "meanAbsoluteError": 2.860112508138021,
+      "RMSE": 6.053473080493794,
+      "maxChannelError": 70,
+      "bytes": 57626
+    },
+    {
+      "source": "packages/art-1/C005_G4_inner.webp",
+      "target": "packages/art-1/C005_G4_inner.jpg",
+      "meanAbsoluteError": 0.6766484578450521,
+      "RMSE": 1.0159254363325587,
+      "maxChannelError": 8,
+      "bytes": 12671
+    },
+    {
+      "source": "packages/art-1/C005_G4_lid.webp",
+      "target": "packages/art-1/C005_G4_lid.jpg",
+      "meanAbsoluteError": 2.791192372639974,
+      "RMSE": 5.633233832810461,
+      "maxChannelError": 76,
+      "bytes": 67651
+    },
+    {
+      "source": "packages/art-1/C005_G4_outer.webp",
+      "target": "packages/art-1/C005_G4_outer.jpg",
+      "meanAbsoluteError": 3.6618220011393228,
+      "RMSE": 6.874349482422163,
+      "maxChannelError": 62,
+      "bytes": 77782
+    },
+    {
+      "source": "packages/art-1/C006_G1_inner.webp",
+      "target": "packages/art-1/C006_G1_inner.jpg",
+      "meanAbsoluteError": 1.3842786153157551,
+      "RMSE": 2.2675153190771056,
+      "maxChannelError": 29,
+      "bytes": 40113
+    },
+    {
+      "source": "packages/art-1/C006_G1_lid.webp",
+      "target": "packages/art-1/C006_G1_lid.jpg",
+      "meanAbsoluteError": 1.3692665100097656,
+      "RMSE": 2.22334580097201,
+      "maxChannelError": 28,
+      "bytes": 39799
+    },
+    {
+      "source": "packages/art-1/C006_G1_outer.webp",
+      "target": "packages/art-1/C006_G1_outer.jpg",
+      "meanAbsoluteError": 1.3777020772298176,
+      "RMSE": 2.2701667950670785,
+      "maxChannelError": 31,
+      "bytes": 39900
+    },
+    {
+      "source": "packages/art-1/C006_G2_inner.webp",
+      "target": "packages/art-1/C006_G2_inner.jpg",
+      "meanAbsoluteError": 1.5148824055989583,
+      "RMSE": 2.4465144476802774,
+      "maxChannelError": 32,
+      "bytes": 43181
+    },
+    {
+      "source": "packages/art-1/C006_G2_lid.webp",
+      "target": "packages/art-1/C006_G2_lid.jpg",
+      "meanAbsoluteError": 1.5156415303548176,
+      "RMSE": 2.44372051770832,
+      "maxChannelError": 30,
+      "bytes": 43493
+    },
+    {
+      "source": "packages/art-1/C006_G2_outer.webp",
+      "target": "packages/art-1/C006_G2_outer.jpg",
+      "meanAbsoluteError": 1.5229161580403645,
+      "RMSE": 2.473104121991154,
+      "maxChannelError": 29,
+      "bytes": 43440
+    },
+    {
+      "source": "packages/art-1/C006_G3_inner.webp",
+      "target": "packages/art-1/C006_G3_inner.jpg",
+      "meanAbsoluteError": 1.6542421976725261,
+      "RMSE": 2.637584975381841,
+      "maxChannelError": 30,
+      "bytes": 46283
+    },
+    {
+      "source": "packages/art-1/C006_G3_lid.webp",
+      "target": "packages/art-1/C006_G3_lid.jpg",
+      "meanAbsoluteError": 1.6462694803873699,
+      "RMSE": 2.6190483803355775,
+      "maxChannelError": 29,
+      "bytes": 46236
+    },
+    {
+      "source": "packages/art-1/C006_G3_outer.webp",
+      "target": "packages/art-1/C006_G3_outer.jpg",
+      "meanAbsoluteError": 1.6436513264973958,
+      "RMSE": 2.6366005953464984,
+      "maxChannelError": 30,
+      "bytes": 46262
+    },
+    {
+      "source": "packages/art-1/C007_G2_inner.webp",
+      "target": "packages/art-1/C007_G2_inner.jpg",
+      "meanAbsoluteError": 1.0196418762207031,
+      "RMSE": 1.3928219018746786,
+      "maxChannelError": 13,
+      "bytes": 18964
+    },
+    {
+      "source": "packages/art-1/C007_G2_lid.webp",
+      "target": "packages/art-1/C007_G2_lid.jpg",
+      "meanAbsoluteError": 1.0232035319010417,
+      "RMSE": 1.3943251627598234,
+      "maxChannelError": 13,
+      "bytes": 18990
+    },
+    {
+      "source": "packages/art-1/C007_G2_outer.webp",
+      "target": "packages/art-1/C007_G2_outer.jpg",
+      "meanAbsoluteError": 1.0204747517903645,
+      "RMSE": 1.3909486544009046,
+      "maxChannelError": 16,
+      "bytes": 18914
+    },
+    {
+      "source": "packages/art-1/C007_G3_inner.webp",
+      "target": "packages/art-1/C007_G3_inner.jpg",
+      "meanAbsoluteError": 1.0196418762207031,
+      "RMSE": 1.3928219018746786,
+      "maxChannelError": 13,
+      "bytes": 18964
+    },
+    {
+      "source": "packages/art-1/C007_G3_lid.webp",
+      "target": "packages/art-1/C007_G3_lid.jpg",
+      "meanAbsoluteError": 1.0232035319010417,
+      "RMSE": 1.3943251627598234,
+      "maxChannelError": 13,
+      "bytes": 18990
+    },
+    {
+      "source": "packages/art-1/C007_G3_outer.webp",
+      "target": "packages/art-1/C007_G3_outer.jpg",
+      "meanAbsoluteError": 1.0204747517903645,
+      "RMSE": 1.3909486544009046,
+      "maxChannelError": 16,
+      "bytes": 18914
+    },
+    {
+      "source": "packages/art-2/J001_G2_inner.webp",
+      "target": "packages/art-2/J001_G2_inner.jpg",
+      "meanAbsoluteError": 0.9957224527994791,
+      "RMSE": 1.3783611484536287,
+      "maxChannelError": 9,
+      "bytes": 21519
+    },
+    {
+      "source": "packages/art-2/J001_G2_lid.webp",
+      "target": "packages/art-2/J001_G2_lid.jpg",
+      "meanAbsoluteError": 1.0047760009765625,
+      "RMSE": 1.384191138326595,
+      "maxChannelError": 11,
+      "bytes": 22229
+    },
+    {
+      "source": "packages/art-2/J001_G2_outer.webp",
+      "target": "packages/art-2/J001_G2_outer.jpg",
+      "meanAbsoluteError": 1.0020205179850261,
+      "RMSE": 1.384972216606342,
+      "maxChannelError": 10,
+      "bytes": 21915
+    },
+    {
+      "source": "packages/art-2/J001_G3_inner.webp",
+      "target": "packages/art-2/J001_G3_inner.jpg",
+      "meanAbsoluteError": 1.0058517456054688,
+      "RMSE": 1.3904411965960324,
+      "maxChannelError": 11,
+      "bytes": 23118
+    },
+    {
+      "source": "packages/art-2/J001_G3_lid.webp",
+      "target": "packages/art-2/J001_G3_lid.jpg",
+      "meanAbsoluteError": 1.0144144694010417,
+      "RMSE": 1.3969136323074172,
+      "maxChannelError": 11,
+      "bytes": 24627
+    },
+    {
+      "source": "packages/art-2/J001_G3_outer.webp",
+      "target": "packages/art-2/J001_G3_outer.jpg",
+      "meanAbsoluteError": 1.0141894022623699,
+      "RMSE": 1.3992860517675518,
+      "maxChannelError": 11,
+      "bytes": 23928
+    },
+    {
+      "source": "packages/art-2/J001_G4_inner.webp",
+      "target": "packages/art-2/J001_G4_inner.jpg",
+      "meanAbsoluteError": 0.989959716796875,
+      "RMSE": 1.3676003840840625,
+      "maxChannelError": 10,
+      "bytes": 24502
+    },
+    {
+      "source": "packages/art-2/J001_G4_lid.webp",
+      "target": "packages/art-2/J001_G4_lid.jpg",
+      "meanAbsoluteError": 0.9896736145019531,
+      "RMSE": 1.3665293244612902,
+      "maxChannelError": 10,
+      "bytes": 25540
+    },
+    {
+      "source": "packages/art-2/J001_G4_outer.webp",
+      "target": "packages/art-2/J001_G4_outer.jpg",
+      "meanAbsoluteError": 0.9763641357421875,
+      "RMSE": 1.3563521526909503,
+      "maxChannelError": 10,
+      "bytes": 24799
+    },
+    {
+      "source": "packages/art-2/J002_G3_inner.webp",
+      "target": "packages/art-2/J002_G3_inner.jpg",
+      "meanAbsoluteError": 1.0701281229654949,
+      "RMSE": 1.4839213430941123,
+      "maxChannelError": 14,
+      "bytes": 28120
+    },
+    {
+      "source": "packages/art-2/J002_G3_lid.webp",
+      "target": "packages/art-2/J002_G3_lid.jpg",
+      "meanAbsoluteError": 1.0703989664713542,
+      "RMSE": 1.483692962827117,
+      "maxChannelError": 13,
+      "bytes": 28058
+    },
+    {
+      "source": "packages/art-2/J002_G3_outer.webp",
+      "target": "packages/art-2/J002_G3_outer.jpg",
+      "meanAbsoluteError": 1.068115234375,
+      "RMSE": 1.4813917733335298,
+      "maxChannelError": 12,
+      "bytes": 28140
+    },
+    {
+      "source": "packages/art-2/J002_G4_inner.webp",
+      "target": "packages/art-2/J002_G4_inner.jpg",
+      "meanAbsoluteError": 1.0998128255208333,
+      "RMSE": 1.5273320944781186,
+      "maxChannelError": 15,
+      "bytes": 28800
+    },
+    {
+      "source": "packages/art-2/J002_G4_lid.webp",
+      "target": "packages/art-2/J002_G4_lid.jpg",
+      "meanAbsoluteError": 1.0963401794433594,
+      "RMSE": 1.5271285247707933,
+      "maxChannelError": 16,
+      "bytes": 29234
+    },
+    {
+      "source": "packages/art-2/J002_G4_outer.webp",
+      "target": "packages/art-2/J002_G4_outer.jpg",
+      "meanAbsoluteError": 1.0943501790364583,
+      "RMSE": 1.5201988812888514,
+      "maxChannelError": 13,
+      "bytes": 29316
+    },
+    {
+      "source": "packages/art-2/J002_G5_inner.webp",
+      "target": "packages/art-2/J002_G5_inner.jpg",
+      "meanAbsoluteError": 1.0470593770345051,
+      "RMSE": 1.4761805233715084,
+      "maxChannelError": 15,
+      "bytes": 29075
+    },
+    {
+      "source": "packages/art-2/J002_G5_lid.webp",
+      "target": "packages/art-2/J002_G5_lid.jpg",
+      "meanAbsoluteError": 1.0580291748046875,
+      "RMSE": 1.4827096263598818,
+      "maxChannelError": 15,
+      "bytes": 29432
+    },
+    {
+      "source": "packages/art-2/J002_G5_outer.webp",
+      "target": "packages/art-2/J002_G5_outer.jpg",
+      "meanAbsoluteError": 1.0433235168457031,
+      "RMSE": 1.4652191359289293,
+      "maxChannelError": 13,
+      "bytes": 29109
+    },
+    {
+      "source": "packages/art-2/T001_G2_inner.webp",
+      "target": "packages/art-2/T001_G2_inner.jpg",
+      "meanAbsoluteError": 2.011296590169271,
+      "RMSE": 3.5921312307558244,
+      "maxChannelError": 41,
+      "bytes": 49536
+    },
+    {
+      "source": "packages/art-2/T001_G2_lid.webp",
+      "target": "packages/art-2/T001_G2_lid.jpg",
+      "meanAbsoluteError": 1.012591044108073,
+      "RMSE": 1.412886719104591,
+      "maxChannelError": 14,
+      "bytes": 19729
+    },
+    {
+      "source": "packages/art-2/T001_G2_outer.webp",
+      "target": "packages/art-2/T001_G2_outer.jpg",
+      "meanAbsoluteError": 1.1740010579427083,
+      "RMSE": 1.912841074995543,
+      "maxChannelError": 24,
+      "bytes": 23046
+    },
+    {
+      "source": "packages/art-2/T001_G3_inner.webp",
+      "target": "packages/art-2/T001_G3_inner.jpg",
+      "meanAbsoluteError": 2.1625684102376304,
+      "RMSE": 3.834030806625789,
+      "maxChannelError": 41,
+      "bytes": 54074
+    },
+    {
+      "source": "packages/art-2/T001_G3_lid.webp",
+      "target": "packages/art-2/T001_G3_lid.jpg",
+      "meanAbsoluteError": 1.012591044108073,
+      "RMSE": 1.412886719104591,
+      "maxChannelError": 14,
+      "bytes": 19729
+    },
+    {
+      "source": "packages/art-2/T001_G3_outer.webp",
+      "target": "packages/art-2/T001_G3_outer.jpg",
+      "meanAbsoluteError": 1.4372584025065105,
+      "RMSE": 2.595897352511968,
+      "maxChannelError": 31,
+      "bytes": 29151
+    },
+    {
+      "source": "packages/art-2/T001_G4_inner.webp",
+      "target": "packages/art-2/T001_G4_inner.jpg",
+      "meanAbsoluteError": 2.1683197021484375,
+      "RMSE": 3.853527339112538,
+      "maxChannelError": 41,
+      "bytes": 53841
+    },
+    {
+      "source": "packages/art-2/T001_G4_lid.webp",
+      "target": "packages/art-2/T001_G4_lid.jpg",
+      "meanAbsoluteError": 1.012591044108073,
+      "RMSE": 1.412886719104591,
+      "maxChannelError": 14,
+      "bytes": 19729
+    },
+    {
+      "source": "packages/art-2/T001_G4_outer.webp",
+      "target": "packages/art-2/T001_G4_outer.jpg",
+      "meanAbsoluteError": 1.7679379781087239,
+      "RMSE": 3.330123563961742,
+      "maxChannelError": 38,
+      "bytes": 35553
+    },
+    {
+      "source": "packages/art-3/T002_G2_inner.webp",
+      "target": "packages/art-3/T002_G2_inner.jpg",
+      "meanAbsoluteError": 1.0156644185384114,
+      "RMSE": 1.4212913572925339,
+      "maxChannelError": 15,
+      "bytes": 19807
+    },
+    {
+      "source": "packages/art-3/T002_G2_lid.webp",
+      "target": "packages/art-3/T002_G2_lid.jpg",
+      "meanAbsoluteError": 1.0155754089355469,
+      "RMSE": 1.4206980770462974,
+      "maxChannelError": 13,
+      "bytes": 19824
+    },
+    {
+      "source": "packages/art-3/T002_G2_outer.webp",
+      "target": "packages/art-3/T002_G2_outer.jpg",
+      "meanAbsoluteError": 1.7959518432617188,
+      "RMSE": 3.234749641773599,
+      "maxChannelError": 36,
+      "bytes": 39386
+    },
+    {
+      "source": "packages/art-3/T002_G3_inner.webp",
+      "target": "packages/art-3/T002_G3_inner.jpg",
+      "meanAbsoluteError": 1.0156644185384114,
+      "RMSE": 1.4212913572925339,
+      "maxChannelError": 15,
+      "bytes": 19807
+    },
+    {
+      "source": "packages/art-3/T002_G3_lid.webp",
+      "target": "packages/art-3/T002_G3_lid.jpg",
+      "meanAbsoluteError": 1.0155754089355469,
+      "RMSE": 1.4206980770462974,
+      "maxChannelError": 13,
+      "bytes": 19824
+    },
+    {
+      "source": "packages/art-3/T002_G3_outer.webp",
+      "target": "packages/art-3/T002_G3_outer.jpg",
+      "meanAbsoluteError": 2.4966532389322915,
+      "RMSE": 4.356879209214423,
+      "maxChannelError": 42,
+      "bytes": 55509
+    },
+    {
+      "source": "packages/art-3/T002_G4_inner.webp",
+      "target": "packages/art-3/T002_G4_inner.jpg",
+      "meanAbsoluteError": 1.0156644185384114,
+      "RMSE": 1.4212913572925339,
+      "maxChannelError": 15,
+      "bytes": 19807
+    },
+    {
+      "source": "packages/art-3/T002_G4_lid.webp",
+      "target": "packages/art-3/T002_G4_lid.jpg",
+      "meanAbsoluteError": 1.0155754089355469,
+      "RMSE": 1.4206980770462974,
+      "maxChannelError": 13,
+      "bytes": 19824
+    },
+    {
+      "source": "packages/art-3/T002_G4_outer.webp",
+      "target": "packages/art-3/T002_G4_outer.jpg",
+      "meanAbsoluteError": 3.0185928344726562,
+      "RMSE": 5.080418902970005,
+      "maxChannelError": 40,
+      "bytes": 66642
+    }
+  ]
+}

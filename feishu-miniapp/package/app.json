@@ -1,0 +1,12 @@
+{
+  "pages": [
+    "pages/index/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "拾瓷工坊",
+    "navigationBarBackgroundColor": "#dddccc",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#dddccc",
+    "enablePullDownRefresh": false
+  }
+}

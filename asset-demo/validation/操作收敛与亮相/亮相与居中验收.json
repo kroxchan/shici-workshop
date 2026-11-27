@@ -1,0 +1,264 @@
+{
+  "checks": [
+    "clean: blank/middle rotate, fixed pivot, zero pan, save unchanged, concise prompt",
+    "fill: blank/middle rotate, fixed pivot, zero pan, save unchanged, concise prompt",
+    "scrape: blank/middle rotate, fixed pivot, zero pan, save unchanged, concise prompt",
+    "polish: blank/middle rotate, fixed pivot, zero pan, save unchanged, concise prompt",
+    {
+      "grade": 1,
+      "doors": [
+        {
+          "transform": "matrix3d(-0.257203, 0, 0.966357, 0, 0, 1, 0, 0, -0.966357, 0, -0.257203, 0, 0, 0, 0, 1)",
+          "name": "finish-hinge-left"
+        },
+        {
+          "transform": "matrix3d(-0.257203, 0, -0.966357, 0, 0, 1, 0, 0, 0.966357, 0, -0.257203, 0, 0, 0, 0, 1)",
+          "name": "finish-hinge-right"
+        }
+      ]
+    },
+    {
+      "grade": 2,
+      "doors": [
+        {
+          "transform": "matrix3d(-0.0676202, 0, 0.997711, 0, 0, 1, 0, 0, -0.997711, 0, -0.0676202, 0, 0, 0, 0, 1)",
+          "name": "finish-stagger-left"
+        },
+        {
+          "transform": "matrix3d(0.832681, 0, -0.553753, 0, 0, 1, 0, 0, 0.553753, 0, 0.832681, 0, 0, 0, 0, 1)",
+          "name": "finish-stagger-right"
+        }
+      ]
+    },
+    {
+      "grade": 3,
+      "doors": [
+        {
+          "transform": "matrix(1, 0, 0, 1, -174.682, 0)",
+          "name": "finish-slide-left"
+        },
+        {
+          "transform": "matrix(1, 0, 0, 1, 174.682, 0)",
+          "name": "finish-slide-right"
+        }
+      ]
+    },
+    {
+      "grade": 4,
+      "doors": [
+        {
+          "transform": "matrix3d(-0.438182, 0, 0.35346, 0, 0, 1, 0, 0, -0.627847, 0, -0.778337, 0, 0, 0, 0, 1)",
+          "name": "finish-fold-left"
+        },
+        {
+          "transform": "matrix3d(-0.304549, 0, -0.561015, 0, 0, 1, 0, 0, 0.878855, 0, -0.47709, 0, 0, 0, 0, 1)",
+          "name": "finish-fold-right"
+        }
+      ]
+    },
+    {
+      "grade": 5,
+      "doors": [
+        {
+          "transform": "matrix3d(0.970296, 0, 0.241922, 0, 0, 1, 0, 0, -0.241922, 0, 0.970296, 0, 0, 0, 0, 1)",
+          "name": "finish-ceremonial-left"
+        },
+        {
+          "transform": "matrix3d(0.970296, 0, -0.241922, 0, 0, 1, 0, 0, 0.241922, 0, 0.970296, 0, 0, 0, 0, 1)",
+          "name": "finish-ceremonial-right"
+        }
+      ]
+    },
+    "reveal/replay preserves one record and deduplicates original reveal"
+  ],
+  "grades": [
+    {
+      "grade": "1",
+      "material": "warm-paper",
+      "motif": "paper-corners",
+      "door": "hinge",
+      "gradeFont": 38,
+      "conditionFont": 14
+    },
+    {
+      "grade": "2",
+      "material": "carved-jade",
+      "motif": "jade-cloud",
+      "door": "stagger",
+      "gradeFont": 38,
+      "conditionFont": 14
+    },
+    {
+      "grade": "3",
+      "material": "blue-enamel",
+      "motif": "enamel-petals",
+      "door": "slide",
+      "gradeFont": 38,
+      "conditionFont": 14
+    },
+    {
+      "grade": "4",
+      "material": "gilt-bronze",
+      "motif": "bronze-meander",
+      "door": "fold",
+      "gradeFont": 38,
+      "conditionFont": 14
+    },
+    {
+      "grade": "5",
+      "material": "gold-inlaid-wood",
+      "motif": "legacy-clouds",
+      "door": "ceremonial",
+      "gradeFont": 38,
+      "conditionFont": 14
+    }
+  ],
+  "conditions": [
+    {
+      "name": "佳品",
+      "motif": "jade-cloud",
+      "material": "carved-jade",
+      "color": "#568f73",
+      "accent": "#e1efcf",
+      "sealInk": "#234f3a",
+      "sealBase": "#c4ddc7",
+      "sealLight": "#f0f7dc",
+      "rings": 1,
+      "beams": 0,
+      "particles": 8,
+      "doorStyle": "stagger",
+      "doorDuration": 820,
+      "doorLeftAt": 120,
+      "doorRightAt": 300,
+      "captionAt": 1120,
+      "duration": 3300,
+      "effectName": "暖纸微晕",
+      "sweeps": 0,
+      "arcs": 0,
+      "sparkles": 0,
+      "shine": 0.06,
+      "rank": 2,
+      "conditionRank": 0,
+      "condition": 78,
+      "conditionLabel": "品相 留痕",
+      "intensity": 1
+    },
+    {
+      "name": "佳品",
+      "motif": "jade-cloud",
+      "material": "carved-jade",
+      "color": "#568f73",
+      "accent": "#e1efcf",
+      "sealInk": "#234f3a",
+      "sealBase": "#c4ddc7",
+      "sealLight": "#f0f7dc",
+      "rings": 1,
+      "beams": 0,
+      "particles": 8,
+      "doorStyle": "stagger",
+      "doorDuration": 820,
+      "doorLeftAt": 120,
+      "doorRightAt": 300,
+      "captionAt": 1120,
+      "duration": 3300,
+      "effectName": "轻柔扫光",
+      "sweeps": 1,
+      "arcs": 0,
+      "sparkles": 0,
+      "shine": 0.12,
+      "rank": 2,
+      "conditionRank": 1,
+      "condition": 82,
+      "conditionLabel": "品相 一般",
+      "intensity": 1
+    },
+    {
+      "name": "佳品",
+      "motif": "jade-cloud",
+      "material": "carved-jade",
+      "color": "#568f73",
+      "accent": "#e1efcf",
+      "sealInk": "#234f3a",
+      "sealBase": "#c4ddc7",
+      "sealLight": "#f0f7dc",
+      "rings": 1,
+      "beams": 0,
+      "particles": 8,
+      "doorStyle": "stagger",
+      "doorDuration": 820,
+      "doorLeftAt": 120,
+      "doorRightAt": 300,
+      "captionAt": 1120,
+      "duration": 3300,
+      "effectName": "温润清辉",
+      "sweeps": 1,
+      "arcs": 1,
+      "sparkles": 0,
+      "shine": 0.2,
+      "rank": 2,
+      "conditionRank": 2,
+      "condition": 86,
+      "conditionLabel": "品相 良好",
+      "intensity": 1
+    },
+    {
+      "name": "佳品",
+      "motif": "jade-cloud",
+      "material": "carved-jade",
+      "color": "#568f73",
+      "accent": "#e1efcf",
+      "sealInk": "#234f3a",
+      "sealBase": "#c4ddc7",
+      "sealLight": "#f0f7dc",
+      "rings": 1,
+      "beams": 0,
+      "particles": 8,
+      "doorStyle": "stagger",
+      "doorDuration": 820,
+      "doorLeftAt": 120,
+      "doorRightAt": 300,
+      "captionAt": 1120,
+      "duration": 3300,
+      "effectName": "细润星光",
+      "sweeps": 2,
+      "arcs": 1,
+      "sparkles": 3,
+      "shine": 0.3,
+      "rank": 2,
+      "conditionRank": 3,
+      "condition": 90,
+      "conditionLabel": "品相 精良",
+      "intensity": 1
+    },
+    {
+      "name": "佳品",
+      "motif": "jade-cloud",
+      "material": "carved-jade",
+      "color": "#568f73",
+      "accent": "#e1efcf",
+      "sealInk": "#234f3a",
+      "sealBase": "#c4ddc7",
+      "sealLight": "#f0f7dc",
+      "rings": 1,
+      "beams": 0,
+      "particles": 8,
+      "doorStyle": "stagger",
+      "doorDuration": 820,
+      "doorLeftAt": 120,
+      "doorRightAt": 300,
+      "captionAt": 1120,
+      "duration": 3300,
+      "effectName": "莹润星辉",
+      "sweeps": 3,
+      "arcs": 2,
+      "sparkles": 7,
+      "shine": 0.42,
+      "rank": 2,
+      "conditionRank": 4,
+      "condition": 94,
+      "conditionLabel": "品相 上佳",
+      "intensity": 1
+    }
+  ],
+  "errors": []
+}

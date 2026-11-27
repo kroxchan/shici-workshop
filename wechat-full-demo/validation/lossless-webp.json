@@ -1,132 +1,378 @@
 {
-  "count": 21,
-  "savedBytes": 73630,
+  "count": 62,
+  "savedBytes": 4611671,
   "report": [
     {
-      "from": "packages/ui/market-gluepen-0.png",
-      "to": "packages/ui/market-gluepen-0.webp",
+      "from": "packages/art-3/cabinet-doors-bronze.png",
+      "to": "packages/art-3/cabinet-doors-bronze.webp",
       "rgbaPixelsEqual": true,
-      "savedBytes": 964
+      "savedBytes": 10284
     },
     {
-      "from": "packages/ui/market-gluepen-1.png",
-      "to": "packages/ui/market-gluepen-1.webp",
+      "from": "packages/art-3/cabinet-doors-ceramic.png",
+      "to": "packages/art-3/cabinet-doors-ceramic.webp",
       "rgbaPixelsEqual": true,
-      "savedBytes": 1074
+      "savedBytes": 13998
     },
     {
-      "from": "packages/ui/market-gluepen-2.png",
-      "to": "packages/ui/market-gluepen-2.webp",
+      "from": "packages/art-3/cabinet-doors-jade.png",
+      "to": "packages/art-3/cabinet-doors-jade.webp",
       "rgbaPixelsEqual": true,
-      "savedBytes": 1061
+      "savedBytes": 11422
     },
     {
-      "from": "packages/ui/market-polishcloth-0.png",
-      "to": "packages/ui/market-polishcloth-0.webp",
+      "from": "packages/art-3/cabinet-doors-legacy.png",
+      "to": "packages/art-3/cabinet-doors-legacy.webp",
       "rgbaPixelsEqual": true,
-      "savedBytes": 1966
+      "savedBytes": 11747
     },
     {
-      "from": "packages/ui/market-polishcloth-1.png",
-      "to": "packages/ui/market-polishcloth-1.webp",
+      "from": "packages/art-3/cabinet-doors-pottery.png",
+      "to": "packages/art-3/cabinet-doors-pottery.webp",
       "rgbaPixelsEqual": true,
-      "savedBytes": 1982
+      "savedBytes": 13072
     },
     {
-      "from": "packages/ui/market-polishcloth-2.png",
-      "to": "packages/ui/market-polishcloth-2.webp",
+      "from": "packages/art-3/cabinet-doors-shapes.png",
+      "to": "packages/art-3/cabinet-doors-shapes.webp",
       "rgbaPixelsEqual": true,
-      "savedBytes": 2143
+      "savedBytes": 10412
     },
     {
-      "from": "packages/ui/market-scraper-0.png",
-      "to": "packages/ui/market-scraper-0.webp",
+      "from": "packages/home/home-hands.png",
+      "to": "packages/home/home-hands.webp",
       "rgbaPixelsEqual": true,
-      "savedBytes": 1259
+      "savedBytes": 11358
     },
     {
-      "from": "packages/ui/market-scraper-1.png",
-      "to": "packages/ui/market-scraper-1.webp",
+      "from": "packages/ui/font-kai-bold.png",
+      "to": "packages/ui/font-kai-bold.webp",
       "rgbaPixelsEqual": true,
-      "savedBytes": 1335
+      "savedBytes": 214784
     },
     {
-      "from": "packages/ui/market-scraper-2.png",
-      "to": "packages/ui/market-scraper-2.webp",
+      "from": "packages/ui/font-kai.png",
+      "to": "packages/ui/font-kai.webp",
       "rgbaPixelsEqual": true,
-      "savedBytes": 1590
+      "savedBytes": 212491
     },
     {
-      "from": "packages/ui/market-sold-0.png",
-      "to": "packages/ui/market-sold-0.webp",
+      "from": "packages/ui/font-sans-bold.png",
+      "to": "packages/ui/font-sans-bold.webp",
       "rgbaPixelsEqual": true,
-      "savedBytes": 1311
+      "savedBytes": 214898
     },
     {
-      "from": "packages/ui/market-sold-1.png",
-      "to": "packages/ui/market-sold-1.webp",
+      "from": "packages/ui/font-sans.png",
+      "to": "packages/ui/font-sans.webp",
       "rgbaPixelsEqual": true,
-      "savedBytes": 1360
+      "savedBytes": 212464
     },
     {
-      "from": "packages/ui/market-sold-2.png",
-      "to": "packages/ui/market-sold-2.webp",
+      "from": "packages/ui/image-121-2.png",
+      "to": "packages/ui/image-121-2.webp",
       "rgbaPixelsEqual": true,
-      "savedBytes": 1604
+      "savedBytes": 19271
     },
     {
-      "from": "packages/ui/market-watergun-0.png",
-      "to": "packages/ui/market-watergun-0.webp",
+      "from": "packages/ui/image-125-10.png",
+      "to": "packages/ui/image-125-10.webp",
       "rgbaPixelsEqual": true,
-      "savedBytes": 1453
+      "savedBytes": 16422
     },
     {
-      "from": "packages/ui/market-watergun-1.png",
-      "to": "packages/ui/market-watergun-1.webp",
+      "from": "packages/ui/image-125-11.png",
+      "to": "packages/ui/image-125-11.webp",
       "rgbaPixelsEqual": true,
-      "savedBytes": 1556
+      "savedBytes": 21249
     },
     {
-      "from": "packages/ui/market-watergun-2.png",
-      "to": "packages/ui/market-watergun-2.webp",
+      "from": "packages/ui/image-125-13.png",
+      "to": "packages/ui/image-125-13.webp",
       "rgbaPixelsEqual": true,
-      "savedBytes": 1624
+      "savedBytes": 18117
     },
     {
-      "from": "packages/ui/repair-tool-gluepen.png",
-      "to": "packages/ui/repair-tool-gluepen.webp",
+      "from": "packages/ui/image-125-15.png",
+      "to": "packages/ui/image-125-15.webp",
       "rgbaPixelsEqual": true,
-      "savedBytes": 1288
+      "savedBytes": 16563
     },
     {
-      "from": "packages/ui/repair-tool-polishcloth.png",
-      "to": "packages/ui/repair-tool-polishcloth.webp",
+      "from": "packages/ui-1/market-sold-0.png",
+      "to": "packages/ui-1/market-sold-0.webp",
       "rgbaPixelsEqual": true,
-      "savedBytes": 2505
+      "savedBytes": 3421
     },
     {
-      "from": "packages/ui/repair-tool-scraper.png",
-      "to": "packages/ui/repair-tool-scraper.webp",
+      "from": "packages/ui-1/market-sold-1.png",
+      "to": "packages/ui-1/market-sold-1.webp",
       "rgbaPixelsEqual": true,
-      "savedBytes": 2554
+      "savedBytes": 3320
     },
     {
-      "from": "packages/ui/repair-tool-watergun.png",
-      "to": "packages/ui/repair-tool-watergun.webp",
+      "from": "packages/ui-1/market-sold-2.png",
+      "to": "packages/ui-1/market-sold-2.webp",
       "rgbaPixelsEqual": true,
-      "savedBytes": 1662
+      "savedBytes": 3327
     },
     {
-      "from": "packages/ui/v4-tool-inspect.png",
-      "to": "packages/ui/v4-tool-inspect.webp",
+      "from": "packages/ui-1/repair-tool-blade.png",
+      "to": "packages/ui-1/repair-tool-blade.webp",
       "rgbaPixelsEqual": true,
-      "savedBytes": 22444
+      "savedBytes": 1384
     },
     {
-      "from": "packages/ui/v4-tools.png",
-      "to": "packages/ui/v4-tools.webp",
+      "from": "packages/ui-1/repair-tool-brush.png",
+      "to": "packages/ui-1/repair-tool-brush.webp",
       "rgbaPixelsEqual": true,
-      "savedBytes": 20895
+      "savedBytes": 1220
+    },
+    {
+      "from": "packages/ui-1/repair-tool-cloth.png",
+      "to": "packages/ui-1/repair-tool-cloth.webp",
+      "rgbaPixelsEqual": true,
+      "savedBytes": 1965
+    },
+    {
+      "from": "packages/ui-1/repair-tool-glue.png",
+      "to": "packages/ui-1/repair-tool-glue.webp",
+      "rgbaPixelsEqual": true,
+      "savedBytes": 998
+    },
+    {
+      "from": "packages/ui-1/repair-tool-gluepen.png",
+      "to": "packages/ui-1/repair-tool-gluepen.webp",
+      "rgbaPixelsEqual": true,
+      "savedBytes": 1257
+    },
+    {
+      "from": "packages/ui-1/repair-tool-polishcloth.png",
+      "to": "packages/ui-1/repair-tool-polishcloth.webp",
+      "rgbaPixelsEqual": true,
+      "savedBytes": 2426
+    },
+    {
+      "from": "packages/ui-1/repair-tool-scraper.png",
+      "to": "packages/ui-1/repair-tool-scraper.webp",
+      "rgbaPixelsEqual": true,
+      "savedBytes": 2471
+    },
+    {
+      "from": "packages/ui-1/repair-tool-watergun.png",
+      "to": "packages/ui-1/repair-tool-watergun.webp",
+      "rgbaPixelsEqual": true,
+      "savedBytes": 1626
+    },
+    {
+      "from": "packages/ui-1/tool-glyph-gluepen.png",
+      "to": "packages/ui-1/tool-glyph-gluepen.webp",
+      "rgbaPixelsEqual": true,
+      "savedBytes": 2434
+    },
+    {
+      "from": "packages/ui-1/tool-glyph-polishcloth.png",
+      "to": "packages/ui-1/tool-glyph-polishcloth.webp",
+      "rgbaPixelsEqual": true,
+      "savedBytes": 4571
+    },
+    {
+      "from": "packages/ui-1/tool-glyph-scraper.png",
+      "to": "packages/ui-1/tool-glyph-scraper.webp",
+      "rgbaPixelsEqual": true,
+      "savedBytes": 3230
+    },
+    {
+      "from": "packages/ui-1/tool-glyph-watergun.png",
+      "to": "packages/ui-1/tool-glyph-watergun.webp",
+      "rgbaPixelsEqual": true,
+      "savedBytes": 2606
+    },
+    {
+      "from": "packages/ui-1/underlay-market-M1-stall-0-0.png",
+      "to": "packages/ui-1/underlay-market-M1-stall-0-0.webp",
+      "rgbaPixelsEqual": true,
+      "savedBytes": 335021
+    },
+    {
+      "from": "packages/ui-1/underlay-market-M1-stall-2-0.png",
+      "to": "packages/ui-1/underlay-market-M1-stall-2-0.webp",
+      "rgbaPixelsEqual": true,
+      "savedBytes": 334958
+    },
+    {
+      "from": "packages/ui-2/underlay-market-M2-stall-0-0.png",
+      "to": "packages/ui-2/underlay-market-M2-stall-0-0.webp",
+      "rgbaPixelsEqual": true,
+      "savedBytes": 343658
+    },
+    {
+      "from": "packages/ui-2/underlay-market-M3-stall-0-0.png",
+      "to": "packages/ui-2/underlay-market-M3-stall-0-0.webp",
+      "rgbaPixelsEqual": true,
+      "savedBytes": 295317
+    },
+    {
+      "from": "packages/ui-2/underlay-market-M3-stall-3-0.png",
+      "to": "packages/ui-2/underlay-market-M3-stall-3-0.webp",
+      "rgbaPixelsEqual": true,
+      "savedBytes": 295085
+    },
+    {
+      "from": "packages/ui-2/underlay-market-M4-stall-0-0.png",
+      "to": "packages/ui-2/underlay-market-M4-stall-0-0.webp",
+      "rgbaPixelsEqual": true,
+      "savedBytes": 348730
+    },
+    {
+      "from": "packages/ui-3/v5-achievements.png",
+      "to": "packages/ui-3/v5-achievements.webp",
+      "rgbaPixelsEqual": true,
+      "savedBytes": 44460
+    },
+    {
+      "from": "packages/ui-3/v5-auction-result.png",
+      "to": "packages/ui-3/v5-auction-result.webp",
+      "rgbaPixelsEqual": true,
+      "savedBytes": 20808
+    },
+    {
+      "from": "packages/ui-3/v5-auction.png",
+      "to": "packages/ui-3/v5-auction.webp",
+      "rgbaPixelsEqual": true,
+      "savedBytes": 21809
+    },
+    {
+      "from": "packages/ui-3/v5-collection.png",
+      "to": "packages/ui-3/v5-collection.webp",
+      "rgbaPixelsEqual": true,
+      "savedBytes": 54475
+    },
+    {
+      "from": "packages/ui-3/v5-detail.png",
+      "to": "packages/ui-3/v5-detail.webp",
+      "rgbaPixelsEqual": true,
+      "savedBytes": 184119
+    },
+    {
+      "from": "packages/ui-3/v5-directory.png",
+      "to": "packages/ui-3/v5-directory.webp",
+      "rgbaPixelsEqual": true,
+      "savedBytes": 39325
+    },
+    {
+      "from": "packages/ui-3/v5-friend-album.png",
+      "to": "packages/ui-3/v5-friend-album.webp",
+      "rgbaPixelsEqual": true,
+      "savedBytes": 24330
+    },
+    {
+      "from": "packages/ui-3/v5-friend-self.png",
+      "to": "packages/ui-3/v5-friend-self.webp",
+      "rgbaPixelsEqual": true,
+      "savedBytes": 20837
+    },
+    {
+      "from": "packages/ui-3/v5-leaderboard.png",
+      "to": "packages/ui-3/v5-leaderboard.webp",
+      "rgbaPixelsEqual": true,
+      "savedBytes": 28656
+    },
+    {
+      "from": "packages/ui-3/v5-market-entry.png",
+      "to": "packages/ui-3/v5-market-entry.webp",
+      "rgbaPixelsEqual": true,
+      "savedBytes": 19518
+    },
+    {
+      "from": "packages/ui-3/v5-market-inspect.png",
+      "to": "packages/ui-3/v5-market-inspect.webp",
+      "rgbaPixelsEqual": true,
+      "savedBytes": 50277
+    },
+    {
+      "from": "packages/ui-3/v5-market-leave.png",
+      "to": "packages/ui-3/v5-market-leave.webp",
+      "rgbaPixelsEqual": true,
+      "savedBytes": 20037
+    },
+    {
+      "from": "packages/ui-3/v5-market-receipt.png",
+      "to": "packages/ui-3/v5-market-receipt.webp",
+      "rgbaPixelsEqual": true,
+      "savedBytes": 24003
+    },
+    {
+      "from": "packages/ui-3/v5-materials-empty.png",
+      "to": "packages/ui-3/v5-materials-empty.webp",
+      "rgbaPixelsEqual": true,
+      "savedBytes": 24954
+    },
+    {
+      "from": "packages/ui-3/v5-materials-one.png",
+      "to": "packages/ui-3/v5-materials-one.webp",
+      "rgbaPixelsEqual": true,
+      "savedBytes": 44928
+    },
+    {
+      "from": "packages/ui-3/v5-reward-preview.png",
+      "to": "packages/ui-3/v5-reward-preview.webp",
+      "rgbaPixelsEqual": true,
+      "savedBytes": 75464
+    },
+    {
+      "from": "packages/ui-3/v5-settings.png",
+      "to": "packages/ui-3/v5-settings.webp",
+      "rgbaPixelsEqual": true,
+      "savedBytes": 20536
+    },
+    {
+      "from": "packages/ui-3/v5-tool-inspect.png",
+      "to": "packages/ui-3/v5-tool-inspect.webp",
+      "rgbaPixelsEqual": true,
+      "savedBytes": 22414
+    },
+    {
+      "from": "packages/ui-3/v5-tools.png",
+      "to": "packages/ui-3/v5-tools.webp",
+      "rgbaPixelsEqual": true,
+      "savedBytes": 21496
+    },
+    {
+      "from": "packages/ui-4/v5-work-assemble.png",
+      "to": "packages/ui-4/v5-work-assemble.webp",
+      "rgbaPixelsEqual": true,
+      "savedBytes": 140194
+    },
+    {
+      "from": "packages/ui-4/v5-work-clean.png",
+      "to": "packages/ui-4/v5-work-clean.webp",
+      "rgbaPixelsEqual": true,
+      "savedBytes": 139882
+    },
+    {
+      "from": "packages/ui-4/v5-work-collect.png",
+      "to": "packages/ui-4/v5-work-collect.webp",
+      "rgbaPixelsEqual": true,
+      "savedBytes": 139109
+    },
+    {
+      "from": "packages/ui-4/v5-work-fill.png",
+      "to": "packages/ui-4/v5-work-fill.webp",
+      "rgbaPixelsEqual": true,
+      "savedBytes": 140493
+    },
+    {
+      "from": "packages/ui-4/v5-work-finished.png",
+      "to": "packages/ui-4/v5-work-finished.webp",
+      "rgbaPixelsEqual": true,
+      "savedBytes": 131576
+    },
+    {
+      "from": "packages/ui-5/v5-work-polish.png",
+      "to": "packages/ui-5/v5-work-polish.webp",
+      "rgbaPixelsEqual": true,
+      "savedBytes": 140394
     }
   ]
 }

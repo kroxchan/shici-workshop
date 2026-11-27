@@ -1,6 +1,7 @@
 {
   "deviceOrientation": "portrait",
   "showStatusBar": false,
+  "openDataContext": "open-data-domain",
   "subpackages": [
     {
       "name": "art",
@@ -21,10 +22,6 @@
     {
       "name": "audio",
       "root": "packages/audio/"
-    },
-    {
-      "name": "audio-1",
-      "root": "packages/audio-1/"
     },
     {
       "name": "home",

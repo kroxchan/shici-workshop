@@ -1,0 +1,35 @@
+{
+  "savedBytes": 2791976,
+  "report": [
+    {
+      "path": "packages/ui-3/v5-work-polish.delta.png",
+      "base": "packages/ui-3/v5-work-fill.webp",
+      "saved": 604008,
+      "rgbaEqual": true
+    },
+    {
+      "path": "packages/ui-3/v5-work-clean.delta.png",
+      "base": "packages/ui-3/v5-work-fill.webp",
+      "saved": 598764,
+      "rgbaEqual": true
+    },
+    {
+      "path": "packages/ui-2/v5-work-assemble.delta.png",
+      "base": "packages/ui-3/v5-work-fill.webp",
+      "saved": 600560,
+      "rgbaEqual": true
+    },
+    {
+      "path": "packages/ui-3/v5-work-collect.delta.png",
+      "base": "packages/ui-3/v5-work-fill.webp",
+      "saved": 579423,
+      "rgbaEqual": true
+    },
+    {
+      "path": "packages/ui-3/v5-work-finished.delta.png",
+      "base": "packages/ui-3/v5-work-polish.webp",
+      "saved": 409221,
+      "rgbaEqual": true
+    }
+  ]
+}

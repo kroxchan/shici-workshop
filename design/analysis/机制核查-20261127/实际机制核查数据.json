@@ -1,0 +1,1608 @@
+{
+  "scope": "Exact code execution and analytic probabilities; no player cohort simulation",
+  "checks": [
+    {
+      "name": "source_matches_embedded_demo",
+      "pass": true
+    },
+    {
+      "name": "gift_does_not_repeat",
+      "pass": true
+    },
+    {
+      "name": "all_four_tools_can_finish_below_top_condition",
+      "pass": true,
+      "condition": 93,
+      "coverage": {
+        "clean": 0.9874141876430533,
+        "fill": 0.9218750000000022,
+        "scrape": 0.9218750000000022,
+        "polish": 0.9204805491991144
+      },
+      "step": "finished"
+    },
+    {
+      "name": "condition_does_not_affect_price",
+      "pass": true,
+      "low": {
+        "version": 1,
+        "itemId": "C001",
+        "grade": 1,
+        "appraisal": 40,
+        "step": 2,
+        "suggestedReserve": 32,
+        "budgets": [
+          44,
+          42,
+          43
+        ]
+      },
+      "high": {
+        "version": 1,
+        "itemId": "C001",
+        "grade": 1,
+        "appraisal": 40,
+        "step": 2,
+        "suggestedReserve": 32,
+        "budgets": [
+          44,
+          42,
+          43
+        ]
+      }
+    },
+    {
+      "name": "unsold_item_blocks_relief_and_paid_retry",
+      "pass": true,
+      "first": {
+        "ok": true,
+        "sold": false,
+        "price": 0,
+        "buyer": -1,
+        "bids": [],
+        "reserve": 999999,
+        "grade": 5,
+        "batchId": "stuck",
+        "fee": 0,
+        "attempt": 1,
+        "at": "2026-11-27T11:53:25.124Z"
+      },
+      "offer": {
+        "ok": true,
+        "attempts": 1,
+        "attempt": 2,
+        "fee": 520
+      },
+      "relief": {
+        "ok": true,
+        "amount": 0
+      },
+      "retry": {
+        "ok": false,
+        "message": "本次重拍需 520 文手续费，钱袋不足。"
+      }
+    },
+    {
+      "name": "purchased_bags_block_relief",
+      "pass": true,
+      "bags": 40,
+      "wallet": 0
+    },
+    {
+      "name": "entry_can_take_ticket_without_package_budget",
+      "pass": true,
+      "wallet": 0,
+      "entry": {
+        "ok": true
+      },
+      "purchase": {
+        "ok": false,
+        "message": "购买还差 55 文。"
+      }
+    },
+    {
+      "name": "repeat_ticket_visits_can_drain_wallet",
+      "pass": true,
+      "visits": 24,
+      "wallet": 0,
+      "entries": 24
+    },
+    {
+      "name": "200_record_limit_blocks_201st_and_remains_after_sale",
+      "pass": true,
+      "records": 200,
+      "next": {
+        "ok": false,
+        "message": "修复记录已满，请先备份存档。"
+      }
+    },
+    {
+      "name": "empty_inventory_relief_fills_to_60",
+      "pass": true,
+      "wallet": 60,
+      "a": {
+        "ok": true,
+        "amount": 60,
+        "marketId": "M1"
+      },
+      "b": {
+        "ok": true,
+        "amount": 0
+      }
+    },
+    {
+      "name": "gifts_unlock_all_content_without_paid_purchase",
+      "pass": true,
+      "wallet": 46124,
+      "paidPurchases": 0,
+      "repairs": 40,
+      "rewards": {
+        "ok": true,
+        "amount": 6250,
+        "coins": 6250,
+        "count": 14,
+        "ids": [
+          "ACH001",
+          "ACH002",
+          "ACH003",
+          "ACH004",
+          "ACH005",
+          "ACH006",
+          "ACH007",
+          "ACH008",
+          "ACH009",
+          "ACH010",
+          "SET001",
+          "SET002",
+          "SET003",
+          "SET004"
+        ],
+        "themes": [
+          "ACH009",
+          "ACH010",
+          "SET001",
+          "SET002",
+          "SET003",
+          "SET004"
+        ]
+      },
+      "repeatRewards": {
+        "ok": true,
+        "amount": 0,
+        "coins": 0,
+        "count": 0,
+        "ids": [],
+        "themes": []
+      },
+      "allMarkets": true
+    }
+  ],
+  "markets": [
+    {
+      "id": "M1",
+      "name": "巷口旧物摊",
+      "ticket": 5,
+      "package": 55,
+      "total": 60,
+      "threshold": 0,
+      "configuredOdds": [
+        70,
+        25,
+        5,
+        0,
+        0
+      ],
+      "categories": [
+        {
+          "category": "CERAMIC",
+          "odds": [
+            70,
+            25,
+            5,
+            0,
+            0
+          ],
+          "netExpectationBounds": [
+            33.358279161373744,
+            45.17132817169312
+          ],
+          "lossProbabilityBounds": [
+            0.6981340787761497,
+            0.7000000000000016
+          ],
+          "grades": [
+            {
+              "grade": 1,
+              "items": [
+                {
+                  "id": "C006",
+                  "name": "建窑茶碗",
+                  "mean": 45.7686716619957,
+                  "min": 34,
+                  "max": 58,
+                  "lossProbability": 0.9999999999999968
+                },
+                {
+                  "id": "C001",
+                  "name": "花卉青花盘",
+                  "mean": 43.19370456706733,
+                  "min": 32,
+                  "max": 54,
+                  "lossProbability": 0.9999999999999996
+                },
+                {
+                  "id": "C002",
+                  "name": "莲纹青花碗",
+                  "mean": 44.90920805643043,
+                  "min": 33,
+                  "max": 57,
+                  "lossProbability": 1.0000000000000024
+                },
+                {
+                  "id": "C003",
+                  "name": "缠莲梅瓶",
+                  "mean": 48.318879042744484,
+                  "min": 36,
+                  "max": 60,
+                  "lossProbability": 0.9973343982516426
+                }
+              ]
+            },
+            {
+              "grade": 2,
+              "items": [
+                {
+                  "id": "C006",
+                  "name": "建窑茶碗",
+                  "mean": 158.93789560685573,
+                  "min": 118,
+                  "max": 203,
+                  "lossProbability": 0
+                },
+                {
+                  "id": "C007",
+                  "name": "龙泉青釉三足炉",
+                  "mean": 169.4446516169907,
+                  "min": 126,
+                  "max": 218,
+                  "lossProbability": 0
+                },
+                {
+                  "id": "C001",
+                  "name": "花卉青花盘",
+                  "mean": 149.92643611729252,
+                  "min": 113,
+                  "max": 188,
+                  "lossProbability": 0
+                },
+                {
+                  "id": "C002",
+                  "name": "莲纹青花碗",
+                  "mean": 155.9275710530198,
+                  "min": 117,
+                  "max": 200,
+                  "lossProbability": 0
+                },
+                {
+                  "id": "C003",
+                  "name": "缠莲梅瓶",
+                  "mean": 167.94652277347421,
+                  "min": 125,
+                  "max": 210,
+                  "lossProbability": 0
+                },
+                {
+                  "id": "C005",
+                  "name": "莲纹盖罐",
+                  "mean": 164.93966192150341,
+                  "min": 123,
+                  "max": 207,
+                  "lossProbability": 0
+                }
+              ]
+            },
+            {
+              "grade": 3,
+              "items": [
+                {
+                  "id": "C006",
+                  "name": "建窑茶碗",
+                  "mean": 543.6998523576564,
+                  "min": 406,
+                  "max": 695,
+                  "lossProbability": 0
+                },
+                {
+                  "id": "C007",
+                  "name": "龙泉青釉三足炉",
+                  "mean": 579.7389987504863,
+                  "min": 432,
+                  "max": 724,
+                  "lossProbability": 0
+                },
+                {
+                  "id": "C001",
+                  "name": "花卉青花盘",
+                  "mean": 512.8215387020696,
+                  "min": 385,
+                  "max": 647,
+                  "lossProbability": 0
+                },
+                {
+                  "id": "C002",
+                  "name": "莲纹青花碗",
+                  "mean": 533.4047839390962,
+                  "min": 399,
+                  "max": 687,
+                  "lossProbability": 0
+                },
+                {
+                  "id": "C003",
+                  "name": "缠莲梅瓶",
+                  "mean": 574.5917683755741,
+                  "min": 428,
+                  "max": 720,
+                  "lossProbability": 0
+                },
+                {
+                  "id": "C005",
+                  "name": "莲纹盖罐",
+                  "mean": 564.2920384748311,
+                  "min": 421,
+                  "max": 712,
+                  "lossProbability": 0
+                }
+              ]
+            }
+          ],
+          "slotShare": 0.6666666666666666
+        },
+        {
+          "category": "POTTERY",
+          "odds": [
+            0,
+            83.33333333333334,
+            16.666666666666664,
+            0,
+            0
+          ],
+          "netExpectationBounds": [
+            148.31708999341072,
+            173.39635982996595
+          ],
+          "lossProbabilityBounds": [
+            0,
+            0
+          ],
+          "grades": [
+            {
+              "grade": 2,
+              "items": [
+                {
+                  "id": "T001",
+                  "name": "舞蹈纹陶盆",
+                  "mean": 148.43869406386722,
+                  "min": 113,
+                  "max": 188,
+                  "lossProbability": 0
+                },
+                {
+                  "id": "T002",
+                  "name": "旋涡纹陶罐",
+                  "mean": 166.29324953386876,
+                  "min": 125,
+                  "max": 210,
+                  "lossProbability": 0
+                }
+              ]
+            },
+            {
+              "grade": 3,
+              "items": [
+                {
+                  "id": "T001",
+                  "name": "舞蹈纹陶盆",
+                  "mean": 507.7090696411283,
+                  "min": 385,
+                  "max": 647,
+                  "lossProbability": 0
+                },
+                {
+                  "id": "T002",
+                  "name": "旋涡纹陶罐",
+                  "mean": 568.9119113104517,
+                  "min": 428,
+                  "max": 720,
+                  "lossProbability": 0
+                }
+              ]
+            }
+          ],
+          "slotShare": 0.3333333333333333
+        }
+      ],
+      "equalCategoryOdds": [
+        46.666666666666664,
+        44.44444444444444,
+        8.88888888888889,
+        0,
+        0
+      ],
+      "equalSlotNetBounds": [
+        71.67788277205273,
+        87.9130053911174
+      ],
+      "equalSlotLossBounds": [
+        0.46542271918409983,
+        0.46666666666666773
+      ]
+    },
+    {
+      "id": "M2",
+      "name": "古玩街",
+      "ticket": 15,
+      "package": 150,
+      "total": 165,
+      "threshold": 300,
+      "configuredOdds": [
+        35,
+        45,
+        18,
+        2,
+        0
+      ],
+      "categories": [
+        {
+          "category": "CERAMIC",
+          "odds": [
+            35,
+            45,
+            18,
+            2,
+            0
+          ],
+          "netExpectationBounds": [
+            47.48867622473057,
+            76.98038727197809
+          ],
+          "lossProbabilityBounds": [
+            0.48562442157601016,
+            0.7231686267147195
+          ],
+          "grades": [
+            {
+              "grade": 1,
+              "items": [
+                {
+                  "id": "C006",
+                  "name": "建窑茶碗",
+                  "mean": 45.7686716619957,
+                  "min": 34,
+                  "max": 58,
+                  "lossProbability": 0.9999999999999968
+                },
+                {
+                  "id": "C001",
+                  "name": "花卉青花盘",
+                  "mean": 43.19370456706733,
+                  "min": 32,
+                  "max": 54,
+                  "lossProbability": 0.9999999999999996
+                },
+                {
+                  "id": "C002",
+                  "name": "莲纹青花碗",
+                  "mean": 44.90920805643043,
+                  "min": 33,
+                  "max": 57,
+                  "lossProbability": 1.0000000000000024
+                },
+                {
+                  "id": "C003",
+                  "name": "缠莲梅瓶",
+                  "mean": 48.318879042744484,
+                  "min": 36,
+                  "max": 60,
+                  "lossProbability": 0.9999999999999977
+                }
+              ]
+            },
+            {
+              "grade": 2,
+              "items": [
+                {
+                  "id": "C006",
+                  "name": "建窑茶碗",
+                  "mean": 158.93789560685573,
+                  "min": 118,
+                  "max": 203,
+                  "lossProbability": 0.6357560332713049
+                },
+                {
+                  "id": "C007",
+                  "name": "龙泉青釉三足炉",
+                  "mean": 169.4446516169907,
+                  "min": 126,
+                  "max": 218,
+                  "lossProbability": 0.3969670699514029
+                },
+                {
+                  "id": "C001",
+                  "name": "花卉青花盘",
+                  "mean": 149.92643611729252,
+                  "min": 113,
+                  "max": 188,
+                  "lossProbability": 0.8292636149215971
+                },
+                {
+                  "id": "C002",
+                  "name": "莲纹青花碗",
+                  "mean": 155.9275710530198,
+                  "min": 117,
+                  "max": 200,
+                  "lossProbability": 0.7057553780107042
+                },
+                {
+                  "id": "C003",
+                  "name": "缠莲梅瓶",
+                  "mean": 167.94652277347421,
+                  "min": 125,
+                  "max": 210,
+                  "lossProbability": 0.4263712223490045
+                },
+                {
+                  "id": "C004",
+                  "name": "青花天球瓶",
+                  "mean": 173.95369685436341,
+                  "min": 129,
+                  "max": 222,
+                  "lossProbability": 0.30138760350224725
+                },
+                {
+                  "id": "C005",
+                  "name": "莲纹盖罐",
+                  "mean": 164.93966192150341,
+                  "min": 123,
+                  "max": 207,
+                  "lossProbability": 0.4903509456830447
+                }
+              ]
+            },
+            {
+              "grade": 3,
+              "items": [
+                {
+                  "id": "C006",
+                  "name": "建窑茶碗",
+                  "mean": 543.6998523576564,
+                  "min": 406,
+                  "max": 695,
+                  "lossProbability": 0
+                },
+                {
+                  "id": "C007",
+                  "name": "龙泉青釉三足炉",
+                  "mean": 579.7389987504863,
+                  "min": 432,
+                  "max": 724,
+                  "lossProbability": 0
+                },
+                {
+                  "id": "C001",
+                  "name": "花卉青花盘",
+                  "mean": 512.8215387020696,
+                  "min": 385,
+                  "max": 647,
+                  "lossProbability": 0
+                },
+                {
+                  "id": "C002",
+                  "name": "莲纹青花碗",
+                  "mean": 533.4047839390962,
+                  "min": 399,
+                  "max": 687,
+                  "lossProbability": 0
+                },
+                {
+                  "id": "C003",
+                  "name": "缠莲梅瓶",
+                  "mean": 574.5917683755741,
+                  "min": 428,
+                  "max": 720,
+                  "lossProbability": 0
+                },
+                {
+                  "id": "C004",
+                  "name": "青花天球瓶",
+                  "mean": 595.1881322120531,
+                  "min": 442,
+                  "max": 760,
+                  "lossProbability": 0
+                },
+                {
+                  "id": "C005",
+                  "name": "莲纹盖罐",
+                  "mean": 564.2920384748311,
+                  "min": 421,
+                  "max": 712,
+                  "lossProbability": 0
+                }
+              ]
+            },
+            {
+              "grade": 4,
+              "items": [
+                {
+                  "id": "C004",
+                  "name": "青花天球瓶",
+                  "mean": 1982.7876112192216,
+                  "min": 1476,
+                  "max": 2534,
+                  "lossProbability": 0
+                },
+                {
+                  "id": "C005",
+                  "name": "莲纹盖罐",
+                  "mean": 1879.8053203551426,
+                  "min": 1403,
+                  "max": 2373,
+                  "lossProbability": 0
+                }
+              ]
+            }
+          ],
+          "slotShare": 0.6666666666666666
+        },
+        {
+          "category": "POTTERY",
+          "odds": [
+            0,
+            69.23076923076923,
+            27.692307692307693,
+            3.076923076923077,
+            0
+          ],
+          "netExpectationBounds": [
+            130.39824525620332,
+            165.98464493254755
+          ],
+          "lossProbabilityBounds": [
+            0.31866094305584675,
+            0.5926372706462665
+          ],
+          "grades": [
+            {
+              "grade": 2,
+              "items": [
+                {
+                  "id": "T001",
+                  "name": "舞蹈纹陶盆",
+                  "mean": 148.43869406386722,
+                  "min": 113,
+                  "max": 188,
+                  "lossProbability": 0.8560316131557183
+                },
+                {
+                  "id": "T002",
+                  "name": "旋涡纹陶罐",
+                  "mean": 166.29324953386876,
+                  "min": 125,
+                  "max": 210,
+                  "lossProbability": 0.46028802885844533
+                }
+              ]
+            },
+            {
+              "grade": 3,
+              "items": [
+                {
+                  "id": "T001",
+                  "name": "舞蹈纹陶盆",
+                  "mean": 507.7090696411283,
+                  "min": 385,
+                  "max": 647,
+                  "lossProbability": 0
+                },
+                {
+                  "id": "T002",
+                  "name": "旋涡纹陶罐",
+                  "mean": 568.9119113104517,
+                  "min": 428,
+                  "max": 720,
+                  "lossProbability": 0
+                }
+              ]
+            },
+            {
+              "grade": 4,
+              "items": [
+                {
+                  "id": "T001",
+                  "name": "舞蹈纹陶盆",
+                  "mean": 1691.19072761944,
+                  "min": 1283,
+                  "max": 2157,
+                  "lossProbability": 0
+                },
+                {
+                  "id": "T002",
+                  "name": "旋涡纹陶罐",
+                  "mean": 1895.1956440016831,
+                  "min": 1427,
+                  "max": 2400,
+                  "lossProbability": 0
+                }
+              ]
+            }
+          ],
+          "slotShare": 0.3333333333333333
+        }
+      ],
+      "equalCategoryOdds": [
+        23.333333333333332,
+        53.07692307692308,
+        21.230769230769234,
+        2.3589743589743586,
+        0
+      ],
+      "equalSlotNetBounds": [
+        75.12519923522149,
+        106.64847315883458
+      ],
+      "equalSlotLossBounds": [
+        0.42996992873595563,
+        0.6796581746919017
+      ]
+    },
+    {
+      "id": "M3",
+      "name": "河畔雅集",
+      "ticket": 40,
+      "package": 500,
+      "total": 540,
+      "threshold": 1500,
+      "configuredOdds": [
+        10,
+        30,
+        45,
+        14,
+        1
+      ],
+      "categories": [
+        {
+          "category": "CERAMIC",
+          "odds": [
+            10.1010101010101,
+            30.303030303030305,
+            45.45454545454545,
+            14.14141414141414,
+            0
+          ],
+          "netExpectationBounds": [
+            8.727008643985641,
+            68.52820406737214
+          ],
+          "lossProbabilityBounds": [
+            0.4844333915466944,
+            0.717588585490625
+          ],
+          "grades": [
+            {
+              "grade": 1,
+              "items": [
+                {
+                  "id": "C006",
+                  "name": "建窑茶碗",
+                  "mean": 45.7686716619957,
+                  "min": 34,
+                  "max": 58,
+                  "lossProbability": 0.9999999999999968
+                },
+                {
+                  "id": "C001",
+                  "name": "花卉青花盘",
+                  "mean": 43.19370456706733,
+                  "min": 32,
+                  "max": 54,
+                  "lossProbability": 0.9999999999999996
+                },
+                {
+                  "id": "C002",
+                  "name": "莲纹青花碗",
+                  "mean": 44.90920805643043,
+                  "min": 33,
+                  "max": 57,
+                  "lossProbability": 1.0000000000000024
+                },
+                {
+                  "id": "C003",
+                  "name": "缠莲梅瓶",
+                  "mean": 48.318879042744484,
+                  "min": 36,
+                  "max": 60,
+                  "lossProbability": 0.9999999999999977
+                }
+              ]
+            },
+            {
+              "grade": 2,
+              "items": [
+                {
+                  "id": "C006",
+                  "name": "建窑茶碗",
+                  "mean": 158.93789560685573,
+                  "min": 118,
+                  "max": 203,
+                  "lossProbability": 1.0000000000000002
+                },
+                {
+                  "id": "C007",
+                  "name": "龙泉青釉三足炉",
+                  "mean": 169.4446516169907,
+                  "min": 126,
+                  "max": 218,
+                  "lossProbability": 1.0000000000000016
+                },
+                {
+                  "id": "C001",
+                  "name": "花卉青花盘",
+                  "mean": 149.92643611729252,
+                  "min": 113,
+                  "max": 188,
+                  "lossProbability": 1.0000000000000018
+                },
+                {
+                  "id": "C002",
+                  "name": "莲纹青花碗",
+                  "mean": 155.9275710530198,
+                  "min": 117,
+                  "max": 200,
+                  "lossProbability": 0.9999999999999996
+                },
+                {
+                  "id": "C003",
+                  "name": "缠莲梅瓶",
+                  "mean": 167.94652277347421,
+                  "min": 125,
+                  "max": 210,
+                  "lossProbability": 1.0000000000000002
+                },
+                {
+                  "id": "C004",
+                  "name": "青花天球瓶",
+                  "mean": 173.95369685436341,
+                  "min": 129,
+                  "max": 222,
+                  "lossProbability": 0.9999999999999997
+                },
+                {
+                  "id": "C005",
+                  "name": "莲纹盖罐",
+                  "mean": 164.93966192150341,
+                  "min": 123,
+                  "max": 207,
+                  "lossProbability": 1.000000000000001
+                }
+              ]
+            },
+            {
+              "grade": 3,
+              "items": [
+                {
+                  "id": "C006",
+                  "name": "建窑茶碗",
+                  "mean": 543.6998523576564,
+                  "min": 406,
+                  "max": 695,
+                  "lossProbability": 0.4751791842290765
+                },
+                {
+                  "id": "C007",
+                  "name": "龙泉青釉三足炉",
+                  "mean": 579.7389987504863,
+                  "min": 432,
+                  "max": 724,
+                  "lossProbability": 0.25756531646761704
+                },
+                {
+                  "id": "C001",
+                  "name": "花卉青花盘",
+                  "mean": 512.8215387020696,
+                  "min": 385,
+                  "max": 647,
+                  "lossProbability": 0.6898059991904844
+                },
+                {
+                  "id": "C002",
+                  "name": "莲纹青花碗",
+                  "mean": 533.4047839390962,
+                  "min": 399,
+                  "max": 687,
+                  "lossProbability": 0.5463410599007381
+                },
+                {
+                  "id": "C003",
+                  "name": "缠莲梅瓶",
+                  "mean": 574.5917683755741,
+                  "min": 428,
+                  "max": 720,
+                  "lossProbability": 0.2838927695665172
+                },
+                {
+                  "id": "C004",
+                  "name": "青花天球瓶",
+                  "mean": 595.1881322120531,
+                  "min": 442,
+                  "max": 760,
+                  "lossProbability": 0.17686457251383975
+                },
+                {
+                  "id": "C005",
+                  "name": "莲纹盖罐",
+                  "mean": 564.2920384748311,
+                  "min": 421,
+                  "max": 712,
+                  "lossProbability": 0.33902357587262594
+                }
+              ]
+            },
+            {
+              "grade": 4,
+              "items": [
+                {
+                  "id": "C004",
+                  "name": "青花天球瓶",
+                  "mean": 1982.7876112192216,
+                  "min": 1476,
+                  "max": 2534,
+                  "lossProbability": 0
+                },
+                {
+                  "id": "C005",
+                  "name": "莲纹盖罐",
+                  "mean": 1879.8053203551426,
+                  "min": 1403,
+                  "max": 2373,
+                  "lossProbability": 0
+                }
+              ]
+            }
+          ],
+          "slotShare": 0.3333333333333333
+        },
+        {
+          "category": "JADE",
+          "odds": [
+            0,
+            33.33333333333333,
+            50,
+            15.555555555555555,
+            1.1111111111111112
+          ],
+          "netExpectationBounds": [
+            162.36773421447128,
+            204.32280165531643
+          ],
+          "lossProbabilityBounds": [
+            0.40278241703068374,
+            0.5028451212696466
+          ],
+          "grades": [
+            {
+              "grade": 2,
+              "items": [
+                {
+                  "id": "J001",
+                  "name": "分节玉琮",
+                  "mean": 164.93966192150341,
+                  "min": 123,
+                  "max": 207,
+                  "lossProbability": 1.000000000000001
+                }
+              ]
+            },
+            {
+              "grade": 3,
+              "items": [
+                {
+                  "id": "J001",
+                  "name": "分节玉琮",
+                  "mean": 564.2920384748311,
+                  "min": 421,
+                  "max": 712,
+                  "lossProbability": 0.33902357587262594
+                },
+                {
+                  "id": "J002",
+                  "name": "C形玉龙",
+                  "mean": 605.4843076895427,
+                  "min": 450,
+                  "max": 768,
+                  "lossProbability": 0.13889816739470007
+                }
+              ]
+            },
+            {
+              "grade": 4,
+              "items": [
+                {
+                  "id": "J001",
+                  "name": "分节玉琮",
+                  "mean": 1879.8053203551426,
+                  "min": 1403,
+                  "max": 2373,
+                  "lossProbability": 0
+                },
+                {
+                  "id": "J002",
+                  "name": "C形玉龙",
+                  "mean": 2017.1127457132884,
+                  "min": 1500,
+                  "max": 2561,
+                  "lossProbability": 0
+                }
+              ]
+            },
+            {
+              "grade": 5,
+              "items": [
+                {
+                  "id": "J002",
+                  "name": "C形玉龙",
+                  "mean": 6554.490005317915,
+                  "min": 4874,
+                  "max": 8323,
+                  "lossProbability": 0
+                }
+              ]
+            }
+          ],
+          "slotShare": 0.3333333333333333
+        },
+        {
+          "category": "BRONZE",
+          "odds": [
+            0,
+            33.70786516853933,
+            50.56179775280899,
+            15.730337078651685,
+            0
+          ],
+          "netExpectationBounds": [
+            67.57202577635678,
+            119.85080712575063
+          ],
+          "lossProbabilityBounds": [
+            0.45439619338077875,
+            0.5950916349213096
+          ],
+          "grades": [
+            {
+              "grade": 2,
+              "items": [
+                {
+                  "id": "B001",
+                  "name": "博局纹铜镜",
+                  "mean": 157.43197111177244,
+                  "min": 117,
+                  "max": 202,
+                  "lossProbability": 0.9999999999999996
+                },
+                {
+                  "id": "B002",
+                  "name": "兽面纹爵",
+                  "mean": 170.94588042829935,
+                  "min": 127,
+                  "max": 219,
+                  "lossProbability": 1.0000000000000016
+                }
+              ]
+            },
+            {
+              "grade": 3,
+              "items": [
+                {
+                  "id": "B001",
+                  "name": "博局纹铜镜",
+                  "mean": 538.5522663846662,
+                  "min": 403,
+                  "max": 691,
+                  "lossProbability": 0.5102923446221446
+                },
+                {
+                  "id": "B002",
+                  "name": "兽面纹爵",
+                  "mean": 584.8882878645986,
+                  "min": 435,
+                  "max": 752,
+                  "lossProbability": 0.2320280269086516
+                }
+              ]
+            },
+            {
+              "grade": 4,
+              "items": [
+                {
+                  "id": "B001",
+                  "name": "博局纹铜镜",
+                  "mean": 1794.0070838166148,
+                  "min": 1343,
+                  "max": 2305,
+                  "lossProbability": 0
+                },
+                {
+                  "id": "B002",
+                  "name": "兽面纹爵",
+                  "mean": 1948.455176245421,
+                  "min": 1452,
+                  "max": 2506,
+                  "lossProbability": 0
+                }
+              ]
+            }
+          ],
+          "slotShare": 0.3333333333333333
+        }
+      ],
+      "equalCategoryOdds": [
+        3.3670033670033668,
+        32.44807626830099,
+        48.67211440245148,
+        15.142435591873792,
+        0.3703703703703704
+      ],
+      "equalSlotNetBounds": [
+        79.5555895449379,
+        130.90060428281305
+      ],
+      "equalSlotLossBounds": [
+        0.4472040006527189,
+        0.6051751138938604
+      ]
+    },
+    {
+      "id": "M4",
+      "name": "名家珍藏会",
+      "ticket": 100,
+      "package": 1200,
+      "total": 1300,
+      "threshold": 6000,
+      "configuredOdds": [
+        0,
+        10,
+        35,
+        45,
+        10
+      ],
+      "categories": [
+        {
+          "category": "BRONZE",
+          "odds": [
+            0,
+            10,
+            35,
+            45,
+            10
+          ],
+          "netExpectationBounds": [
+            389.28364792639877,
+            538.1195940842626
+          ],
+          "lossProbabilityBounds": [
+            0.4500000000000001,
+            0.45000000000000046
+          ],
+          "grades": [
+            {
+              "grade": 2,
+              "items": [
+                {
+                  "id": "B001",
+                  "name": "博局纹铜镜",
+                  "mean": 157.43197111177244,
+                  "min": 117,
+                  "max": 202,
+                  "lossProbability": 0.9999999999999996
+                },
+                {
+                  "id": "B002",
+                  "name": "兽面纹爵",
+                  "mean": 170.94588042829935,
+                  "min": 127,
+                  "max": 219,
+                  "lossProbability": 1.0000000000000016
+                }
+              ]
+            },
+            {
+              "grade": 3,
+              "items": [
+                {
+                  "id": "B001",
+                  "name": "博局纹铜镜",
+                  "mean": 538.5522663846662,
+                  "min": 403,
+                  "max": 691,
+                  "lossProbability": 1.0000000000000004
+                },
+                {
+                  "id": "B002",
+                  "name": "兽面纹爵",
+                  "mean": 584.8882878645986,
+                  "min": 435,
+                  "max": 752,
+                  "lossProbability": 1.0000000000000009
+                }
+              ]
+            },
+            {
+              "grade": 4,
+              "items": [
+                {
+                  "id": "B001",
+                  "name": "博局纹铜镜",
+                  "mean": 1794.0070838166148,
+                  "min": 1343,
+                  "max": 2305,
+                  "lossProbability": 0
+                },
+                {
+                  "id": "B002",
+                  "name": "兽面纹爵",
+                  "mean": 1948.455176245421,
+                  "min": 1452,
+                  "max": 2506,
+                  "lossProbability": 0
+                },
+                {
+                  "id": "B003",
+                  "name": "四羊方尊",
+                  "mean": 2085.7114120571373,
+                  "min": 1548,
+                  "max": 2615,
+                  "lossProbability": 0
+                }
+              ]
+            },
+            {
+              "grade": 5,
+              "items": [
+                {
+                  "id": "B003",
+                  "name": "四羊方尊",
+                  "mean": 6777.439698631116,
+                  "min": 5030,
+                  "max": 8500,
+                  "lossProbability": 0
+                }
+              ]
+            }
+          ],
+          "slotShare": 0.3333333333333333
+        },
+        {
+          "category": "JADE",
+          "odds": [
+            0,
+            10,
+            35,
+            45,
+            10
+          ],
+          "netExpectationBounds": [
+            415.3575743499471,
+            491.56320998626165
+          ],
+          "lossProbabilityBounds": [
+            0.4500000000000003,
+            0.4500000000000003
+          ],
+          "grades": [
+            {
+              "grade": 2,
+              "items": [
+                {
+                  "id": "J001",
+                  "name": "分节玉琮",
+                  "mean": 164.93966192150341,
+                  "min": 123,
+                  "max": 207,
+                  "lossProbability": 1.000000000000001
+                }
+              ]
+            },
+            {
+              "grade": 3,
+              "items": [
+                {
+                  "id": "J001",
+                  "name": "分节玉琮",
+                  "mean": 564.2920384748311,
+                  "min": 421,
+                  "max": 712,
+                  "lossProbability": 1.0000000000000004
+                },
+                {
+                  "id": "J002",
+                  "name": "C形玉龙",
+                  "mean": 605.4843076895427,
+                  "min": 450,
+                  "max": 768,
+                  "lossProbability": 1.0000000000000004
+                }
+              ]
+            },
+            {
+              "grade": 4,
+              "items": [
+                {
+                  "id": "J001",
+                  "name": "分节玉琮",
+                  "mean": 1879.8053203551426,
+                  "min": 1403,
+                  "max": 2373,
+                  "lossProbability": 0
+                },
+                {
+                  "id": "J002",
+                  "name": "C形玉龙",
+                  "mean": 2017.1127457132884,
+                  "min": 1500,
+                  "max": 2561,
+                  "lossProbability": 0
+                }
+              ]
+            },
+            {
+              "grade": 5,
+              "items": [
+                {
+                  "id": "J002",
+                  "name": "C形玉龙",
+                  "mean": 6554.490005317915,
+                  "min": 4874,
+                  "max": 8323,
+                  "lossProbability": 0
+                }
+              ]
+            }
+          ],
+          "slotShare": 0.3333333333333333
+        },
+        {
+          "category": "CERAMIC",
+          "odds": [
+            0,
+            11.11111111111111,
+            38.88888888888889,
+            50,
+            0
+          ],
+          "netExpectationBounds": [
+            -144.00824853636914,
+            -57.81595443521701
+          ],
+          "lossProbabilityBounds": [
+            0.4999999999999993,
+            0.5000000000000007
+          ],
+          "grades": [
+            {
+              "grade": 2,
+              "items": [
+                {
+                  "id": "C006",
+                  "name": "建窑茶碗",
+                  "mean": 158.93789560685573,
+                  "min": 118,
+                  "max": 203,
+                  "lossProbability": 1.0000000000000002
+                },
+                {
+                  "id": "C007",
+                  "name": "龙泉青釉三足炉",
+                  "mean": 169.4446516169907,
+                  "min": 126,
+                  "max": 218,
+                  "lossProbability": 1.0000000000000016
+                },
+                {
+                  "id": "C001",
+                  "name": "花卉青花盘",
+                  "mean": 149.92643611729252,
+                  "min": 113,
+                  "max": 188,
+                  "lossProbability": 1.0000000000000018
+                },
+                {
+                  "id": "C002",
+                  "name": "莲纹青花碗",
+                  "mean": 155.9275710530198,
+                  "min": 117,
+                  "max": 200,
+                  "lossProbability": 0.9999999999999996
+                },
+                {
+                  "id": "C003",
+                  "name": "缠莲梅瓶",
+                  "mean": 167.94652277347421,
+                  "min": 125,
+                  "max": 210,
+                  "lossProbability": 1.0000000000000002
+                },
+                {
+                  "id": "C004",
+                  "name": "青花天球瓶",
+                  "mean": 173.95369685436341,
+                  "min": 129,
+                  "max": 222,
+                  "lossProbability": 0.9999999999999997
+                },
+                {
+                  "id": "C005",
+                  "name": "莲纹盖罐",
+                  "mean": 164.93966192150341,
+                  "min": 123,
+                  "max": 207,
+                  "lossProbability": 1.000000000000001
+                }
+              ]
+            },
+            {
+              "grade": 3,
+              "items": [
+                {
+                  "id": "C006",
+                  "name": "建窑茶碗",
+                  "mean": 543.6998523576564,
+                  "min": 406,
+                  "max": 695,
+                  "lossProbability": 1.0000000000000002
+                },
+                {
+                  "id": "C007",
+                  "name": "龙泉青釉三足炉",
+                  "mean": 579.7389987504863,
+                  "min": 432,
+                  "max": 724,
+                  "lossProbability": 0.9999999999999998
+                },
+                {
+                  "id": "C001",
+                  "name": "花卉青花盘",
+                  "mean": 512.8215387020696,
+                  "min": 385,
+                  "max": 647,
+                  "lossProbability": 0.9999999999999998
+                },
+                {
+                  "id": "C002",
+                  "name": "莲纹青花碗",
+                  "mean": 533.4047839390962,
+                  "min": 399,
+                  "max": 687,
+                  "lossProbability": 1.0000000000000013
+                },
+                {
+                  "id": "C003",
+                  "name": "缠莲梅瓶",
+                  "mean": 574.5917683755741,
+                  "min": 428,
+                  "max": 720,
+                  "lossProbability": 0.9999999999999982
+                },
+                {
+                  "id": "C004",
+                  "name": "青花天球瓶",
+                  "mean": 595.1881322120531,
+                  "min": 442,
+                  "max": 760,
+                  "lossProbability": 1.000000000000001
+                },
+                {
+                  "id": "C005",
+                  "name": "莲纹盖罐",
+                  "mean": 564.2920384748311,
+                  "min": 421,
+                  "max": 712,
+                  "lossProbability": 1.0000000000000004
+                }
+              ]
+            },
+            {
+              "grade": 4,
+              "items": [
+                {
+                  "id": "C004",
+                  "name": "青花天球瓶",
+                  "mean": 1982.7876112192216,
+                  "min": 1476,
+                  "max": 2534,
+                  "lossProbability": 0
+                },
+                {
+                  "id": "C005",
+                  "name": "莲纹盖罐",
+                  "mean": 1879.8053203551426,
+                  "min": 1403,
+                  "max": 2373,
+                  "lossProbability": 0
+                }
+              ]
+            }
+          ],
+          "slotShare": 0.3333333333333333
+        }
+      ],
+      "equalCategoryOdds": [
+        0,
+        10.37037037037037,
+        36.29629629629629,
+        46.666666666666664,
+        6.666666666666667
+      ],
+      "equalSlotNetBounds": [
+        220.21099124665886,
+        323.95561654510243
+      ],
+      "equalSlotLossBounds": [
+        0.4666666666666665,
+        0.4666666666666671
+      ]
+    }
+  ],
+  "initialWallet": 120,
+  "inspectionGrant": {
+    "ok": true,
+    "count": 40
+  },
+  "giftGrades": [
+    4,
+    12,
+    13,
+    9,
+    2
+  ],
+  "toolGift": {
+    "watergun": 1,
+    "gluepen": 1,
+    "scraper": 1,
+    "polishcloth": 1
+  },
+  "gradeValues": [
+    40,
+    140,
+    480,
+    1600,
+    5200
+  ],
+  "achievementCash": {
+    "ok": true,
+    "amount": 0,
+    "coins": 0,
+    "count": 0,
+    "ids": [],
+    "themes": []
+  },
+  "firstG5Wait": [
+    {
+      "market": "M3",
+      "p": 0.003703703703703704,
+      "meanPaidBags": 270,
+      "medianPaidBags": 187,
+      "pNoG5After30": 0.8946547566414204,
+      "pNoG5After100": 0.6900039618100914
+    },
+    {
+      "market": "M4",
+      "p": 0.06666666666666667,
+      "meanPaidBags": 15,
+      "medianPaidBags": 11,
+      "pNoG5After30": 0.12621277010048565,
+      "pNoG5After100": 0.001008504086324079
+    }
+  ],
+  "defaultReserveGuaranteedSale": "All legal rounded appraisal/budget classes have a bid; exact integration mass=1",
+  "exactProfileCount": 40,
+  "actualPlanComparisons": 89308
+}

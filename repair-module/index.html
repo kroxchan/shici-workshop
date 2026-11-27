@@ -32,6 +32,21 @@
       <button class="place market" id="market" aria-label="前往旧物市场"><img class="painted-control" src="assets/market-control.png" alt=""><span>旧物市场</span><small>淘一件有缘旧物</small></button>
     </div>
     <img class="home-subjects" src="assets/home-subjects.png" alt="修复师与摆着瓷盘的木桌">
+    <button class="restorer-talk" id="restorer-talk" type="button" aria-label="听修复师说话" aria-expanded="false" aria-controls="restorer-bubble"></button>
+    <section class="restorer-bubble" id="restorer-bubble" role="status" aria-live="polite" aria-atomic="true" hidden>
+      <svg class="restorer-bubble-paper" viewBox="0 0 228 186" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="restorer-paper-tone" x2=".2" y2="1"><stop stop-color="#fffdf1"/><stop offset="1" stop-color="#f7edcf"/></linearGradient>
+          <pattern id="restorer-paper-grain" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1" cy="2" r=".45" fill="#9e7c46" opacity=".12"/><circle cx="4" cy="5" r=".35" fill="#9e7c46" opacity=".08"/></pattern>
+          <path id="restorer-paper-shape" d="M22 6Q113 2 203 6Q223 7 223 27L222 111Q221 129 202 131L42 132Q24 158-8 184Q8 151 26 132Q5 131 5 112L4 27Q4 8 22 6Z"/>
+        </defs>
+        <use href="#restorer-paper-shape" fill="url(#restorer-paper-tone)" stroke="#937753" stroke-width="1.6" stroke-linejoin="round"/>
+        <use href="#restorer-paper-shape" fill="url(#restorer-paper-grain)"/>
+        <path d="M23 14Q105 10 187 13M204 19Q214 22 214 35M205 121L185 122" fill="none" stroke="#c8b58a" stroke-width=".8" stroke-linecap="round"/>
+        <path d="M17 24Q20 17 27 19Q25 26 17 24Z" fill="#95afa1" opacity=".55"/>
+      </svg>
+      <p><span>碎片里有<strong>真宝贝</strong>，</span><span>眼力狠就能<strong>翻身</strong>；</span><span>看走眼也是真亏，</span><span>记得留够<strong>周转钱</strong>，祝你好运～</span></p>
+    </section>
     <div class="topbar">
       <button class="wallet" id="wallet" aria-label="查看铜钱"><img class="painted-control" src="assets/wallet-control.png" alt=""><span class="coin">◇</span><b>120</b></button>
       <h2 class="shop-sign" id="sign">拾瓷工坊</h2>

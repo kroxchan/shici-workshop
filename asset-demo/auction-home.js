@@ -37,23 +37,25 @@
     const item=window.__ASSET_CATALOG.items.find(i=>i.id===record.itemId);
     const last=record.lastAuction;
     const reserve=last?.batchId===batchId&&!last.sold?last.reserve:profile.suggestedReserve;
+    const assisted=store.data.wallet<offer.fee;
     const reasons=[...item.buyers,'喜欢亲手修好的旧物，愿意留下这段故事。'];
     ui.panel('旧物拍卖',`<div class="auction-artifact"><img src="${window.__AUCTION_PORTRAITS[item.id]}" alt="${escape(item.name)}修复留影"><p class="auction-artifact-name">${escape(item.name)}<small>${window.__ASSET_CATALOG.gradeNames[record.grade-1]} · 已修复</small></p></div>
       <div class="auction-buyers">${buyers.map((name,i)=>`<div data-auction-buyer="${i}"><b>${name}</b><small>${escape(reasons[i])}</small></div>`).join('')}</div>
       <form id="auction-form" novalidate><label class="auction-reserve-label" for="auction-reserve">我的底价（文）</label>
       <div class="auction-reserve-row"><input id="auction-reserve" name="reserve" type="text" inputmode="numeric" autocomplete="off" maxlength="6" value="${reserve}"><span>文</span></div>
-      <p class="auction-caption">本件估价 ${profile.appraisal} 文 · 建议底价 ${profile.suggestedReserve} 文<br>每次加价 ${profile.step} 文 · 买家按各自喜好与预算竞价</p>
+      <p class="auction-caption">本件估价 ${profile.appraisal} 文 · 建议底价 ${profile.suggestedReserve} 文${profile.version===2?`<br>品相售价 +${Math.round((profile.conditionMultiplier-1)*100)}%`:''}</p>
       <p class="auction-caption" id="auction-fee">第 ${offer.attempt} 次拍卖 · ${offer.fee?`本次手续费 ${offer.fee} 文`:'首次免费'} · 钱袋 ${store.data.wallet} 文<br>确认开拍时扣费，流拍不退；每次重拍手续费递增。</p>
       <p class="auction-error" id="auction-error" role="alert"></p>
       <p class="auction-live" id="auction-live" role="status" aria-live="polite">三位买家轮流出价，底价过高可能流拍。</p>
       <ol id="auction-bids" class="auction-bid-lines"></ol>
-      <div class="market-actions"><button type="button" id="auction-back" class="panel-action secondary">先留在工坊</button><button type="submit" id="auction-submit" class="panel-action">${offer.fee?`付 ${offer.fee} 文重拍`:'免费开始拍卖'}</button></div></form>`,()=>{
+      <div class="market-actions"><button type="button" id="auction-back" class="panel-action secondary">先留在工坊</button><button type="submit" id="auction-submit" class="panel-action">${assisted?'领取补助':offer.fee?`付 ${offer.fee} 文重拍`:'免费开始拍卖'}</button></div></form>`,()=>{
       $('auction-back').onclick=ui.closeModal;
+      if(assisted){$('auction-reserve').value=profile.suggestedReserve;$('auction-reserve').disabled=true;$('auction-live').textContent='钱袋不足 · 免手续费，按建议价变现';}
       $('auction-form').onsubmit=async e=>{
         e.preventDefault();if(running)return;
         const text=$('auction-reserve').value.trim();
         if(!/^[0-9]+$/.test(text)||Number(text)<1||Number(text)>999999){$('auction-error').textContent='请输入 1～999999 的整数底价。';return;}
-        const result=store.auction(batchId,Number(text),offer.attempts);
+        const result=assisted?store.auctionAssistance(batchId,offer.attempts):store.auction(batchId,Number(text),offer.attempts);
         if(!result.ok){$('auction-error').textContent=result.message;return;}
         running=true;ui.state.busy=true;
         $('auction-submit').disabled=true;$('auction-back').disabled=true;$('auction-reserve').disabled=true;

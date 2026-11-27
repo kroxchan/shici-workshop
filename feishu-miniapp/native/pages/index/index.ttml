@@ -1,0 +1,15 @@
+<web-view
+  tt:if="{{mounted}}"
+  src="{{src}}"
+  progressbar-color="{{progressColor}}"
+  data-attempt="{{attempt}}"
+  bindload="onWebLoad"
+  binderror="onWebError"
+></web-view>
+<view tt:else class="errorPage">
+  <view class="errorCard">
+    <text class="title">暂时无法打开工坊</text>
+    <text class="description">请检查网络后重试。如仍无法进入，请联系应用管理员。</text>
+    <button class="retryButton" bindtap="retry">重新进入</button>
+  </view>
+</view>

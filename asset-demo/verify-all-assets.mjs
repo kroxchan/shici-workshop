@@ -71,7 +71,7 @@ try{
     }
     assert.equal((await state()).step,'fill');
     assert.equal(await page.locator('#work-heading h2').textContent(),catalog.items.find(i=>i.id===variant.itemId).name);
-    assert((await page.locator('#work-heading small').textContent()).includes(['普品','佳品','珍品','名品','传世品'][variant.grade-1]));
+    assert.equal(await page.locator('.work-quality-badge').textContent(),['普品','佳品','珍品','名品','传世品'][variant.grade-1]);
     for(const step of ['fill','scrape','polish']){
       await page.waitForTimeout(550);let done=false;
       for(let pass=0;pass<8&&!done;pass++){

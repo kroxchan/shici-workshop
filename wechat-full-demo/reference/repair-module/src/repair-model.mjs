@@ -1,5 +1,6 @@
 import {angles,pieceAt,fracturePoint} from './fractures.mjs';
 import {domain} from './repair-domain.mjs';
+import {freshCoverage,validCoverage,creditCoverage,finishCondition,specialTools} from './finish-presentation.mjs';
 export {angles};
 export const steps=['collect','clean','assemble','fill','scrape','polish','finished'];
 export const cells=[];
@@ -31,10 +32,13 @@ export class RepairModel{
     this.placements=Array(count).fill(null);
     this.groups=Array.from({length:count},(_,i)=>i);
     this.revision=0;
+    this.toolCoverage=freshCoverage();
+    this.cleanSpecial=Array(count).fill(0);
     if([1,2,3,4].includes(saved?.version)&&(!saved.itemId||saved.itemId===domain.itemId)&&(!saved.grade||saved.grade===domain.grade)&&steps.includes(saved.step)&&Number.isInteger(saved.active)&&saved.active>=0&&saved.active<count&&
       (saved.version!==4||(Array.isArray(saved.groups)&&saved.groups.length===count&&saved.groups.every(v=>Number.isInteger(v)&&v>=0&&v<count)))&&
       (saved.version<3||(Array.isArray(saved.placements)&&saved.placements.length===count&&saved.placements.every(p=>p===null||
-        (Number.isFinite(p?.x)&&Number.isFinite(p?.z)&&Math.abs(p.x)<10&&Math.abs(p.z)<10))))&&
+        (Number.isFinite(p?.x)&&Number.isFinite(p?.z)&&Math.abs(p.x)<10&&Math.abs(p.z)<10&&
+          (p.y===undefined||Number.isFinite(p.y)&&Math.abs(p.y)<10)))))&&
       (saved.version===1||(Array.isArray(saved.cleanDepth)&&saved.cleanDepth.length===cells.length&&
         saved.cleanDepth.every((d,i)=>Number.isFinite(d)&&d>=0&&d<=1&&saved.clean?.[i]===(d===1))))&&
       ['collected','joined','clean','filled','scraped','polished'].every(k=>validBits(saved[k],this[k].length))){
@@ -43,6 +47,11 @@ export class RepairModel{
       if((rank<1||all(saved.collected))&&(rank<2||all(saved.clean))&&(rank<3||all(saved.joined))&&
         (rank<4||all(saved.filled))&&(rank<5||all(saved.scraped))&&(rank<6||all(saved.polished))){
         for(const k of ['step','active','collected','joined','clean','filled','scraped','polished'])this[k]=structuredClone(saved[k]);
+        this.toolCoverage=saved.presentation?.version===1&&validCoverage(saved.presentation.coverage)?
+          structuredClone(saved.presentation.coverage):saved.step==='finished'?null:freshCoverage();
+        if(Array.isArray(saved.presentation?.cleanSpecial)&&saved.presentation.cleanSpecial.length===count&&
+          saved.presentation.cleanSpecial.every(n=>Number.isFinite(n)&&n>=0&&n<=cells.length))
+          this.cleanSpecial=[...saved.presentation.cleanSpecial];
         this.cleanDepth=saved.version>=2?[...saved.cleanDepth]:this.clean.map(v=>v?1:0);
         if(saved.version>=3)this.placements=structuredClone(saved.placements);
         else this.placements=this.joined.map(v=>v?{x:0,z:-.65}:null);
@@ -72,11 +81,11 @@ export class RepairModel{
     if(this.joined.every(Boolean))this.step='fill';
     return true;
   }
-  place(i,x,z,tolerance=.33){
+  place(i,x,z,tolerance=.33,y=.08){
     if(this.step!=='assemble'||!Number.isInteger(i)||i<0||i>=this.count||
       !Number.isFinite(x)||!Number.isFinite(z)||Math.abs(x)>=10||Math.abs(z)>=10||
-      !Number.isFinite(tolerance)||tolerance<=0||tolerance>.6)return false;
-    this.moveCluster(x,z,i);
+      !Number.isFinite(y)||Math.abs(y)>=10||!Number.isFinite(tolerance)||tolerance<=0||tolerance>.6)return false;
+    this.moveCluster(x,z,i,y);
     let attached=false;
     // Match any exposed neighbouring edge against any other placed group.
     // Continue merging if this movement aligns with more than one group.
@@ -86,7 +95,7 @@ export class RepairModel{
         for(const neighbour of this.neighbours[member]){
           const target=this.placements[neighbour],current=this.placements[i];
           if(this.groups[neighbour]!==this.groups[i]&&target&&
-            Math.hypot(current.x-target.x,current.z-target.z)<=tolerance){match=neighbour;break;}
+            Math.hypot(current.x-target.x,current.z-target.z,(current.y??.08)-(target.y??.08))<=tolerance){match=neighbour;break;}
         }
         if(match>=0)break;
       }
@@ -100,12 +109,13 @@ export class RepairModel{
     return attached;
   }
   members(i){return this.groups.flatMap((group,member)=>group===this.groups[i]?[member]:[]);}
-  moveCluster(x,z,i=0){
-    if(this.step!=='assemble'||!Number.isFinite(x)||!Number.isFinite(z)||Math.abs(x)>=10||Math.abs(z)>=10)return false;
+  moveCluster(x,z,i=0,y=.08){
+    if(this.step!=='assemble'||!Number.isFinite(x)||!Number.isFinite(z)||Math.abs(x)>=10||Math.abs(z)>=10||
+      !Number.isFinite(y)||Math.abs(y)>=10)return false;
     if(!Number.isInteger(i)||i<0||i>=this.count)return false;
-    this.members(i).forEach(member=>{this.placements[member]={x,z};});this.revision++;return true;
+    this.members(i).forEach(member=>{this.placements[member]=y===.08?{x,z}:{x,z,y};});this.revision++;return true;
   }
-  stroke(x,z,radius=.23,strength=1,jointTolerance=.105){
+  stroke(x,z,radius=.23,strength=1,jointTolerance=.105,toolId=null){
     const cells=this.cells,seams=this.seams;
     if(!Number.isFinite(x)||!Number.isFinite(z)||!Number.isFinite(radius)||radius<=0||radius>.6)return false;
     if(!Number.isFinite(strength)||strength<=0||strength>1||!Number.isFinite(jointTolerance)||jointTolerance<.105||jointTolerance>.121)return false;
@@ -118,22 +128,26 @@ export class RepairModel{
       if(!this.customDomain&&pieceAt(x,z)!==this.active)return false;
     }
     const field={clean:'clean',fill:'filled',scrape:'scraped',polish:'polished'}[this.step];
-    const source=seam?seams:this.step==='polish'?this.polishCells:cells,mask=this[field];let changed=false;
+    const source=seam?seams:this.step==='polish'?this.polishCells:cells,mask=this[field];let changed=false,processed=0;
     source.forEach((c,i)=>{
       if(this.step==='clean'&&c.piece!==this.active)return;
       if(!mask[i]&&Math.hypot(c.x-x,c.z-z)<=radius){
         if(this.step==='clean'){
+          const before=this.cleanDepth[i];
           const distance=Math.hypot(c.x-x,c.z-z)/radius;
           this.cleanDepth[i]=Math.min(1,this.cleanDepth[i]+strength*(strength===1?1:.7+.3*(1-distance*distance)));
           mask[i]=this.cleanDepth[i]===1;
-        }else mask[i]=true;
+          processed+=this.cleanDepth[i]-before;
+        }else{mask[i]=true;processed++;}
         changed=true;
       }
     });
     if(!changed)return false;
+    this.creditTool(this.step,toolId,processed/source.length);
     if(this.step==='clean')return this.finishWash();
     this.revision++;
     if(this.progress>=.92){
+      this.normalizeCoverage(this.step,this.progress);
       mask.fill(true);this.step=steps[steps.indexOf(this.step)+1];
     }
     return true;
@@ -162,29 +176,36 @@ export class RepairModel{
   }
   // The renderer supplies owners of real raycast contacts. This path does
   // not project curved walls onto a fictitious horizontal plate.
-  surfaceStroke(indices,travel,radius,strength=1){
+  surfaceStroke(indices,travel,radius,strength=1,toolId=null){
     if(!['clean','polish'].includes(this.step)||!Array.isArray(indices)||!indices.length||
       ![travel,radius,strength].every(Number.isFinite)||travel<=.01||travel>2000||
       radius<=0||radius>80||strength<1||strength>1.35)return false;
     const clean=this.step==='clean',source=clean?this.cells:this.polishCells,mask=clean?this.clean:this.polished;
     if(!indices.every(i=>Number.isInteger(i)&&i>=0&&i<source.length))return false;
-    let changed=false;
+    let changed=false,processed=0;
     for(const i of new Set(indices)){
       if(mask[i]||clean&&source[i].piece!==this.active)continue;
-      if(clean){this.cleanDepth[i]=Math.min(1,this.cleanDepth[i]+strength*Math.min(1,travel/(radius*.87)));
+      if(clean){const before=this.cleanDepth[i];this.cleanDepth[i]=Math.min(1,this.cleanDepth[i]+strength*Math.min(1,travel/(radius*.87)));
+        processed+=this.cleanDepth[i]-before;
         mask[i]=this.cleanDepth[i]===1;}
-      else mask[i]=true;
+      else{mask[i]=true;processed++;}
       changed=true;
     }
     if(!changed)return false;
+    this.creditTool(this.step,toolId,processed/source.length);
     if(clean)return this.finishWash();
     this.revision++;
-    if(this.progress>=.92){mask.fill(true);this.step='finished';}
+    if(this.progress>=.92){this.normalizeCoverage('polish',this.progress);mask.fill(true);this.step='finished';}
     return true;
   }
   finishWash(){
     this.revision++;
     if(this.progress>=.985){
+      const indices=this.washIndices[this.active],processed=indices.reduce((sum,i)=>sum+this.cleanDepth[i],0);
+      if(this.toolCoverage&&processed>0){
+        const ratio=Math.min(1,this.cleanSpecial[this.active]/processed);
+        creditCoverage(this.toolCoverage,'clean',(indices.length-processed)/this.cells.length*ratio);
+      }
       // Only a stroke that removed soil can trigger the final rinse.
       for(const i of this.washIndices[this.active]){this.cleanDepth[i]=1;this.clean[i]=true;}
       if(this.active<this.count-1)this.active++;else this.step='assemble';
@@ -202,6 +223,17 @@ export class RepairModel{
   snapshot(){
     const s={version:4,itemId:this.itemId,grade:this.grade};
     for(const k of ['step','active','collected','joined','clean','cleanDepth','filled','scraped','polished','placements','groups'])s[k]=structuredClone(this[k]);
+    if(this.toolCoverage)s.presentation={version:1,coverage:structuredClone(this.toolCoverage),cleanSpecial:[...this.cleanSpecial]};
     return s;
   }
+  creditTool(step,toolId,amount){
+    if(specialTools[step]===toolId&&this.toolCoverage){
+      creditCoverage(this.toolCoverage,step,amount);
+      if(step==='clean')this.cleanSpecial[this.active]+=amount*this.cells.length;
+    }
+  }
+  normalizeCoverage(step,processed){
+    if(this.toolCoverage&&processed>0)this.toolCoverage[step]=Math.min(1,this.toolCoverage[step]/processed);
+  }
+  get condition(){return this.step==='finished'?finishCondition(this.toolCoverage):null;}
 }

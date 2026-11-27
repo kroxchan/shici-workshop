@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {computeBoundsTree,acceleratedRaycast} from 'three-mesh-bvh';
 import porcelainTexture from '../../art-library/assets/textures/C001_G1_C001_G1_inner.png';
 import undersideTexture from '../../art-library/assets/textures/C001_G1_C001_G1_outer.png';
 import {createArtifact,disposeArtifact} from '../../art-library/src/models.mjs';
@@ -20,10 +21,12 @@ import {assemblyDragPoint} from './drag-plane.mjs';
 import {fitBench} from './bench-layout.mjs';
 import {jointAppearance} from './joint-appearance.mjs';
 import {latestCompleted} from './recent-artifact.mjs';
+import {workGesture,workPrompts} from './interaction-policy.mjs';
 import './finish-reveal.mjs';
 window.ToolFeel={toolFeel,glaze};
 window.repairIdentity=repairIdentity;
 window.latestCompletedArtifact=latestCompleted;
+window.RepairInteraction={workPrompts};
 
 // Original ceramic model and painted texture; no game state or remote assets.
 function paintCeramic(bottom = false) {
@@ -110,7 +113,7 @@ export async function createViewer(host,selection={itemId:'C001',grade:1}) {
   const dish = new THREE.Group(); scene.add(dish);
   const fixedPieces=new THREE.Group();scene.add(fixedPieces);
   const workOrientation=new THREE.Quaternion(),workPivot=new THREE.Vector3(),workOffset=new THREE.Vector3();
-  let benchStage='',panMode=false;
+  let benchStage='',benchFrame=null,assemblyGuide=false;
   const benchPan={x:0,z:0};
   let textureLoaded, textureFailed;
   const frontReady=new Promise((resolve,reject)=>{textureLoaded=resolve;textureFailed=reject;});
@@ -130,8 +133,11 @@ export async function createViewer(host,selection={itemId:'C001',grade:1}) {
   ];
   const artifact=createArtifact(itemId,grade,{textureSize:512});
   if(itemId!=='C001')await applyAssetTextures(artifact,itemId,grade);
-  const generic=itemId==='C001'?null:artifactPieces(artifact);
+  const generic=itemId==='C001'?null:artifactPieces(artifact,{displayOnly:!!selection.displayOnly});
   const pieces=generic?.pieces||platePieces(artifact,ceramics);
+  if(!selection.displayOnly)for(const p of pieces)for(const mesh of generic?[...p.meshes,...p.caps]:p.group.children.filter(m=>m.isMesh)){
+    computeBoundsTree.call(mesh.geometry,{indirect:true});mesh.raycast=acceleratedRaycast;
+  }
   const cells=generic?.cells||plateCells,seams=generic?.seams||plateSeams;
   if(!selection.displayOnly)setRepairDomain({count:pieces.length,cells:generic?.cells||null,seams:generic?.seams||null,
     polishCells:generic?.polishCells||null,neighbours:generic?.neighbours||null,itemId,grade});
@@ -157,7 +163,7 @@ export async function createViewer(host,selection={itemId:'C001',grade:1}) {
   workCamera.position.set(0,8,0);workCamera.up.set(0,0,-1);workCamera.lookAt(0,0,0);
   let repair=null,notify=()=>{},lockedUntil=0,drag=null,lastPoint=null,visualDirty=false;
   let cleanHandoff=null,collectUntil=0,lastSample=null,brushSpeed=0;
-  const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
+  const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();ray.firstHitOnly=true;
   const maps=generic?[]:pieces.map((piece)=>{
     const canvas=document.createElement('canvas');canvas.width=canvas.height=512;
     const tex=new THREE.CanvasTexture(canvas);tex.colorSpace=THREE.SRGBColorSpace;
@@ -178,10 +184,80 @@ export async function createViewer(host,selection={itemId:'C001',grade:1}) {
     const glowTexture=new THREE.CanvasTexture(glow);glowTexture.colorSpace=THREE.SRGBColorSpace;
     mat.emissiveMap=glowTexture;mat.emissive.set(0xfff2d5);mat.emissiveIntensity=.09;
     const soilImage=dirt.getContext('2d').createImageData(512,512);
+    const matteImage=dirt.getContext('2d').createImageData(512,512);
+    const roughImage=rough.getContext('2d').createImageData(512,512);
+    const glowImage=glow.getContext('2d').createImageData(512,512);
     return {canvas,ctx:canvas.getContext('2d'),tex,mat,dirt,rough,roughTexture,glow,glowTexture,soilImage,piece:piece.i,
-      atlas:createCleanAtlas(512,piece.i),edgeCanvas,edgeTexture,backCanvas,backTexture};
+      matteImage,roughImage,glowImage,atlas:createCleanAtlas(512,piece.i),edgeCanvas,edgeTexture,backCanvas,backTexture};
   });
   const diskTarget=new THREE.Vector3(0,0,-.65),size=.9;
+  const assemblyBounds=new THREE.Box3();
+  for(const p of pieces)for(const m of generic?p.meshes:[p.group.children[0]])
+    assemblyBounds.union(new THREE.Box3().setFromBufferAttribute(m.geometry.attributes.position));
+  assemblyBounds.min.multiplyScalar(size).add(new THREE.Vector3(0,.08,-.65));
+  assemblyBounds.max.multiplyScalar(size).add(new THREE.Vector3(0,.08,-.65));
+  const homeBounds=new THREE.Box3();
+  for(const p of pieces)for(const m of generic?p.meshes:[p.group.children[0]]){
+    const bounds=new THREE.Box3().setFromBufferAttribute(m.geometry.attributes.position);
+    homeBounds.union(generic?bounds.applyMatrix4(generic.finishMatrix):bounds);
+  }
+  function resetHomeRoot(){
+    dish.matrixAutoUpdate=true;dish.position.set(0,0,0);dish.quaternion.identity();dish.scale.setScalar(1);
+    dish.updateMatrixWorld(true);
+  }
+  function layoutHomeCanonical(){
+    resetHomeRoot();porcelainTray.visible=false;
+    for(const p of pieces){
+      if(p.group.parent!==dish)dish.add(p.group);
+      if(generic){p.content.matrix.copy(generic.finishMatrix);p.content.matrixWorldNeedsUpdate=true;p.poseTarget=null;}
+      const gap=assembled?0:.08;
+      p.group.position.set(Math.sin(p.center)*gap,0,Math.cos(p.center)*gap);
+      p.group.rotation.set(0,0,0);p.group.scale.setScalar(1);p.group.visible=true;
+      p.caps.forEach(m=>m.visible=!assembled);
+      p.from.copy(p.group.position);p.fromRotation.copy(p.group.rotation);
+    }
+    dish.updateMatrixWorld(true);updateAssemblyGuides();
+  }
+  function fitHomeCamera(width,height){
+    homeCamera.updateMatrixWorld(true);
+    const bounds=homeBounds.clone().applyMatrix4(homeCamera.matrixWorldInverse);
+    const center=bounds.getCenter(new THREE.Vector3()),extent=bounds.getSize(new THREE.Vector3());
+    const aspect=width>0&&height>0?width/height:1,padding=assembled?0:.25;
+    const span=Math.max(4,(extent.y+padding)/.82,(extent.x+padding)/(.82*aspect));
+    homeCamera.left=center.x-span*aspect/2;homeCamera.right=center.x+span*aspect/2;
+    homeCamera.top=center.y+span/2;homeCamera.bottom=center.y-span/2;
+    homeCamera.updateProjectionMatrix();
+  }
+  const guideLayer=document.createElement('div');guideLayer.className='assembly-guide-layer';host.append(guideLayer);
+  const ghosts=pieces.map(p=>{
+    const group=new THREE.Group();group.visible=false;dish.add(group);
+    for(const m of selection.displayOnly?[]:generic?p.meshes:[p.group.children[0]]){
+      const ghost=new THREE.Mesh(m.geometry,new THREE.MeshBasicMaterial({
+        color:0x4eaa99,transparent:true,opacity:.08,side:THREE.DoubleSide,depthWrite:false,depthTest:false}));
+      group.add(ghost);
+      group.add(new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry,35),
+        new THREE.LineBasicMaterial({color:0x4eaa99,transparent:true,opacity:.5,depthTest:false,depthWrite:false})));
+    }
+    return {group};
+  });
+  function assemblyAnchor(){
+    let anchor=-1,length=0;
+    for(const p of pieces)if(repair.placements[p.i]&&!drag?.members?.includes(p.i)){
+      const n=repair.members(p.i).length;if(n>length){length=n;anchor=p.i;}
+    }
+    const place=repair.placements[anchor];
+    return place?new THREE.Vector3(place.x,place.y??.08,place.z):new THREE.Vector3(0,.08,-.65);
+  }
+  function updateAssemblyGuides(){
+    const visible=assemblyGuide&&view==='work'&&repair?.step==='assemble',anchor=visible?assemblyAnchor():diskTarget;
+    guideLayer.hidden=!visible;
+    ghosts.forEach((g,i)=>{
+      const missing=!!(visible&&drag?.members?.includes(i));
+      g.group.visible=missing;g.group.position.copy(anchor);g.group.scale.setScalar(size);
+      const active=drag?.members?.includes(i);
+      g.group.children.forEach(m=>{m.material.opacity=m.isLineSegments?(active?.8:.45):(active?.2:.055);m.material.color.set(active?0xe3a348:0x4eaa99);});
+    });
+  }
   const columns=pieces.length>6?Math.ceil(pieces.length/2):3;
   const tray=pieces.map((p,i)=>new THREE.Vector3((i%columns-(columns-1)/2)*4.77/columns,.16,2.48+Math.floor(i/columns)*1.02));
   const trayFits=pieces.map(p=>{
@@ -244,9 +320,11 @@ export async function createViewer(host,selection={itemId:'C001',grade:1}) {
       if(repair&&repair.step!=='finished'){
         // Separate shard textures prevent neighbouring dirty shards leaking
         // through UV filtering at the rim or the fracture boundary.
-        paintSoil(m.soilImage.data,m.atlas,repair.cleanDepth,m.piece);
-        m.dirt.getContext('2d').putImageData(m.soilImage,0,0);
-        c.drawImage(m.dirt,0,0);
+        if(repair.step!=='polish'){
+          paintSoil(m.soilImage.data,m.atlas,repair.cleanDepth,m.piece);
+          m.dirt.getContext('2d').putImageData(m.soilImage,0,0);
+          c.drawImage(m.dirt,0,0);
+        }
         if(['fill','scrape'].includes(repair.step)){
           c.lineCap='round';
           seams.forEach((s,j)=>{
@@ -266,12 +344,15 @@ export async function createViewer(host,selection={itemId:'C001',grade:1}) {
           });
         }
         if(repair.step==='polish'){
-          const depths=repair.polished.map(v=>v?1:0);
-          const matte=m.dirt.getContext('2d').createImageData(512,512);
+          const depths=repair.polished;
+          const matte=m.matteImage,rough=m.roughImage,glow=m.glowImage;
           for(let pixel=0;pixel<m.atlas.owners.length;pixel++){
-            const n=pixel*4;
+            const n=pixel*4,depth=surfaceDepth(m.atlas,depths,pixel);
             matte.data[n]=160;matte.data[n+1]=156;matte.data[n+2]=140;
-            matte.data[n+3]=m.atlas.owners[pixel]<0?0:Math.round(90*(1-surfaceDepth(m.atlas,depths,pixel)));
+            matte.data[n+3]=m.atlas.owners[pixel]<0?0:Math.round(90*(1-depth));
+            const r=Math.round(245-190*depth),g=Math.round(255*depth);
+            rough.data[n]=rough.data[n+1]=rough.data[n+2]=r;rough.data[n+3]=255;
+            glow.data[n]=glow.data[n+1]=glow.data[n+2]=g;glow.data[n+3]=255;
           }
           m.dirt.getContext('2d').putImageData(matte,0,0);c.drawImage(m.dirt,0,0);
         }
@@ -287,28 +368,22 @@ export async function createViewer(host,selection={itemId:'C001',grade:1}) {
       m.tex.needsUpdate=true;
       const rc=m.rough.getContext('2d');rc.fillStyle=repair?.step==='finished'?'#505050':'#eeeeee';rc.fillRect(0,0,512,512);
       if(repair?.step==='polish'){
-        const image=rc.createImageData(512,512),depths=repair.polished.map(v=>v?1:0);
-        for(let pixel=0;pixel<m.atlas.owners.length;pixel++){
-          const value=Math.round(245-190*surfaceDepth(m.atlas,depths,pixel)),n=pixel*4;
-          image.data[n]=image.data[n+1]=image.data[n+2]=value;image.data[n+3]=255;
-        }
-        rc.putImageData(image,0,0);
+        rc.putImageData(m.roughImage,0,0);
       }
       m.roughTexture.needsUpdate=true;
       const gc=m.glow.getContext('2d');
       gc.fillStyle=repair?.step==='finished'?'#fff':'#000';gc.fillRect(0,0,512,512);
       if(repair?.step==='polish'){
-        const image=gc.createImageData(512,512),depths=repair.polished.map(v=>v?1:0);
-        for(let pixel=0;pixel<m.atlas.owners.length;pixel++){
-          const n=pixel*4,value=Math.round(255*surfaceDepth(m.atlas,depths,pixel));
-          image.data[n]=image.data[n+1]=image.data[n+2]=value;image.data[n+3]=255;
-        }
-        gc.putImageData(image,0,0);
+        gc.putImageData(m.glowImage,0,0);
       }
       m.glowTexture.needsUpdate=true;
     }
     if(condition!=null)applyArtifactCondition(dish,condition);
   }
+  // Install the condition shader while the viewer loads, with its effect off.
+  // First completion then changes uniforms instead of compiling every material
+  // while the doors are opening.
+  applyArtifactCondition(dish,null);
   ready.then(()=>{
     if(generic){paintRepair();renderer.render(scene,activeCamera());return;}
     maps.forEach((m,i)=>{
@@ -325,7 +400,7 @@ export async function createViewer(host,selection={itemId:'C001',grade:1}) {
     const step=now<collectUntil?'collect':cleanHandoff?'clean':repair.step;
     const onBench=['clean','fill','scrape','polish'].includes(step);
     const stageKey=`${step}:${step==='clean'?repair.active:''}`;
-    if(benchStage!==stageKey){benchStage=stageKey;benchPan.x=benchPan.z=0;panMode=false;workOffset.set(0,0,0);notify({positionMode:false});}
+    if(benchStage!==stageKey){benchStage=stageKey;benchFrame=null;benchPan.x=benchPan.z=0;workOffset.set(0,0,0);}
     const active=cleanHandoff?cleanHandoff.piece:repair.active;
     const returning=cleanHandoff?.start!==null&&!!cleanHandoff;
     porcelainTray.visible=['collect','clean','assemble'].includes(step);
@@ -354,7 +429,7 @@ export async function createViewer(host,selection={itemId:'C001',grade:1}) {
         }else{scale=.48;target.copy(tray[p.i]).sub(centroid(p).multiplyScalar(scale));}
       }else if(step==='assemble'){
         scale=size;
-        if(repair.placements[p.i]){const place=repair.placements[p.i];target.set(place.x,.08,place.z);}
+        if(repair.placements[p.i]){const place=repair.placements[p.i];target.set(place.x,place.y??.08,place.z);}
         else if(repair.joined[p.i])target.copy(diskTarget);
         else{scale=.48;target.copy(tray[p.i]).sub(centroid(p).multiplyScalar(scale));}
       }else target.set(0,0,0);
@@ -378,19 +453,41 @@ export async function createViewer(host,selection={itemId:'C001',grade:1}) {
     controls.enabled=!paused&&step==='finished';
     if(step!=='finished'){
       dish.matrixAutoUpdate=false;
+      if(step==='assemble'){
+        workPivot.copy(assemblyBounds.getCenter(new THREE.Vector3()));
+        const rotation=new THREE.Matrix4().makeRotationFromQuaternion(workOrientation)
+          .multiply(new THREE.Matrix4().makeTranslation(-workPivot.x,-workPivot.y,-workPivot.z));
+        const fit=fitBench(assemblyBounds.clone().applyMatrix4(rotation),benchPan);
+        Object.assign(benchPan,fit.pan);
+        dish.matrix.copy(rotation).premultiply(new THREE.Matrix4().makeScale(fit.scale,fit.scale,fit.scale))
+          .premultiply(new THREE.Matrix4().makeTranslation(fit.x,0,fit.z));
+        dish.matrixWorldNeedsUpdate=true;dish.updateMatrixWorld(true);
+      }else{
       dish.matrix.identity();dish.updateMatrixWorld(true);
       const box=new THREE.Box3();
       for(const p of pieces)if(p.group.parent===dish)for(const mesh of generic?p.meshes:[p.group.children[0]])box.expandByObject(mesh);
       if(onBench&&!box.isEmpty()){
-        workPivot.copy(box.getCenter(new THREE.Vector3()));
+        if(!benchFrame){
+          const reference=new THREE.Box3();
+          for(const p of pieces){
+            if(step==='clean'&&p.i!==active)continue;
+            const pose=step==='clean'&&generic?p.wash:new THREE.Matrix4(),scale=step==='clean'?1.7:1;
+            const offset=step==='clean'?centroidForPose(p,pose).multiplyScalar(-scale):new THREE.Vector3();
+            if(step==='clean'){offset.z-=.68;offset.y=.08;}
+            const matrix=new THREE.Matrix4().makeTranslation(offset.x,offset.y,offset.z)
+              .multiply(new THREE.Matrix4().makeScale(scale,scale,scale)).multiply(pose);
+            for(const mesh of generic?p.meshes:[p.group.children[0]])
+              reference.union(new THREE.Box3().setFromBufferAttribute(mesh.geometry.attributes.position).applyMatrix4(matrix));
+          }
+          const radius=reference.getSize(new THREE.Vector3()).length()/2;
+          const fit=fitBench(new THREE.Box3(new THREE.Vector3(-radius,-radius,-radius),new THREE.Vector3(radius,radius,radius)));
+          benchFrame={pivot:reference.getCenter(new THREE.Vector3()),scale:fit.scale,z:fit.z};
+        }
+        benchPan.x=benchPan.z=0;workPivot.copy(benchFrame.pivot);
         dish.matrix.makeRotationFromQuaternion(workOrientation)
           .multiply(new THREE.Matrix4().makeTranslation(-workPivot.x,-workPivot.y,-workPivot.z));
-        dish.updateMatrixWorld(true);
-        const oriented=new THREE.Box3();
-        for(const p of pieces)if(p.group.parent===dish)for(const mesh of generic?p.meshes:[p.group.children[0]])oriented.expandByObject(mesh);
-        const fit=fitBench(oriented,benchPan);Object.assign(benchPan,fit.pan);
-        dish.matrix.premultiply(new THREE.Matrix4().makeScale(fit.scale,fit.scale,fit.scale))
-          .premultiply(new THREE.Matrix4().makeTranslation(fit.x,0,fit.z));
+        dish.matrix.premultiply(new THREE.Matrix4().makeScale(benchFrame.scale,benchFrame.scale,benchFrame.scale))
+          .premultiply(new THREE.Matrix4().makeTranslation(0,0,benchFrame.z));
       }else{
         if(!box.isEmpty()&&!drag&&!workRotated)workPivot.copy(box.getCenter(new THREE.Vector3()));
         dish.matrix.makeTranslation(workOffset.x+workPivot.x,workOffset.y+workPivot.y,workOffset.z+workPivot.z)
@@ -398,6 +495,7 @@ export async function createViewer(host,selection={itemId:'C001',grade:1}) {
         .multiply(new THREE.Matrix4().makeTranslation(-workPivot.x,-workPivot.y,-workPivot.z));
       }
       dish.matrixWorldNeedsUpdate=true;dish.updateMatrixWorld(true);
+      }
     }
     else{
       dish.matrixAutoUpdate=true;dish.quaternion.copy(workOrientation);
@@ -408,25 +506,32 @@ export async function createViewer(host,selection={itemId:'C001',grade:1}) {
     }
     shadow.visible=step!=='clean'&&step!=='collect'&&step!=='assemble'&&dish.rotation.x<.8;
     if(generic)shadow.position.y=(step==='finished'?generic.minY:generic.workMinY)-.025;
+    updateAssemblyGuides();
   }
+  function centroidForPose(p,pose){return generic?p.centroid.clone().applyMatrix4(pose):centroid(p);}
   function hit(e){
     const r=renderer.domElement.getBoundingClientRect();
     ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);
     ray.setFromCamera(ndc,activeCamera());
-    const hits=ray.intersectObjects(pieces.filter(p=>p.group.visible).flatMap(p=>generic?p.meshes:[p.group.children[0]]));
+    const hits=ray.intersectObjects(pieces.filter(p=>p.group.visible).flatMap(p=>generic?
+      [...p.meshes,...(repair?.step==='assemble'?p.caps.filter(m=>m.visible):[])]:[p.group.children[0]]));
     return generic||repair&&['clean','assemble','fill','scrape','polish','finished'].includes(repair.step)?hits[0]:hits.find(h=>h.face.materialIndex===0);
   }
   function planePoint(e){
     const r=renderer.domElement.getBoundingClientRect();
     ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);
     ray.setFromCamera(ndc,activeCamera());
+    if(drag?.worldPlane){
+      const world=ray.ray.intersectPlane(drag.worldPlane,new THREE.Vector3());
+      return world?dish.worldToLocal(world):drag.lastPoint.clone();
+    }
     const through=drag?.planeOrigin||new THREE.Vector3(0,.08,-.65);
     return assemblyDragPoint(ray.ray,dish.matrixWorld,through);
   }
   function toolHit(e){
     let h=hit(e);
-    if(!h&&['fill','scrape'].includes(repair?.step)){
-      contact:for(const d of [3,6])for(const [dx,dy] of [[d,0],[-d,0],[0,d],[0,-d]]){
+    if(!h&&['assemble','fill','scrape'].includes(repair?.step)){
+      contact:for(const d of e.pointerType==='touch'?[3,6,10]:[3,6])for(const [dx,dy] of [[d,0],[-d,0],[0,d],[0,-d]]){
         h=hit({clientX:e.clientX+dx,clientY:e.clientY+dy});if(h)break contact;
       }
     }
@@ -565,17 +670,7 @@ export async function createViewer(host,selection={itemId:'C001',grade:1}) {
     workCamera.position.set(0,8,0);workCamera.up.set(0,0,-1);workCamera.lookAt(0,0,0);workCamera.updateMatrixWorld();
   }
   function orbit(dx,dy){
-    // Recenter the next turn on the current artifact, without translating it
-    // when its centre changed after washing or moving a joined cluster.
-    dish.updateMatrixWorld(true);
-    const box=new THREE.Box3();
-    for(const p of pieces)if(p.group.parent===dish)for(const mesh of generic?p.meshes:[p.group.children[0]])box.expandByObject(mesh);
-    if(!box.isEmpty()&&repair.step==='assemble'){
-      const next=box.getCenter(new THREE.Vector3()).applyMatrix4(dish.matrixWorld.clone().invert());
-      const delta=workPivot.clone().sub(next);
-      workOffset.add(delta.clone().sub(delta.applyQuaternion(workOrientation)));
-      workPivot.copy(next);
-    }
+    // Assembly always turns around the complete canonical artifact.
     workRotated=true;
     const turn=new THREE.Quaternion().setFromEuler(new THREE.Euler(dy*.008,0,-dx*.008,'XYZ'));
     workOrientation.premultiply(turn).normalize();lastPoint=null;lastSample=null;notify({tool:false});
@@ -586,10 +681,9 @@ export async function createViewer(host,selection={itemId:'C001',grade:1}) {
     pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
     e.preventDefault();renderer.domElement.setPointerCapture(e.pointerId);
     const h=toolHit(e),old=repair.step;
-    if(['clean','fill','scrape','polish'].includes(old)&&(e.button===1||panMode)){
-      drag={pan:true};lastPoint=null;lastSample=null;notify({tool:false});return;
-    }
-    if(canOrbit()&&(pointers.size>1||e.button===2||e.shiftKey||e.altKey||old==='assemble'&&!h)){drag={orbit:true};lastPoint=null;lastSample=null;notify({tool:false});return;}
+    const gesture=workGesture(old,{button:e.button,hit:!!h,multiple:pointers.size>1,modifier:e.shiftKey||e.altKey});
+    if(canOrbit()&&gesture==='orbit'){drag={orbit:true};lastPoint=null;lastSample=null;notify({tool:false});return;}
+    if(canOrbit()&&gesture==='pan'){drag={pan:true};lastPoint=null;lastSample=null;notify({tool:false});return;}
     if(old==='collect'){
       if(h){const valid=repair.collect(h.object.userData.piece);announce(old,repair.active,valid,e);}
     }else if(old==='assemble'){
@@ -603,7 +697,9 @@ export async function createViewer(host,selection={itemId:'C001',grade:1}) {
           if(generic){q.content.matrix.identity();q.poseTarget=new THREE.Matrix4();q.poseFrom=new THREE.Matrix4();q.poseStart=0;}
         }
         const offset=grab.multiplyScalar(size);
-        drag={i,offset,members:repair.members(i),planeOrigin:new THREE.Vector3(0,.08+offset.y,0)};
+        const normal=workCamera.getWorldDirection(new THREE.Vector3());
+        drag={i,offset,members:repair.members(i),enteredBench:!!repair.placements[i],worldPlane:new THREE.Plane().setFromNormalAndCoplanarPoint(normal,h.point),
+          lastPoint:dish.worldToLocal(h.point.clone()),grab:grab.clone().divideScalar(size)};
         const point=planePoint(e);
         p.group.position.copy(point.sub(offset));p.group.scale.setScalar(size);
         drag.members.forEach(member=>{const q=pieces[member];q.group.position.copy(p.group.position);q.group.scale.setScalar(size);});
@@ -628,15 +724,16 @@ export async function createViewer(host,selection={itemId:'C001',grade:1}) {
       scrub(e);return;
     }
     const point=planePoint(e),p=pieces[drag.i];
-    p.group.position.copy(point.clone().sub(drag.offset));p.group.position.y=.08;
-    const center=centroid(p).multiplyScalar(size).add(p.group.position);
-    p.group.position.x+=THREE.MathUtils.clamp(center.x,-2,2)-center.x;
-    p.group.position.z+=THREE.MathUtils.clamp(center.z,-2.35,1.2)-center.z;
+    drag.lastPoint.copy(point);
+    p.group.position.copy(point.clone().sub(drag.offset));
+    const r=renderer.domElement.getBoundingClientRect();
+    if(e.clientY<r.top+r.height*(628-116)/668)drag.enteredBench=true;
+    if(drag.enteredBench)constrainDragged();
     const old=repair.step;
-    const attached=repair.place(drag.i,p.group.position.x,p.group.position.z,Math.min(.6,24*(workCamera.right-workCamera.left)/renderer.domElement.clientWidth));
+    const attached=placeDragged();
     drag.members=repair.members(drag.i);
     const place=repair.placements[drag.i];
-    drag.members.forEach(member=>{pieces[member].group.position.set(place.x,.08,place.z);pieces[member].group.scale.setScalar(size);});
+    drag.members.forEach(member=>{pieces[member].group.position.set(place.x,place.y??.08,place.z);pieces[member].group.scale.setScalar(size);});
     if(attached){
       // Preserve the current grab point after magnetic alignment, so the newly
       // merged group immediately follows the hand without splitting again.
@@ -649,7 +746,6 @@ export async function createViewer(host,selection={itemId:'C001',grade:1}) {
   function endDrag(e,cancelled=false){
     const forced=cancelled&&e.pointerId===undefined;
     if(!forced&&!pointers.has(e.pointerId))return;
-    if(drag?.pan){panMode=false;notify({positionMode:false});}
     if(forced){
       for(const id of pointers.keys())try{renderer.domElement.releasePointerCapture(id);}catch{}
       pointers.clear();
@@ -659,10 +755,10 @@ export async function createViewer(host,selection={itemId:'C001',grade:1}) {
       lockedUntil=performance.now()+1400;
       notify({handoff:true});
     }
-    if(drag&&!drag.brush&&!drag.orbit&&repair?.step==='assemble'){
-      const p=pieces[drag.i],r=renderer.domElement.getBoundingClientRect(),old=repair.step;
+    if(drag&&!drag.brush&&!drag.orbit&&!drag.pan&&repair?.step==='assemble'){
+      const old=repair.step;
       if(!cancelled){
-        repair.place(drag.i,p.group.position.x,p.group.position.z,Math.min(.6,24*(workCamera.right-workCamera.left)/r.width));
+        placeDragged();
         announce(old,repair.active,true,e);
       }
     }
@@ -670,6 +766,42 @@ export async function createViewer(host,selection={itemId:'C001',grade:1}) {
   }
   renderer.domElement.addEventListener('pointerup',e=>endDrag(e));
   renderer.domElement.addEventListener('pointercancel',e=>endDrag(e,true));
+  function placeDragged(){
+    const p=pieces[drag.i],current=p.group.position;
+    const project=v=>dish.localToWorld(v.clone()).project(workCamera);
+    const a=project(current),r=renderer.domElement.getBoundingClientRect();
+    let nearest=null,distance=24;
+    for(const member of repair.members(drag.i))for(const neighbour of repair.neighbours[member]){
+      const target=repair.placements[neighbour];
+      if(!target||repair.groups[neighbour]===repair.groups[drag.i])continue;
+      const b=project(new THREE.Vector3(target.x,target.y??.08,target.z));
+      const d=Math.hypot((a.x-b.x)*r.width/2,(a.y-b.y)*r.height/2);
+      if(d<distance){nearest=target;distance=d;}
+    }
+    if(nearest)current.set(nearest.x,nearest.y??.08,nearest.z);
+    return repair.place(drag.i,current.x,current.z,.01,current.y);
+  }
+  function constrainDragged(){
+    const p=pieces[drag.i],r=renderer.domElement.getBoundingClientRect();
+    const bounds=new THREE.Box3();
+    for(const member of drag.members){
+      const q=pieces[member];q.group.position.copy(p.group.position);q.group.scale.setScalar(size);
+      q.group.updateMatrixWorld(true);
+      for(const m of generic?q.meshes:[q.group.children[0]])bounds.expandByObject(m);
+    }
+    const projected=[];
+    for(const x of [bounds.min.x,bounds.max.x])for(const y of [bounds.min.y,bounds.max.y])for(const z of [bounds.min.z,bounds.max.z]){
+      const v=new THREE.Vector3(x,y,z).project(workCamera);projected.push({x:(v.x+1)*195,y:116+(1-v.y)*334});
+    }
+    const minX=Math.min(...projected.map(v=>v.x)),maxX=Math.max(...projected.map(v=>v.x));
+    const minY=Math.min(...projected.map(v=>v.y)),maxY=Math.max(...projected.map(v=>v.y));
+    const dx=minX<52?52-minX:maxX>338?338-maxX:0,dy=minY<280?280-minY:maxY>628?628-maxY:0;
+    if(dx||dy){
+      const origin=dish.localToWorld(p.group.position.clone()),next=origin.clone();
+      next.x+=dx*5.4/390;next.z+=dy*5.4/390;
+      p.group.position.add(dish.worldToLocal(next).sub(dish.worldToLocal(origin)));
+    }
+  }
   function begin(entrance=false) {
     host.dataset.moving='true';
     entering=entrance; startTime=performance.now();
@@ -708,6 +840,8 @@ export async function createViewer(host,selection={itemId:'C001',grade:1}) {
     workCamera.left=-2.7;workCamera.right=2.7;
     workCamera.top=2.7*height/width;workCamera.bottom=-workCamera.top;workCamera.updateProjectionMatrix();
     fitWorkCamera();
+    fitHomeCamera(width,height);
+    if(view==='home')layoutHomeCanonical();
     renderer.render(scene,activeCamera());
   }
   const resizeObserver=new ResizeObserver(resize);resizeObserver.observe(host); resize();
@@ -723,7 +857,7 @@ export async function createViewer(host,selection={itemId:'C001',grade:1}) {
       const elapsed=(now-startTime)/1000;
       if(still||elapsed>1.35+.225) host.dataset.moving='false';
       if(repair&&view==='work'){repairLayout(now);}
-      else { dish.matrixAutoUpdate=true;porcelainTray.visible=false;for(const p of pieces) {
+      else { if(view==='home')resetHomeRoot();dish.matrixAutoUpdate=true;porcelainTray.visible=false;for(const p of pieces) {
         if(p.group.parent!==dish)dish.add(p.group);
         if(generic){p.content.matrix.copy(generic.finishMatrix);p.poseTarget=null;p.content.matrixWorldNeedsUpdate=true;shadow.position.y=generic.minY-.025;}
         const phase=(now/1000)%6;
@@ -746,6 +880,7 @@ export async function createViewer(host,selection={itemId:'C001',grade:1}) {
       pedestal.visible=false;
       shadow.visible=camera.position.y>controls.target.y && dish.rotation.x<.8;
       }
+      if(view!=='work')updateAssemblyGuides();
       renderer.render(scene,activeCamera());
     }
     requestAnimationFrame(render);
@@ -754,13 +889,12 @@ export async function createViewer(host,selection={itemId:'C001',grade:1}) {
   return {
     ready,
     dispose(){
-      disposed=true;resizeObserver.disconnect();controls.dispose();generic?.dispose();
+      disposed=true;guideLayer.remove();resizeObserver.disconnect();controls.dispose();generic?.dispose();
       scene.traverse(mesh=>{mesh.geometry?.dispose();for(const mat of Array.isArray(mesh.material)?mesh.material:mesh.material?[mesh.material]:[])mat.dispose();});
       maps.forEach(m=>[m.tex,m.edgeTexture,m.backTexture,m.roughTexture,m.glowTexture].forEach(t=>t.dispose()));
       paintedMap.dispose();backMap.dispose();env.texture.dispose();renderer.dispose();
     },
     renderNow() { resize(); },
-    setPanMode(value){panMode=Boolean(value);},
     resetWorkPosition(){benchPan.x=benchPan.z=0;workOffset.set(0,0,0);workOrientation.identity();workRotated=false;},
     getWorkBounds(){
       scene.updateMatrixWorld(true);const box=new THREE.Box3();
@@ -773,6 +907,7 @@ export async function createViewer(host,selection={itemId:'C001',grade:1}) {
     },
     setPaused(value) { paused=value; controls.enabled=!value&&view==='work'&&(!repair||repair.step==='finished');if(value)endDrag({},true); },
     setRepair(model,callback){repair=model;notify=callback;cleanHandoff=null;collectUntil=0;paintRepair();},
+    setAssemblyGuide(enabled){assemblyGuide=!!enabled;updateAssemblyGuides();},
     getRepairCallback(){return notify;},
     getSoilStats(){return generic?pieces.map(p=>({piece:p.i,alphaPixels:generic.surfaces.filter(s=>s.piece===p.i).reduce((sum,s)=>sum+s.pixels.data.reduce((n,v,i)=>n+(i%4===3&&v>0?1:0),0),0)})):maps.map(m=>({piece:m.piece,alphaPixels:m.soilImage.data.reduce((n,v,i)=>n+(i%4===3&&v>0?1:0),0)}));},
     getSurfaceCanvases(){return generic?generic.surfaces.map(s=>({front:s.canvas,back:s.base,edge:s.soil})):maps.map(m=>({front:m.canvas,back:m.backCanvas,edge:m.edgeCanvas}));},
@@ -780,10 +915,23 @@ export async function createViewer(host,selection={itemId:'C001',grade:1}) {
     getSpatialState(){
       scene.updateMatrixWorld(true);
       return {camera:workCamera.position.toArray(),orientation:workOrientation.toArray(),pivot:workPivot.toArray(),
+        guides:ghosts.map(g=>g.group.visible),
         trayMatrix:porcelainTray.matrixWorld.toArray(),pedestalVisible:pedestal.visible,pieces:pieces.map(p=>({
         i:p.i,position:p.group.position.toArray(),scale:p.group.scale.x,pose:p.content?.matrix.toArray(),
         bounds:new THREE.Box3().setFromObject(p.group,true).getSize(new THREE.Vector3()).toArray()
       })),trayFits:trayFits.map(f=>({...f})),columns};
+    },
+    getDragAnchor(){
+      if(!drag?.grab)return null;
+      const p=pieces[drag.i],v=p.group.localToWorld(drag.grab.clone()).project(workCamera),r=renderer.domElement.getBoundingClientRect();
+      return {i:drag.i,x:r.left+(v.x+1)*r.width/2,y:r.top+(1-v.y)*r.height/2};
+    },
+    getDragTarget(){
+      if(!drag?.grab)return null;
+      const v=drag.grab.clone().multiplyScalar(size).add(assemblyAnchor());
+      dish.localToWorld(v).project(workCamera);
+      const r=renderer.domElement.getBoundingClientRect();
+      return {x:r.left+(v.x+1)*r.width/2,y:r.top+(1-v.y)*r.height/2};
     },
     refreshRepair(){paintRepair();},
     getRepairPoints(){
@@ -791,7 +939,7 @@ export async function createViewer(host,selection={itemId:'C001',grade:1}) {
       const r=renderer.domElement.getBoundingClientRect();
       const screen=(v)=>{v.project(activeCamera());return {x:r.left+(v.x+1)/2*r.width,y:r.top+(1-v.y)/2*r.height};};
       const anchor=repair?.joined.findIndex(Boolean),place=repair?.placements[anchor];
-      const target=place?new THREE.Vector3(place.x,0,place.z):diskTarget;
+      const target=place?new THREE.Vector3(place.x,place.y??.08,place.z):new THREE.Vector3(0,.08,-.65);
       // A curved wall's bounding-box centre can be empty air. Automation must
       // grab a genuinely visible surface, just as a player does.
       const grabs=pieces.map(p=>{
@@ -835,6 +983,10 @@ export async function createViewer(host,selection={itemId:'C001',grade:1}) {
         rotationStart=dish.rotation.x; liftStart=dish.position.y; flipTarget=0; rotationTime=performance.now(); begin();
         if(viewChanged)resetCamera();
       }
+      if(view==='home'){
+        layoutHomeCanonical();fitHomeCamera(host.clientWidth,host.clientHeight);
+        renderer.render(scene,homeCamera);
+      }
     },
     flip() {
       rotationStart=dish.rotation.x; flipTarget=flipTarget?0:Math.PI;
@@ -843,6 +995,15 @@ export async function createViewer(host,selection={itemId:'C001',grade:1}) {
       return Boolean(flipTarget);
     },
     replay() { rotationStart=dish.rotation.x; liftStart=dish.position.y; flipTarget=0; rotationTime=performance.now(); begin(true); },
+    getHomeDisplay(){
+      dish.updateMatrixWorld(true);
+      const bounds=new THREE.Box3();
+      for(const p of pieces)for(const m of generic?p.meshes:[p.group.children[0]])bounds.expandByObject(m);
+      const projected=bounds.clone().applyMatrix4(homeCamera.matrixWorldInverse).applyMatrix4(homeCamera.projectionMatrix);
+      return {itemId,grade,view,assembled,frame:dish.matrix.toArray(),bounds:{min:projected.min.toArray(),max:projected.max.toArray()},
+        pieces:pieces.map(p=>({i:p.i,position:p.group.position.toArray(),scale:p.group.scale.toArray(),
+          pose:p.content?.matrix.toArray(),canonicalPose:generic?.finishMatrix.toArray(),caps:p.caps.some(m=>m.visible)}))};
+    },
     getInfo() { return {itemId,grade,assetSource:'art-library',pieces:pieces.length,assembled,view,flipped:Boolean(flipTarget),renderer:'WebGL'}; }
   };
 }

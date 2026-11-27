@@ -7,6 +7,7 @@ import {createArtifact,disposeArtifact} from '../../art-library/src/models.mjs';
 import {platePieces,bakePlateMaps} from './plate-asset-adapter.mjs';
 import {artifactPieces} from './artifact-asset-adapter.mjs';
 import {applyAssetTextures} from './asset-textures.mjs';
+import {applyArtifactCondition,conditionLabel} from './condition-appearance.mjs';
 import {setRepairDomain} from './repair-domain.mjs';
 import {RepairModel,cells as plateCells,seams as plateSeams} from './repair-model.mjs';
 import {createCleanAtlas,paintSoil,surfaceDepth} from './clean-surface.mjs';
@@ -16,9 +17,13 @@ import {repairIdentity} from './repair-identity.mjs';
 import {interpolatePose} from './work-pose.mjs';
 import {trayFit} from './tray-fit.mjs';
 import {assemblyDragPoint} from './drag-plane.mjs';
+import {fitBench} from './bench-layout.mjs';
+import {jointAppearance} from './joint-appearance.mjs';
+import {latestCompleted} from './recent-artifact.mjs';
 const browserWindow=globalThis.window||globalThis;
 browserWindow.ToolFeel={toolFeel,glaze};
 browserWindow.repairIdentity=repairIdentity;
+browserWindow.latestCompletedArtifact=latestCompleted;
 
 // Original ceramic model and painted texture; no game state or remote assets.
 function paintCeramic(bottom = false) {
@@ -108,6 +113,8 @@ export async function createViewer(host,selection={itemId:'C001',grade:1}) {
   const dish = new THREE.Group(); scene.add(dish);
   const fixedPieces=new THREE.Group();scene.add(fixedPieces);
   const workOrientation=new THREE.Quaternion(),workPivot=new THREE.Vector3(),workOffset=new THREE.Vector3();
+  let benchStage='',panMode=false;
+  const benchPan={x:0,z:0};
   let textureLoaded, textureFailed;
   const frontReady=new Promise((resolve,reject)=>{textureLoaded=resolve;textureFailed=reject;});
   const paintedMap = new THREE.TextureLoader().load(window.__ARTIFACT_TEXTURES?.[`${itemId}_G${grade}`]?.inner||porcelainTexture,textureLoaded,undefined,textureFailed);
@@ -167,6 +174,7 @@ export async function createViewer(host,selection={itemId:'C001',grade:1}) {
     const canvas=document.createElement('canvas');canvas.width=canvas.height=512;
     const tex=new THREE.CanvasTexture(canvas);tex.colorSpace=THREE.SRGBColorSpace;
     const mat=new THREE.MeshPhysicalMaterial({map:tex,roughness:.8,clearcoat:.15,clearcoatRoughness:.5,envMapIntensity:.35,side:THREE.DoubleSide});
+    mat.userData.finish={roughness:.5,clearcoat:.62};
     const edgeCanvas=document.createElement('canvas');edgeCanvas.width=edgeCanvas.height=512;
     const edgeTexture=new THREE.CanvasTexture(edgeCanvas);edgeTexture.colorSpace=THREE.SRGBColorSpace;
     const edgeMaterial=new THREE.MeshStandardMaterial({map:edgeTexture,roughness:.85,side:THREE.DoubleSide});
@@ -226,9 +234,13 @@ export async function createViewer(host,selection={itemId:'C001',grade:1}) {
   porcelainTray.visible=false;
   const centroid=p=>generic?p.centroid.clone().applyMatrix4(p.content.matrix):new THREE.Vector3(Math.sin(p.center)*.86,0,Math.cos(p.center)*.86);
   function activeCamera(){return view==='home'?homeCamera:repair&&repair.step!=='finished'?workCamera:camera;}
+  let lastCondition=null;
   function paintRepair(model=repair){
+    const condition=model?.step==='finished'?model.condition:selection.displayOnly?selection.condition:null;
     const repair=model||(selection.displayOnly?{step:'finished',cleanDepth:[],polished:[]}:null);
-    if(generic){generic.paint(repair);return;}
+    if(lastCondition!==null&&condition==null)applyArtifactCondition(dish,null);
+    lastCondition=condition??null;
+    if(generic){generic.paint(repair);if(condition!=null)applyArtifactCondition(dish,condition);return;}
     if(!paintedMap.image?.width||!backMap.image?.width||paintedMap.image.complete===false||backMap.image.complete===false)return;
     for(const m of maps){
       const shiny=repair?.step==='finished'?1:repair?.step==='polish'?repair.progress:0;
@@ -248,7 +260,7 @@ export async function createViewer(host,selection={itemId:'C001',grade:1}) {
         paintSoil(m.soilImage.data,m.atlas,repair.cleanDepth,m.piece);
         m.dirt.getContext('2d').putImageData(m.soilImage,0,0);
         c.drawImage(m.dirt,0,0);
-        if(['fill','scrape','polish'].includes(repair.step)){
+        if(['fill','scrape'].includes(repair.step)){
           c.lineCap='round';
           seams.forEach((s,j)=>{
             const r1=Math.max(0,s.r-.035),r2=s.r+.035,a=fracturePoint(s.piece,r1),b=fracturePoint(s.piece,r2);
@@ -256,9 +268,14 @@ export async function createViewer(host,selection={itemId:'C001',grade:1}) {
               c.strokeStyle='rgba(104,87,59,.24)';c.lineWidth=7;
               c.beginPath();c.moveTo(px(a.x)+1.2,pz(a.z)+1.8);c.lineTo(px(b.x)+1.2,pz(b.z)+1.8);c.stroke();
             }
-            c.strokeStyle=repair.scraped[j]?'#e9dfc6':repair.filled[j]?'#f9efd4':'#71654f';
-            c.lineWidth=repair.scraped[j]?1.3:repair.filled[j]?6:2.4;
+            const appearance=jointAppearance({filled:repair.filled[j],scraped:repair.scraped[j],stage:repair.step});
+            c.strokeStyle=`rgb(${appearance.color.join(',')})`;
+            c.lineWidth=appearance.width;
             c.beginPath();c.moveTo(px(a.x),pz(a.z));c.lineTo(px(b.x),pz(b.z));c.stroke();
+            if(repair.filled[j]&&!repair.scraped[j]){
+              c.strokeStyle='#ffdc8c';c.lineWidth=3;
+              c.beginPath();c.moveTo(px(a.x),pz(a.z));c.lineTo(px(b.x),pz(b.z));c.stroke();
+            }
           });
         }
         if(repair.step==='polish'){
@@ -303,6 +320,7 @@ export async function createViewer(host,selection={itemId:'C001',grade:1}) {
       }
       m.glowTexture.needsUpdate=true;
     }
+    if(condition!=null)applyArtifactCondition(dish,condition);
   }
   ready=ready.then(()=>{
     if(generic){paintRepair();renderer.render(scene,activeCamera());return;}
@@ -318,6 +336,9 @@ export async function createViewer(host,selection={itemId:'C001',grade:1}) {
       notify({valid:true,changed:true,step:repair.step,active:repair.active,progress:repair.progress});
     }
     const step=now<collectUntil?'collect':cleanHandoff?'clean':repair.step;
+    const onBench=['clean','fill','scrape','polish'].includes(step);
+    const stageKey=`${step}:${step==='clean'?repair.active:''}`;
+    if(benchStage!==stageKey){benchStage=stageKey;benchPan.x=benchPan.z=0;panMode=false;workOffset.set(0,0,0);notify({positionMode:false});}
     const active=cleanHandoff?cleanHandoff.piece:repair.active;
     const returning=cleanHandoff?.start!==null&&!!cleanHandoff;
     porcelainTray.visible=['collect','clean','assemble'].includes(step);
@@ -373,10 +394,22 @@ export async function createViewer(host,selection={itemId:'C001',grade:1}) {
       dish.matrix.identity();dish.updateMatrixWorld(true);
       const box=new THREE.Box3();
       for(const p of pieces)if(p.group.parent===dish)for(const mesh of generic?p.meshes:[p.group.children[0]])box.expandByObject(mesh);
-      if(!box.isEmpty()&&!drag&&!workRotated)workPivot.copy(box.getCenter(new THREE.Vector3()));
-      dish.matrix.makeTranslation(workOffset.x+workPivot.x,workOffset.y+workPivot.y,workOffset.z+workPivot.z)
+      if(onBench&&!box.isEmpty()){
+        workPivot.copy(box.getCenter(new THREE.Vector3()));
+        dish.matrix.makeRotationFromQuaternion(workOrientation)
+          .multiply(new THREE.Matrix4().makeTranslation(-workPivot.x,-workPivot.y,-workPivot.z));
+        dish.updateMatrixWorld(true);
+        const oriented=new THREE.Box3();
+        for(const p of pieces)if(p.group.parent===dish)for(const mesh of generic?p.meshes:[p.group.children[0]])oriented.expandByObject(mesh);
+        const fit=fitBench(oriented,benchPan);Object.assign(benchPan,fit.pan);
+        dish.matrix.premultiply(new THREE.Matrix4().makeScale(fit.scale,fit.scale,fit.scale))
+          .premultiply(new THREE.Matrix4().makeTranslation(fit.x,0,fit.z));
+      }else{
+        if(!box.isEmpty()&&!drag&&!workRotated)workPivot.copy(box.getCenter(new THREE.Vector3()));
+        dish.matrix.makeTranslation(workOffset.x+workPivot.x,workOffset.y+workPivot.y,workOffset.z+workPivot.z)
         .multiply(new THREE.Matrix4().makeRotationFromQuaternion(workOrientation))
         .multiply(new THREE.Matrix4().makeTranslation(-workPivot.x,-workPivot.y,-workPivot.z));
+      }
       dish.matrixWorldNeedsUpdate=true;dish.updateMatrixWorld(true);
     }
     else{
@@ -414,6 +447,10 @@ export async function createViewer(host,selection={itemId:'C001',grade:1}) {
   }
   function announce(oldStep,oldActive,valid,e){
     if(valid){
+      if(oldStep!==repair.step){
+        drag=null;lastSample=null;
+        notify({toolStageComplete:true,completedStep:oldStep});
+      }
       visualDirty=true;
       if(oldStep!==repair.step||oldActive!==repair.active){
         fitWorkCamera();
@@ -430,6 +467,17 @@ export async function createViewer(host,selection={itemId:'C001',grade:1}) {
       }
     }
     notify({step:repair.step,active:repair.active,progress:repair.progress,valid,changed:oldStep!==repair.step||oldActive!==repair.active,x:e?.clientX,y:e?.clientY});
+  }
+  function toolSnapshot(tool){
+    return tool.usage==='consumable'&&!tool.reserved?repair.snapshot():null;
+  }
+  function commitTool(valid,tool,snapshot,step){
+    if(!valid||!snapshot)return valid;
+    const result=window.WorkshopTools?.beginUse(tool.id,selection.batchId||'starter',step);
+    if(result?.ok)return true;
+    Object.assign(repair,new RepairModel(snapshot));
+    notify({toolRejected:true,message:result?.message||'工具保存未成功，请重试。'});
+    return false;
   }
   function ownerAt(h,step){
     if(generic)return generic.contactOwner(h,step);
@@ -479,8 +527,10 @@ export async function createViewer(host,selection={itemId:'C001',grade:1}) {
     brushSpeed=(brushSpeed+speed)*.5;
     const radius=(oldStep==='clean'?22:18)*tool.radius;
     const contacts=surfaceContacts(e,lastPoint&&lastSample,radius*scale,oldStep);
-    const valid=repair.surfaceStroke(contacts,travel,radius,tool.strength);
-    const contact=contacts.length>0;
+    const snapshot=toolSnapshot(tool);
+    const valid=commitTool(repair.surfaceStroke(contacts,travel,radius,tool.strength,tool.id),tool,snapshot,oldStep);
+    const endpoint=hit(e);
+    const contact=contacts.length>0&&(oldStep!=='clean'||endpoint?.object.userData.piece===oldActive);
     lastPoint=contact&&repair.step===oldStep&&repair.active===oldActive?new THREE.Vector3():null;
     lastSample={x:e.clientX,y:e.clientY,time:now};
     notify({x:e.clientX,y:e.clientY,feedback:true,kind:oldStep,equipped:tool.id,rubbing:speed>8&&contact,speed:brushSpeed,dx,dy,soil:valid?1:.2});
@@ -504,11 +554,13 @@ export async function createViewer(host,selection={itemId:'C001',grade:1}) {
     brushSpeed=brushSpeed*.5+speed*.5;
     lastSample={x:e.clientX,y:e.clientY,time:now};
     let valid=false;
+    const snapshot=toolSnapshot(tool);
     if(lastPoint){
       const d=Math.hypot(lastPoint.x-point.x,lastPoint.z-point.z),n=Math.ceil(d/(radius*.45));
       for(let j=1;j<=n&&repair.step===oldStep&&repair.active===oldActive;j++)
-        valid=repair.stroke(lastPoint.x+(point.x-lastPoint.x)*j/n,lastPoint.z+(point.z-lastPoint.z)*j/n,radius,1,oldStep==='fill'?.105*tool.tolerance:.105)||valid;
-    }else if(oldStep==='fill')valid=repair.stroke(point.x,point.z,radius,1,.105*tool.tolerance);
+        valid=repair.stroke(lastPoint.x+(point.x-lastPoint.x)*j/n,lastPoint.z+(point.z-lastPoint.z)*j/n,radius,1,oldStep==='fill'?.105*tool.tolerance:.105,tool.id)||valid;
+    }
+    valid=commitTool(valid,tool,snapshot,oldStep);
     lastPoint=oldStep===repair.step&&oldActive===repair.active?point:null;
     if(['fill','scrape','polish'].includes(oldStep)){
       const contact=['fill','scrape'].includes(oldStep)?seams.some(s=>Math.hypot(s.x-point.x,s.z-point.z)<.105*(oldStep==='fill'?tool.tolerance:1)):!!h;
@@ -531,7 +583,7 @@ export async function createViewer(host,selection={itemId:'C001',grade:1}) {
     dish.updateMatrixWorld(true);
     const box=new THREE.Box3();
     for(const p of pieces)if(p.group.parent===dish)for(const mesh of generic?p.meshes:[p.group.children[0]])box.expandByObject(mesh);
-    if(!box.isEmpty()){
+    if(!box.isEmpty()&&repair.step==='assemble'){
       const next=box.getCenter(new THREE.Vector3()).applyMatrix4(dish.matrixWorld.clone().invert());
       const delta=workPivot.clone().sub(next);
       workOffset.add(delta.clone().sub(delta.applyQuaternion(workOrientation)));
@@ -547,6 +599,9 @@ export async function createViewer(host,selection={itemId:'C001',grade:1}) {
     pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
     e.preventDefault();renderer.domElement.setPointerCapture(e.pointerId);
     const h=toolHit(e),old=repair.step;
+    if(['clean','fill','scrape','polish'].includes(old)&&(e.button===1||panMode)){
+      drag={pan:true};lastPoint=null;lastSample=null;notify({tool:false});return;
+    }
     if(canOrbit()&&(pointers.size>1||e.button===2||e.shiftKey||e.altKey||old==='assemble'&&!h)){drag={orbit:true};lastPoint=null;lastSample=null;notify({tool:false});return;}
     if(old==='collect'){
       if(h){const valid=repair.collect(h.object.userData.piece);announce(old,repair.active,valid,e);}
@@ -572,6 +627,11 @@ export async function createViewer(host,selection={itemId:'C001',grade:1}) {
     const prior=pointers.get(e.pointerId);
     if(prior)pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
     if(!inputAllowed()||!drag)return;
+    if(drag.pan){
+      if(prior){const unit=5.4/renderer.domElement.getBoundingClientRect().width;
+        benchPan.x+=(e.clientX-prior.x)*unit;benchPan.z+=(e.clientY-prior.y)*unit;}
+      return;
+    }
     if((e.buttons&2)&&canOrbit()&&!drag.orbit){
       drag={orbit:true};lastPoint=null;lastSample=null;notify({tool:false});
     }
@@ -602,6 +662,7 @@ export async function createViewer(host,selection={itemId:'C001',grade:1}) {
   function endDrag(e,cancelled=false){
     const forced=cancelled&&e.pointerId===undefined;
     if(!forced&&!pointers.has(e.pointerId))return;
+    if(drag?.pan){panMode=false;notify({positionMode:false});}
     if(forced){
       for(const id of pointers.keys())try{renderer.domElement.releasePointerCapture(id);}catch{}
       pointers.clear();
@@ -713,12 +774,23 @@ export async function createViewer(host,selection={itemId:'C001',grade:1}) {
       paintedMap.dispose();backMap.dispose();env.texture.dispose();host.release();
     },
     renderNow() { resize(); },
+    setPanMode(value){panMode=Boolean(value);},
+    resetWorkPosition(){benchPan.x=benchPan.z=0;workOffset.set(0,0,0);workOrientation.identity();workRotated=false;},
+    getWorkBounds(){
+      scene.updateMatrixWorld(true);const box=new THREE.Box3();
+      for(const p of pieces)if(p.group.parent===dish)for(const mesh of generic?p.meshes:[p.group.children[0]])box.expandByObject(mesh);
+      const points=[];for(const x of [box.min.x,box.max.x])for(const y of [box.min.y,box.max.y])for(const z of [box.min.z,box.max.z]){
+        const q=new THREE.Vector3(x,y,z).project(workCamera);points.push({x:(q.x+1)*195,y:116+(1-q.y)*334});
+      }
+      return {minX:Math.min(...points.map(p=>p.x)),maxX:Math.max(...points.map(p=>p.x)),
+        minY:Math.min(...points.map(p=>p.y)),maxY:Math.max(...points.map(p=>p.y)),pan:{...benchPan}};
+    },
     setPaused(value) { paused=value; controls.enabled=!value&&view==='work'&&(!repair||repair.step==='finished');if(value)endDrag({},true); },
     setRepair(model,callback){repair=model;notify=callback;cleanHandoff=null;collectUntil=0;paintRepair();},
     getRepairCallback(){return notify;},
     getSoilStats(){return generic?pieces.map(p=>({piece:p.i,alphaPixels:generic.surfaces.filter(s=>s.piece===p.i).reduce((sum,s)=>sum+s.pixels.data.reduce((n,v,i)=>n+(i%4===3&&v>0?1:0),0),0)})):maps.map(m=>({piece:m.piece,alphaPixels:m.soilImage.data.reduce((n,v,i)=>n+(i%4===3&&v>0?1:0),0)}));},
     getSurfaceCanvases(){return generic?generic.surfaces.map(s=>({front:s.canvas,back:s.base,edge:s.soil})):maps.map(m=>({front:m.canvas,back:m.backCanvas,edge:m.edgeCanvas}));},
-    getGlaze(){const m=generic?.surfaces[0]?.material||maps[0].mat;return {clearcoat:m.clearcoat,clearcoatRoughness:m.clearcoatRoughness,envMapIntensity:m.envMapIntensity};},
+    getGlaze(){const m=generic?.surfaces[0]?.material||maps[0].mat;return {roughness:m.roughness,clearcoat:m.clearcoat,clearcoatRoughness:m.clearcoatRoughness,envMapIntensity:m.envMapIntensity,condition:m.userData.conditionAppearance?.condition??null};},
     getSpatialState(){
       scene.updateMatrixWorld(true);
       return {camera:workCamera.position.toArray(),orientation:workOrientation.toArray(),pivot:workPivot.toArray(),
@@ -789,5 +861,5 @@ export async function createViewer(host,selection={itemId:'C001',grade:1}) {
   };
 }
 
-browserWindow.Ceramic3D={createViewer};
+browserWindow.Ceramic3D={createViewer,conditionLabel};
 browserWindow.RepairModel=RepairModel;

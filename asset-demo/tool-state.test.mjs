@@ -10,9 +10,9 @@ const make=(wallet=300,sold=true)=> {
 test('only encountered offers can be bought, reserve and one-time payment',()=>{
   const locked=make(300,false);
   assert.equal(locked.tools.buy('watergun').ok,false);
-  const poor=make(149);assert.equal(poor.tools.buy('M1-0-0','visit').ok,false);
-  assert.equal(poor.data.wallet,149);
-  const s=make(150);assert.equal(s.tools.buy('M1-0-0','visit').ok,true);
+  const poor=make(69);assert.equal(poor.tools.buy('M1-0-0','visit').ok,false);
+  assert.equal(poor.data.wallet,69);
+  const s=make(70);assert.equal(s.tools.buy('M1-0-0','visit').ok,true);
   assert.equal(s.data.wallet,60);
   assert.equal(s.tools.buy('M1-0-0','visit').ok,false);assert.equal(s.data.wallet,60);
   assert.equal(s.tools.equip('clean','watergun').ok,true);
@@ -37,21 +37,22 @@ test('trial binds to one piece across reload, does not cost coins',()=>{
 });
 test('random offers can restock consumables without revealing a separate catalog',()=>{
   const s=make(1000);
-  assert.equal(s.data.stock.M1.flat().filter(l=>l.kind==='tool').length,1);
+  assert.equal(s.data.stock.M1.flat().filter(l=>l.kind==='tool').length,3);
   assert.equal(s.tools.stock,undefined);
   s.tools.buy('M1-0-0','visit');
   s.populateToolOffers(s.data,{id:'M1'});
-  assert.equal(s.data.stock.M1[0][0].toolId,'watergun');
+  assert.equal(s.data.stock.M1[0][0].toolId,'scraper');
   assert.equal(s.tools.buy('M1-0-0','stale').ok,false);
   s.data.session.stallIndex=1;
   assert.equal(s.tools.buy('M1-0-0','visit').ok,false);
-  assert.equal(TOOL_DEFINITIONS.polishcloth.price,180);
+  assert.equal(TOOL_DEFINITIONS.polishcloth.price,22);
   assert.equal(s.tools.equip('polish','watergun').ok,false);
 });
 
 test('consumables stack and first use binds one copy to one artifact stage',()=>{
   const s=make(1000);
   s.tools.buy('M1-0-0','visit');
+  s.populateToolOffers(s.data,{id:'M1'});
   s.populateToolOffers(s.data,{id:'M1'});
   s.tools.buy('M1-0-0','visit');
   assert.equal(s.data.tools.quantities.watergun,2);
@@ -104,16 +105,14 @@ test('failed saves and malformed use cannot spend copies or grant a free effect'
   assert.equal(s.tools.grantTestKit().ok,false);
   assert.equal(s.data.tools.quantities.gluepen,0);
 });
-test('a visit can contain no tool and each available tool can be encountered',()=>{
-  for(let i=0;i<4;i++){
-    const s=make(1000);let calls=0;
-    attachTools(s,{random:()=>[0,(i+.1)/4,.9][calls++]});
-    s.populateToolOffers(s.data,{id:'M1'});
-    assert.equal(s.data.stock.M1[3][1].toolId,Object.keys(TOOL_DEFINITIONS)[i]);
+test('every visit has two complementary tools with fifty percent third choice',()=>{
+  for(const random of [()=>.9,()=>0]){
+    const s=make(1000);s.data.stock.M1.flat().forEach(l=>{delete l.kind;delete l.toolId;});
+    attachTools(s,{random});s.populateToolOffers(s.data,{id:'M1'});
+    const offers=s.data.stock.M1.flat().filter(l=>l.kind==='tool');
+    assert.equal(offers.length,random()>=.5?2:3);
+    assert.equal(new Set(offers.map(l=>l.toolId)).size,offers.length);
   }
-  const s=make();s.data.stock.M1[0][0]={id:'M1-0-0'};
-  attachTools(s,{random:()=>.9});s.populateToolOffers(s.data,{id:'M1'});
-  assert(!s.data.stock.M1.flat().some(l=>l.kind==='tool'));
 });
 test('malformed tool state cannot grant ownership',()=>{
   const s={data:{wallet:300,repairs:[],tools:{version:1,owned:['bogus'],equipped:{},trial:null}},persist:()=>true};

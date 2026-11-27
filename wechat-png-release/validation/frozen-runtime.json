@@ -1,0 +1,32 @@
+{
+  "scope": "Accepted v5 runtime, image formats only; concurrent economy changes excluded",
+  "runtimeSHA256": "575f1dcdc2d702f00afa499151e1ad73ffa9bbe81e8756cf104e5b7037aba4d0",
+  "colorTransformRemoved": [
+    "packages/home/cabinet-hd.rgba.png",
+    "packages/home/market-hd.rgba.png",
+    "packages/home/settings-hd.rgba.png",
+    "packages/home/wallet-hd.rgba.png",
+    "packages/ui/underlay-market-M1-stall-0-0.rgba.png",
+    "packages/ui-1/underlay-market-M1-stall-0-1.rgba.png",
+    "packages/ui-1/underlay-market-M1-stall-1-1.rgba.png",
+    "packages/ui-1/underlay-market-M1-stall-2-1.rgba.png",
+    "packages/ui-1/underlay-market-M1-stall-3-1.rgba.png",
+    "packages/ui-1/underlay-market-M2-stall-0-0.rgba.png",
+    "packages/ui-1/underlay-market-M3-stall-0-0.rgba.png",
+    "packages/ui-1/underlay-market-M4-stall-0-0.rgba.png",
+    "packages/ui-2/v5-market-M1-stall-3.rgba.png",
+    "packages/ui-2/v5-market-M2-stall-0.rgba.png",
+    "packages/ui-2/v5-market-M3-stall-0.rgba.png",
+    "packages/art-1/R002.png",
+    "packages/art-2/R004.png",
+    "packages/art-2/R006.png",
+    "packages/art-2/R008.png",
+    "packages/ui/repair-tool-blade.png",
+    "packages/ui/repair-tool-brush.png",
+    "packages/ui/repair-tool-glue.png",
+    "packages/ui/repair-tool-scraper.png",
+    "packages/ui/repair-tool-watergun.png",
+    "packages/ui/tool-glyph-gluepen.png",
+    "packages/ui-2/v5-detail.png"
+  ]
+}

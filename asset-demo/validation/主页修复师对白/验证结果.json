@@ -1,0 +1,16 @@
+{
+  "checks": [
+    {
+      "hit": {
+        "face": "restorer-talk",
+        "shoulder": "restorer-talk",
+        "artifact": "stage",
+        "cabinet": "cabinet",
+        "market": "market"
+      }
+    },
+    "keyboard open, Escape close and focus restored; touch open and done close; exact copy; inventory unchanged",
+    "work and market have no dialogue hit area; home repair entry remains usable"
+  ],
+  "errors": []
+}

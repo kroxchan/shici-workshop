@@ -6,9 +6,9 @@
 }
 .scenery{object-fit:fill}
 .home-contact,.home-front{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;transition:opacity .35s}
-.home-contact{z-index:7}
+.home-contact{z-index:5}
 .scenery-motion{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.hand-motion{position:absolute;inset:0;width:100%;height:100%;z-index:7;pointer-events:none;transition:opacity .35s}
+.hand-motion{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none;transition:opacity .35s}
 .app[data-view=work] .hand-motion{opacity:0}
 .home-front{z-index:8}
 .app[data-view=work] .home-contact,.app[data-view=work] .home-front{opacity:0}
@@ -48,3 +48,37 @@
 .app[data-view=home] .primary>*{opacity:0}
 .app[data-view=home] .primary:focus-visible{outline:3px solid #577d92}
 .app[data-view=home] .primary:active{transform:scale(.97)}
+
+/* Follow the painted head and shoulder. The stage (z=6) keeps all vessel input. */
+.restorer-talk{
+  position:absolute;left:72px;top:315px;width:102px;height:140px;z-index:5;
+  padding:0;border:0;background:transparent;cursor:pointer;touch-action:manipulation;
+  clip-path:polygon(32% 0,85% 0,100% 35%,90% 65%,35% 100%,0 100%,0 45%,32% 30%);
+}
+.restorer-talk:focus-visible{background:#fff4ce38;outline:2px solid #577d92;outline-offset:-2px}
+.app:not([data-view=home]) .restorer-talk{display:none}
+
+.restorer-bubble{
+  --speech-ink:#554331;--speech-accent:#835d39;
+  position:absolute;left:148px;top:146px;width:236px;height:132px;z-index:10;
+  padding:20px 18px 16px;pointer-events:none;
+  transform-origin:0 100%;animation:restorer-speak-in 200ms ease-out both;
+}
+.restorer-bubble[hidden],.app:not([data-view=home]) .restorer-bubble{display:none}
+.restorer-bubble-paper{
+  position:absolute;inset:0;width:236px;height:186px;overflow:visible;
+  filter:drop-shadow(1px 4px 3px #56442c24);
+}
+.restorer-bubble p{
+  position:relative;margin:0;color:var(--speech-ink);
+  font-family:"STKaiti","KaiTi","Kaiti SC",serif;font-size:15px;line-height:24px;
+  letter-spacing:.15px;text-wrap:balance;
+}
+.restorer-bubble strong{color:var(--speech-accent);font-weight:700;white-space:nowrap}
+.restorer-bubble p>span{white-space:nowrap}
+@keyframes restorer-speak-in{
+  from{opacity:0;transform:translateY(5px) scale(.97)}
+  to{opacity:1;transform:none}
+}
+.app.reduced .restorer-bubble{animation:none}
+@media(prefers-reduced-motion:reduce){.restorer-bubble{animation:none}}

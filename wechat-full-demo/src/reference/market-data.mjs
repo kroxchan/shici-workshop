@@ -1,10 +1,10 @@
 /* 本模块演示数据。具体费用均为提案，入场收费来自本轮需求。 */
 export const MarketData = Object.freeze({
   markets: [
-    {id:'M1', name:'巷口旧物摊', subtitle:'青石巷口，慢慢淘一淘', threshold:0, entry:5, price:55, range:'普品 · 佳品 · 珍品', odds:[70,25,5,0,0], color:'lane', categories:['CERAMIC','POTTERY','CERAMIC']},
-    {id:'M2', name:'古玩街', subtitle:'沿街老铺，藏着新缘分', threshold:300, entry:15, price:150, range:'普品至名品', odds:[35,45,18,2,0], color:'street', categories:['CERAMIC','POTTERY','CERAMIC']},
-    {id:'M3', name:'河畔雅集', subtitle:'水边雅摊，器形更丰富', threshold:1500, entry:40, price:500, range:'普品至传世品', odds:[10,30,45,14,1], color:'river', categories:['CERAMIC','JADE','BRONZE']},
-    {id:'M4', name:'名家珍藏会', subtitle:'深院藏会，寻一份惊喜', threshold:6000, entry:100, price:1200, range:'佳品至传世品', odds:[0,10,35,45,10], color:'hall', categories:['BRONZE','JADE','CERAMIC']}
+    {id:'M1', name:'巷口旧物摊', subtitle:'青石巷口，慢慢淘一淘', threshold:0, entry:5, price:55, range:'普品 · 佳品 · 珍品', odds:[60,35,5,0,0], color:'lane', categories:['CERAMIC','POTTERY','CERAMIC']},
+    {id:'M2', name:'古玩街', subtitle:'沿街老铺，藏着新缘分', threshold:300, entry:15, price:175, range:'普品至名品', odds:[20,40,35,5,0], color:'street', categories:['CERAMIC','POTTERY','CERAMIC']},
+    {id:'M3', name:'河畔雅集', subtitle:'水边雅摊，器形更丰富', threshold:1500, entry:40, price:570, range:'普品至传世品', odds:[5,20,35,35,5], color:'river', categories:['CERAMIC','JADE','BRONZE']},
+    {id:'M4', name:'名家珍藏会', subtitle:'深院藏会，寻一份惊喜', threshold:6000, entry:100, price:830, range:'佳品至传世品', odds:[0,8,32,48,12], color:'hall', categories:['BRONZE','JADE','CERAMIC']}
   ],
   categories: {
     CERAMIC:{name:'旧瓷碎片', hint:'瓷片表面覆着积土，名称与品质留待拼合完整后揭晓。', art:[0,2,3]},

@@ -119,6 +119,9 @@ const collectionViewport=document.getElementById('collection-viewport');
 window.__COLLECTION_ROOM_HTML=${safeJSON(room)};
 collectionViewport.srcdoc=window.__COLLECTION_ROOM_HTML;
 const store=window.MarketExperience.getStore();
+const inspection=window.MarketAssets.grantInspection(store);
+if(inspection.count)window.WorkshopUI.toast('已收到 '+inspection.count+' 组巡检碎片');
+else if(!inspection.ok)window.WorkshopUI.toast(inspection.message);
 const sync=reward=>{
   window.MarketExperience.updateWallet();
   collectionViewport.contentWindow.postMessage({type:'asset-sync',snapshot:store.collectionSnapshot(),reward},'*');

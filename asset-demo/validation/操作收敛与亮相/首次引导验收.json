@@ -1,0 +1,7 @@
+{
+  "checks": [
+    "first player sees only selected ghost; first snap permanently disables it",
+    "experienced player never sees landing ghost"
+  ],
+  "errors": []
+}

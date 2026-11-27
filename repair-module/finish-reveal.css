@@ -1,58 +1,94 @@
-/* A short cabinet reveal inside the existing artifact stage. */
-.finish-reveal{position:absolute;inset:0;z-index:8;pointer-events:none;overflow:hidden;isolation:isolate}
-.finish-halo{position:absolute;left:45px;top:80px;width:300px;height:300px;color:var(--reveal-color);opacity:var(--reveal-strength)}
-.finish-base-glow{position:absolute;inset:30px;border-radius:50%;background:radial-gradient(ellipse,#fff9e80d 18%,var(--reveal-color) 65%,transparent 74%);opacity:.18;animation:finish-glow 2.6s ease-out both}
-.finish-ring{position:absolute;inset:0;transform:scale(var(--ring-scale));opacity:.6;animation:finish-ring 2.6s cubic-bezier(.22,1,.36,1) both}
-.finish-ring svg{display:block;width:100%;height:100%}
-.finish-ring[data-ring="2"]{color:var(--reveal-accent);animation-delay:90ms}
-.finish-beam{position:absolute;left:142px;top:-15px;width:16px;height:245px;transform-origin:50% 100%;transform:rotate(var(--beam-angle));background:linear-gradient(transparent,var(--reveal-accent) 55%,transparent);opacity:.14;clip-path:polygon(48% 0,52% 0,100% 100%,0 100%);animation:finish-beam 2.6s ease-out both}
+/* Keep the artifact centre clear; the achievement band stays inside the stage. */
+.finish-reveal{position:absolute;inset:0;z-index:auto;pointer-events:none;overflow:hidden}
+.stage:has(>.finish-reveal)>.viewer3d{z-index:1}
+.finish-backlight{position:absolute;left:3%;right:3%;top:4%;bottom:82px;z-index:0;color:var(--light-color);transform-origin:50% 14%;opacity:0;animation:finish-light-open var(--door-duration) cubic-bezier(.22,1,.36,1) var(--light-open-at) both}
+.finish-light-ambient{position:absolute;inset:0;background:linear-gradient(90deg,transparent,var(--light-color) 24%,var(--light-accent) 50%,var(--light-color) 76%,transparent);mask-image:linear-gradient(transparent,#000 24%,#000 60%,transparent);opacity:.38}
+.finish-light-source{position:absolute;left:29%;right:29%;top:7%;height:76%;background:linear-gradient(90deg,transparent,var(--light-accent) 40%,var(--light-accent) 60%,transparent);mask-image:linear-gradient(transparent,#000 18%,#000 57%,transparent);opacity:.72}
+.finish-light-threshold{position:absolute;left:5%;right:5%;bottom:3%;height:28%;background:linear-gradient(90deg,transparent,var(--light-color),var(--light-accent),var(--light-color),transparent);mask-image:linear-gradient(transparent,#000 45%,transparent);transform:skewX(-12deg);opacity:.3}
+.finish-light-sheet{position:absolute;left:36%;top:4%;width:28%;height:92%;background:linear-gradient(90deg,transparent,var(--light-accent),transparent);mask-image:linear-gradient(transparent,#000 27%,#000 57%,transparent);transform:translateX(var(--sheet-x)) skewX(-8deg);opacity:.17}
+.finish-light-ray{position:absolute;left:46%;top:7%;width:8%;height:90%;transform-origin:50% 0;transform:rotate(var(--beam-angle));background:linear-gradient(transparent,var(--light-accent) 22%,var(--light-color) 58%,transparent);clip-path:polygon(43% 0,57% 0,100% 100%,0 100%);opacity:.32}
+.finish-reveal[data-light-style="warm-lamp"] .finish-light-threshold{display:none}
+.finish-reveal[data-light-style="jade-curtains"] .finish-light-sheet{width:46%;left:27%;opacity:.22;transform:translateX(var(--sheet-x)) skewX(14deg)}
+.finish-reveal[data-light-style="silver-canopy"] .finish-light-ambient{background:linear-gradient(180deg,transparent,var(--light-accent) 18%,var(--light-color) 55%,transparent);opacity:.4}
+.finish-reveal[data-light-style="silver-canopy"] .finish-light-ray{height:100%;width:4%;left:48%;opacity:.38}
+.finish-reveal[data-light-style="gilded-fan"] .finish-light-source{left:20%;right:20%;opacity:.8}
+.finish-reveal[data-light-style="gilded-fan"] .finish-light-sheet{transform:translateX(var(--sheet-x)) skewX(18deg);opacity:.2}
+.finish-reveal[data-light-style="imperial-radiance"] .finish-light-ambient{background:linear-gradient(90deg,transparent,#b77827 16%,var(--light-color) 30%,var(--light-accent) 50%,var(--light-color) 70%,#b77827 84%,transparent);opacity:.6}
+.finish-reveal[data-light-style="imperial-radiance"] .finish-light-source{left:15%;right:15%;opacity:.85}
+.finish-reveal[data-light-style="imperial-radiance"] .finish-light-sheet{width:40%;left:30%;opacity:.23;transform:translateX(var(--sheet-x)) skewX(-18deg)}
+.finish-reveal[data-light-style="imperial-radiance"] .finish-light-threshold{opacity:.5}
 .finish-gold-dust{position:absolute;width:2px;height:3px;background:var(--reveal-accent);border-radius:50%;opacity:0;animation:finish-dust 1.8s ease-out var(--dust-delay) both}
-.finish-condition-light{position:absolute;left:45px;top:80px;width:300px;height:300px;color:var(--reveal-accent);pointer-events:none}
-.finish-condition-aura{position:absolute;inset:24px;border-radius:50%;background:radial-gradient(ellipse,transparent 28%,var(--reveal-accent) 64%,transparent 73%);opacity:0;animation:finish-condition-aura 2.6s ease-out both}
-.finish-condition-sweep{position:absolute;inset:36px 12px;border-radius:50%;overflow:hidden}
-.finish-condition-sweep:after{content:"";position:absolute;left:-75%;top:-30%;width:55%;height:160%;background:linear-gradient(90deg,transparent,var(--reveal-accent),#fff9e7,transparent);opacity:0;transform:rotate(22deg);animation:finish-condition-sweep 1s ease-in-out var(--sweep-delay) both}
-.finish-condition-arc{position:absolute;inset:0;opacity:0;transform:scale(var(--arc-scale)) rotate(var(--arc-turn));filter:drop-shadow(0 0 3px var(--reveal-accent));animation:finish-condition-arc 2.6s ease-out both}
-.finish-condition-arc svg{display:block;width:100%;height:100%}
-.finish-condition-star{position:absolute;width:13px;height:13px;margin:-6.5px;color:var(--reveal-accent);opacity:0;filter:drop-shadow(0 0 3px #fff7d6);animation:finish-condition-star 1.05s ease-out var(--star-delay) both}
+.finish-condition-light{position:absolute;left:12%;right:12%;top:17%;bottom:94px;z-index:2;color:var(--reveal-accent);pointer-events:none}
+.finish-condition-sweep{position:absolute;inset:25px 12px;overflow:hidden;mask-image:linear-gradient(transparent,#000 20%,#000 70%,transparent)}
+.finish-condition-sweep:after{content:"";position:absolute;left:-75%;top:-30%;width:55%;height:160%;background:linear-gradient(90deg,transparent,var(--reveal-accent),#fff9e7,transparent);opacity:0;transform:translateX(0) rotate(22deg);animation:finish-condition-sweep 1s ease-in-out var(--sweep-delay) both}
+.finish-condition-ribbon{position:absolute;left:var(--ribbon-x);top:12%;width:8px;height:60%;background:linear-gradient(90deg,transparent,currentColor,transparent);mask-image:linear-gradient(transparent,#000,transparent);opacity:0;transform:skewX(-14deg);animation:finish-condition-ribbon var(--reveal-duration) ease-out both}
+.finish-condition-star{position:absolute;width:13px;height:13px;margin:-6.5px;color:var(--reveal-accent);opacity:0;animation:finish-condition-star 1.05s ease-out var(--star-delay) both}
 .finish-condition-star svg{display:block;width:100%;height:100%}
-.finish-door-frame{position:absolute;left:27px;top:65px;width:336px;height:332px;perspective:650px;border:5px solid var(--door-edge);border-radius:13px 13px 5px 5px;box-shadow:inset 0 0 0 2px var(--door-light),0 4px 7px #3e322322;animation:finish-frame 2.6s ease-out both}
-.finish-door-frame:before{content:"";position:absolute;left:4px;right:4px;top:4px;bottom:4px;border:1px solid var(--door-light);border-radius:5px;pointer-events:none}
-.finish-door{position:absolute;top:0;width:50%;height:100%;backface-visibility:hidden;transform-style:preserve-3d;opacity:1;animation:finish-door-left 700ms cubic-bezier(.22,1,.36,1) 120ms both}
-.finish-door svg{display:block;width:100%;height:100%;filter:drop-shadow(0 2px 2px #35251a33)}
-.finish-door.left{left:0;transform-origin:0 50%}
-.finish-door.right{right:0;transform-origin:100% 50%;animation-name:finish-door-right}
+.finish-door-frame{position:absolute;left:7%;right:7%;top:6%;bottom:88px;z-index:3;perspective:650px;border:5px solid var(--door-edge);border-radius:13px 13px 5px 5px;box-shadow:inset 0 0 0 2px var(--door-light),0 4px 7px #3e322322;animation:finish-frame var(--reveal-duration) ease-out both}
+.finish-door-frame:before{content:"";position:absolute;inset:4px;border:1px solid var(--door-light);border-radius:5px;pointer-events:none}
+.finish-door{position:absolute;top:0;width:50%;height:100%;backface-visibility:hidden;transform-style:preserve-3d;opacity:1;animation-duration:var(--door-duration);animation-timing-function:cubic-bezier(.22,1,.36,1);animation-fill-mode:both}
+.finish-door svg{display:block;width:100%;height:100%}
+.finish-door.left{left:0;transform-origin:0 50%;animation-delay:var(--door-left-at);animation-name:finish-hinge-left}
+.finish-door.right{right:0;transform-origin:100% 50%;animation-delay:var(--door-right-at);animation-name:finish-hinge-right}
 .finish-door.right svg{transform:scaleX(-1)}
-.finish-caption{position:absolute;top:410px;left:20px;right:20px;text-align:center;color:#6e593e;font-size:12px;letter-spacing:1px;animation:finish-caption 2.6s ease-out both;text-shadow:0 1px #fff8df}
+.finish-reveal[data-door-style="stagger"] .finish-door.left{animation-name:finish-stagger-left}
+.finish-reveal[data-door-style="stagger"] .finish-door.right{animation-name:finish-stagger-right}
+.finish-reveal[data-door-style="slide"] .finish-door.left{animation-name:finish-slide-left}
+.finish-reveal[data-door-style="slide"] .finish-door.right{animation-name:finish-slide-right}
+.finish-reveal[data-door-style="fold"] .finish-door.left{animation-name:finish-fold-left}
+.finish-reveal[data-door-style="fold"] .finish-door.right{animation-name:finish-fold-right}
+.finish-reveal[data-door-style="ceremonial"] .finish-door.left{animation-name:finish-ceremonial-left}
+.finish-reveal[data-door-style="ceremonial"] .finish-door.right{animation-name:finish-ceremonial-right}
+.finish-caption{position:absolute;bottom:8px;left:12px;right:12px;height:72px;display:flex;align-items:center;gap:10px;z-index:4;animation:finish-caption 200ms cubic-bezier(.16,1,.3,1) var(--caption-at) both}
+.finish-grade-seal{position:relative;flex:0 1 170px;min-width:0;height:72px;color:var(--seal-light)}
+.finish-grade-seal svg{display:block;width:100%;height:100%;filter:drop-shadow(0 2px 2px #35251a40)}
+.finish-seal-surface{stroke:var(--seal-ink);stroke-width:2}
+.finish-seal-motif{opacity:.85}
+.finish-grade-name{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:Kaiti SC,STKaiti,KaiTi,serif;font-size:38px;font-weight:900;line-height:1;color:var(--seal-ink);text-shadow:0 1px 1px #ffffff20;white-space:nowrap}
+.finish-reveal[data-material="warm-paper"] .finish-seal-motif{stroke:var(--seal-ink)}
+.finish-reveal[data-material="carved-jade"] .finish-grade-seal svg{filter:drop-shadow(0 2px 2px #234f3a55)}
+.finish-reveal[data-material="carved-jade"] .finish-seal-surface{stroke-width:3}
+.finish-reveal[data-material="blue-enamel"] .finish-seal-surface{stroke:var(--reveal-accent);stroke-width:3}
+.finish-reveal[data-material="gilt-bronze"] .finish-seal-surface{stroke:var(--seal-light);stroke-width:4}
+.finish-reveal[data-material="gold-inlaid-wood"] .finish-seal-surface{stroke:var(--seal-light);stroke-width:2.5}
+.finish-reveal[data-material="gold-inlaid-wood"] .finish-grade-name{letter-spacing:-1px}
+.finish-caption-details{display:flex;flex:1;min-width:0;flex-direction:column;align-items:flex-start;gap:5px}
+.finish-condition-badge{display:inline-block;max-width:100%;box-sizing:border-box;padding:5px 10px;border:1px solid #806b4d;border-radius:5px;background:#fff4dc;color:#463722;font-size:14px;font-weight:700;line-height:20px;white-space:nowrap}
+.finish-item-name{display:block;max-width:100%;color:#58422e;background:#fff4dce8;border-radius:3px;padding:1px 5px;font-size:12px;line-height:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #finish-replay{font-size:12px}
-@keyframes finish-door-left{from{transform:rotateY(0)}to{transform:rotateY(-108deg)}}
-@keyframes finish-door-right{from{transform:rotateY(0)}to{transform:rotateY(108deg)}}
-@keyframes finish-glow{0%,8%{opacity:0;transform:scale(.88)}30%,70%{opacity:.18;transform:scale(1)}100%{opacity:0;transform:scale(1.07)}}
-@keyframes finish-ring{0%,12%{opacity:0;transform:scale(calc(var(--ring-scale)*.84)) rotate(-8deg)}35%,72%{opacity:.65;transform:scale(var(--ring-scale)) rotate(0)}100%{opacity:0;transform:scale(calc(var(--ring-scale)*1.07)) rotate(7deg)}}
-@keyframes finish-beam{0%,12%{opacity:0}40%,65%{opacity:.18}100%{opacity:0}}
+@keyframes finish-hinge-left{from{transform:rotateY(0)}to{transform:rotateY(-105deg)}}
+@keyframes finish-hinge-right{from{transform:rotateY(0)}to{transform:rotateY(105deg)}}
+@keyframes finish-stagger-left{0%{transform:rotateY(0)}70%{transform:rotateY(-95deg)}100%{transform:rotateY(-118deg)}}
+@keyframes finish-stagger-right{0%{transform:rotateY(0)}45%{transform:rotateY(35deg)}100%{transform:translateX(8%) rotateY(118deg)}}
+@keyframes finish-slide-left{from{transform:translateX(0)}to{transform:translateX(-112%);opacity:0}}
+@keyframes finish-slide-right{from{transform:translateX(0)}to{transform:translateX(112%);opacity:0}}
+@keyframes finish-fold-left{0%{transform:rotateY(0) scaleX(1)}40%,52%{transform:rotateY(-55deg) scaleX(.85)}100%{transform:rotateY(-145deg) scaleX(.55)}}
+@keyframes finish-fold-right{0%{transform:rotateY(0) scaleX(1)}40%,52%{transform:rotateY(55deg) scaleX(.85)}100%{transform:rotateY(145deg) scaleX(.55)}}
+@keyframes finish-ceremonial-left{0%{transform:rotateY(0)}22%,42%{transform:rotateY(-14deg)}78%{transform:translateX(-16%) rotateY(-80deg)}100%{transform:translateX(-60%) rotateY(-112deg)}}
+@keyframes finish-ceremonial-right{0%{transform:rotateY(0)}22%,42%{transform:rotateY(14deg)}78%{transform:translateX(16%) rotateY(80deg)}100%{transform:translateX(60%) rotateY(112deg)}}
+@keyframes finish-light-open{from{opacity:.03;transform:scaleX(.035)}to{opacity:var(--light-power);transform:scaleX(var(--light-spread))}}
 @keyframes finish-dust{0%{opacity:0;transform:translateY(8px)}30%{opacity:.8}100%{opacity:0;transform:translateY(var(--dust-rise))}}
-@keyframes finish-frame{0%,65%{opacity:1}100%{opacity:0}}
-@keyframes finish-caption{0%,25%{opacity:0;transform:translateY(3px)}40%,80%{opacity:1;transform:none}100%{opacity:0}}
-@keyframes finish-condition-aura{0%,15%{opacity:0;transform:scale(.9)}35%,75%{opacity:var(--condition-shine);transform:scale(1)}100%{opacity:0;transform:scale(1.06)}}
-@keyframes finish-condition-sweep{0%{left:-75%;opacity:0}25%,65%{opacity:var(--condition-shine)}100%{left:130%;opacity:0}}
-@keyframes finish-condition-arc{0%,18%{opacity:0}38%,75%{opacity:calc(var(--condition-shine)*1.6)}100%{opacity:0}}
+@keyframes finish-frame{0%,85%{opacity:1}100%{opacity:0}}
+@keyframes finish-caption{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+@keyframes finish-condition-sweep{0%{opacity:0;transform:translateX(0) rotate(22deg)}25%,65%{opacity:var(--condition-shine)}100%{opacity:0;transform:translateX(380%) rotate(22deg)}}
+@keyframes finish-condition-ribbon{0%,18%{opacity:0}38%,85%{opacity:calc(var(--condition-shine)*.35)}100%{opacity:0}}
 @keyframes finish-condition-star{0%{opacity:0;transform:scale(.25) rotate(-15deg)}35%{opacity:1;transform:scale(1) rotate(0)}100%{opacity:0;transform:scale(.5) rotate(15deg)}}
-.finish-reveal.static *{animation:none!important}
+.finish-reveal.static *,.finish-reveal.static *::before,.finish-reveal.static *::after{animation:none!important}
 .finish-reveal.static .finish-door{display:none}
 .finish-reveal.static .finish-door-frame{border-color:transparent;box-shadow:none}
 .finish-reveal.static .finish-door-frame:before{display:none}
-.finish-reveal.static .finish-gold-dust,.finish-reveal.static .finish-beam{display:none}
-.finish-reveal.static .finish-caption{opacity:1}
-.finish-reveal.static .finish-ring{opacity:.35}
-.finish-reveal.static .finish-base-glow{opacity:.1}
-.finish-reveal.static .finish-condition-aura{opacity:calc(var(--condition-shine)*.5)}
-.finish-reveal.static .finish-condition-arc{opacity:var(--condition-shine)}
+.finish-reveal.static .finish-gold-dust{display:none}
+.finish-reveal.static .finish-caption{opacity:1;transform:none}
+.finish-reveal.static .finish-backlight{opacity:var(--light-power);transform:scaleX(var(--light-spread))}
+.finish-reveal.static .finish-condition-ribbon{opacity:calc(var(--condition-shine)*.25)}
 .finish-reveal.static .finish-condition-sweep,.finish-reveal.static .finish-condition-star{display:none}
 @media(prefers-reduced-motion:reduce){
-  .finish-reveal *{animation:none!important}
-  .finish-reveal .finish-door,.finish-reveal .finish-gold-dust,.finish-reveal .finish-beam{display:none}
+  .finish-reveal *,.finish-reveal *::before,.finish-reveal *::after{animation:none!important}
+  .finish-reveal .finish-door,.finish-reveal .finish-gold-dust{display:none}
   .finish-reveal .finish-door-frame{border-color:transparent;box-shadow:none}
   .finish-reveal .finish-door-frame:before{display:none}
-  .finish-reveal .finish-caption{opacity:1}
+  .finish-reveal .finish-caption{opacity:1;transform:none}
+  .finish-reveal .finish-backlight{opacity:var(--light-power);transform:scaleX(var(--light-spread))}
   .finish-reveal .finish-condition-sweep,.finish-reveal .finish-condition-star{display:none}
-  .finish-reveal .finish-condition-aura,.finish-reveal .finish-condition-arc{opacity:var(--condition-shine)}
+  .finish-reveal .finish-condition-ribbon{opacity:calc(var(--condition-shine)*.25)}
 }

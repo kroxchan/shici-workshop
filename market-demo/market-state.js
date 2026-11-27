@@ -28,6 +28,8 @@
   function initial(balance=120){return {version:1,inventoryVersion:2,inventoryReceipts:1,wallet:balance,maxWallet:balance,session:null,stock:generateStock(),purchases:[],purchase:null,ledger:[]};}
   function valid(s){
     if(!s||s.version!==1||!money(s.wallet)||!money(s.maxWallet)||s.maxWallet<s.wallet||!s.stock||!Array.isArray(s.ledger))return false;
+    if(s.discoveryMisses!==undefined&&(!Number.isInteger(s.discoveryMisses)||s.discoveryMisses<0||s.discoveryMisses>3))return false;
+    if(s.toolOfferCycles!==undefined&&(!s.toolOfferCycles||Object.entries(s.toolOfferCycles).some(([id,n])=>!find(id)||!Number.isSafeInteger(n)||n<0)))return false;
     for(const m of DATA.markets){
       const stalls=s.stock[m.id];
       if(!Array.isArray(stalls)||stalls.length!==4)return false;
@@ -44,7 +46,7 @@
             !DATA.categories[b.category]||(window.MarketAssets?!window.MarketAssets.validLot(b,m):b.category!==m.categories[k])||
             !Number.isInteger(b.grade)||b.grade<1||b.grade>5||m.odds[b.grade-1]===0||
             !Number.isInteger(b.fragmentCount)||b.fragmentCount<4||b.fragmentCount>(window.MarketAssets?10:7)||
-            !DATA.categories[b.category].art.includes(b.art)||b.price!==m.price||typeof b.sold!=='boolean')return false;
+            !DATA.categories[b.category].art.includes(b.art)||(window.MarketAssets?!window.MarketAssets.validPrice(b,m):b.price!==m.price)||typeof b.sold!=='boolean')return false;
         }
       }
     }
@@ -54,11 +56,15 @@
     if(s.inventoryVersion!==2||!Array.isArray(s.purchases)||new Set(s.purchases.map(p=>p?.batchId)).size!==s.purchases.length)return false;
     for(const p of s.purchases){
       if(!p)return false;
+      if(p.inspectionGift===true){
+        if(!window.MarketAssets?.validInspectionGift(p))return false;
+        continue;
+      }
       const m=find(p.marketId), b=s.inventoryReceipts===1?p:sold.find(x=>x.id===(p.stockId||p.batchId));
       if(!m||!b||p.category!==b.category||p.grade!==b.grade||
         typeof p.batchId!=='string'||!p.batchId.length||p.batchId.length>120||
         p.fragmentCount!==b.fragmentCount||p.stallId!==b.stallId||p.art!==b.art||
-        p.purchaseCost!==m.price||p.entryCost!==m.entry||p.discovered!==false||
+        (window.MarketAssets?!window.MarketAssets.validPrice(p,m,true):p.purchaseCost!==m.price||p.entryCost!==m.entry)||p.discovered!==false||
         (window.MarketAssets&&(p.itemId!==b.itemId||!window.MarketAssets.validLot(p,m)))||
         !Number.isInteger(p.stallId)||p.stallId<0||p.stallId>3||
         !DATA.categories[p.category]?.art.includes(p.art))return false;
@@ -119,11 +125,16 @@
       if(b.kind==='tool')return {ok:false,message:'请查看摊上的工具报价后购买。'};
       if(s.wallet<b.price)return {ok:false,message:`购买还差 ${b.price-s.wallet} 文。`};
       const before=this.data;this.data=JSON.parse(JSON.stringify(before));
-      const next=this.data,lot=next.stock[m.id][s.session.stallIndex].find(x=>x.id===id);
+      const next=this.data;let lot=next.stock[m.id][s.session.stallIndex].find(x=>x.id===id);
+      if(next.discoveryMisses>=3&&window.MarketAssets?.progressLot){
+        lot=window.MarketAssets.progressLot(lot,next.repairs||[]);
+        next.stock[m.id][s.session.stallIndex][next.stock[m.id][s.session.stallIndex].findIndex(x=>x.id===id)]=lot;
+        next.discoveryMisses=0;
+      }
       next.wallet-=lot.price;lot.sold=true;
-      const purchase={stockId:b.id,...(b.deliveryId?{deliveryId:b.deliveryId}:{}),marketId:m.id,stallId:b.stallId,category:b.category,fragmentCount:b.fragmentCount,
-        grade:b.grade,art:b.art,purchaseCost:b.price,entryCost:s.session.entryCost,discovered:false,
-        ...(b.itemId?{itemId:b.itemId}:{}),
+      const purchase={economyVersion:lot.economyVersion??1,stockId:b.id,...(b.deliveryId?{deliveryId:b.deliveryId}:{}),marketId:m.id,stallId:b.stallId,category:lot.category,fragmentCount:lot.fragmentCount,
+        grade:lot.grade,art:lot.art,purchaseCost:b.price,entryCost:s.session.entryCost,discovered:false,
+        ...(lot.itemId?{itemId:lot.itemId}:{}),
         batchId:b.id+'-'+Date.now()+'-'+(++batchSequence)+'-'+Math.random().toString(36).slice(2)};
       next.purchases.push(purchase);next.purchase=purchase;
       this.record('purchase',m,b.price);

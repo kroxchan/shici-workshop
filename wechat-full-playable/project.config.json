@@ -12,6 +12,10 @@
   "packOptions": {
     "ignore": [
       {
+        "type": "folder",
+        "value": "validation"
+      },
+      {
         "type": "file",
         "value": "README.md"
       },

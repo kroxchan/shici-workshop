@@ -18,108 +18,41 @@ const saveFailure = () => new Error('Storage save failed; ledger unchanged');
 const CAP = 999999;
 const money = n => Number.isSafeInteger(n) && n >= 0 && n <= CAP;
 
-// Keep the existing appraisal/award adapter, adding the frozen Demo's
-// per-batch attempts and settlement within the ledger's transaction boundary.
-function attachCurrentAuction(store, options) {
-  const existingLedger = store.data.auctionVersion === 1 ? store.data.auctionLedger : null;
-  if (existingLedger) {
-    if (!Array.isArray(existingLedger) || !existingLedger.every(t => t && typeof t.id === 'string' &&
-      ['sale', 'reward', 'fee'].includes(t.type) && money(t.amount)) ||
-      store.data.repairs?.some(r => r.auctionAttempts !== undefined && !money(r.auctionAttempts))) {
-      throw new Error('拍卖存档无法读取');
-    }
-    // The older adapter validates sale/reward entries only. Preserve the full
-    // validated journal before its methods are replaced; no disk write occurs.
-    store.data.auctionLedger = existingLedger.filter(t => t.type !== 'fee');
-  }
-  attachAuction(store, options);
-  if (existingLedger) store.data.auctionLedger = existingLedger;
-  for (const r of store.data.repairs) {
-    if (r.auctionAttempts !== undefined) continue;
-    const last = store.data.lastAuction?.batchId === r.batchId ? store.data.lastAuction : r.auction;
-    r.auctionAttempts = last || r.sold ? 1 : 0;
-    if (last) r.lastAuction = clone(last);
-  }
-  const transaction = fn => {
-    const before = store.data;
-    store.data = clone(before);
+function preserveLegacyMergeConditions(store, storage) {
+  const byDate = new Map(), standalone = new Set(), selected = new Map();
+  for (let i = 0; i < storage.length; i++) {
+    const key = storage.key(i);
+    if (!key?.startsWith('shici-original-layout-record-v2-')) continue;
     try {
-      const result = fn(store.data);
-      if (!result.ok) {store.data = before;return result;}
-      if (!store.persist()) {
-        store.data = before;
-        return {ok: false, message: '保存未成功，铜钱与器物已保留，请重试。'};
+      const record = JSON.parse(storage.getItem(key));
+      if (items.find(item => item.id === record?.itemId)?.grades.includes(record.grade) &&
+        typeof record.batchId === 'string') {
+        byDate.set(record.completedAt, record.batchId);
+        standalone.add(record.batchId);
       }
-      return result;
-    } catch (error) {
-      store.data = before;
-      return {ok: false, message: error.message || '未能完成交易，请重试。'};
-    }
-  };
-  const originalRecord = store.recordRepair;
-  store.recordRepair = record => {
-    const existing = store.getRepair(record?.batchId);
-    if (existing) return {ok: true, record: existing};
-    const purchased = store.data.purchases.find(p => p.batchId === record?.batchId);
-    if (purchased && (purchased.itemId !== record.itemId || purchased.grade !== record.grade)) {
-      return {ok: false, message: '修复品与购买包裹不一致。'};
-    }
-    const result = originalRecord(record);
-    if (result.ok) {
-      result.record.auctionAttempts = 0;
-      store.persist();
-    }
-    return result;
-  };
-  store.auctionOffer = batchId => {
-    const r = store.getRepair(batchId);
-    if (!r) return {ok: false, message: '请先修复完成，再带去拍卖。'};
-    const attempts = r.auctionAttempts, fee = Math.round(VALUES[r.grade - 1] * .1) * attempts;
-    if (attempts >= CAP || !money(fee)) return {ok: false, message: '本件重拍手续费已超出钱袋上限，暂不能再拍。'};
-    return {ok: true, attempts, attempt: attempts + 1, fee};
-  };
-  store.auction = (batchId, reserve, expectedAttempts) => {
-    const record = store.getRepair(batchId);
-    if (!record) return {ok: false, message: '请先修复完成，再带去拍卖。'};
-    if (record.sold) return {ok: true, ...record.auction, sold: true, price: record.price, batchId, alreadySold: true};
-    if (!money(reserve) || !reserve) return {ok: false, message: '底价须为 1～999999 的整数'};
-    const offer = store.auctionOffer(batchId);
-    if (!offer.ok) return offer;
-    if (expectedAttempts !== undefined && expectedAttempts !== offer.attempts)
-      return {ok: false, message: '本轮已开拍，请重新打开拍卖页查看下次费用。'};
-    if (store.data.wallet < offer.fee) return {ok: false, message: `本次重拍需 ${offer.fee} 文手续费，钱袋不足。`};
-    return transaction(d => {
-      const r = d.repairs.find(r => r.batchId === batchId);
-      r.auctionProfile ||= createAuctionProfile(r.itemId, r.grade, options.random);
-      const plan = auctionPlan(r.grade, reserve, r.auctionProfile);
-      const result = {ok: true, ...plan, batchId, fee: offer.fee, attempt: offer.attempt, at: new options.Date().toISOString()};
-      const balance = d.wallet - offer.fee + plan.price;
-      if (!money(balance)) return {ok: false, message: '钱袋已满，成交暂未结算，器物仍在工坊。'};
-      d.wallet -= offer.fee;
-      r.auctionAttempts = offer.attempt;r.lastAuction = result;
-      if (offer.fee) d.auctionLedger.push({id: `fee:${batchId}:${offer.attempt}`, type: 'fee', batchId, amount: offer.fee, at: result.at});
-      if (plan.sold) {
-        d.wallet += plan.price;d.maxWallet = Math.max(d.maxWallet, d.wallet);
-        r.sold = true;r.price = plan.price;r.auction = result;
-        d.auctionLedger.push({id: 'sale:' + batchId, type: 'sale', batchId, amount: plan.price, at: result.at});
-        const purchase = d.purchases.find(p => p.batchId === batchId);
-        if (purchase) {
-          const m = options.data.markets.find(m => m.id === purchase.marketId);
-          const stall = d.stock[m.id][purchase.stallId], slot = stall.findIndex(lot => lot.id === purchase.stockId);
-          // Receipts outlive market deliveries. Never replace a newer tool or artifact.
-          if (slot >= 0 && stall[slot].sold && stall[slot].kind !== 'tool' &&
-            stall[slot].deliveryId === purchase.deliveryId) {
-            stall[slot] = {...stall[slot], ...options.assets.makeLot(m, purchase.stallId, slot, 1,
-              {previousItemId: purchase.itemId, stock: d.stock[m.id]}), sold: false};
-          }
-          d.purchases = d.purchases.filter(p => p.batchId !== batchId);
-          d.purchase = d.purchases.at(-1) || null;
-        }
-      }
-      d.lastAuction = result;
-      return result;
-    });
-  };
+    } catch {}
+  }
+  let collection;
+  try { collection = JSON.parse(storage.getItem('shici-original-layout-assets-collection-v2')); } catch {}
+  for (const record of collection?.records || []) {
+    if (!items.find(item => item.id === record?.itemId)?.grades.includes(record.grade) ||
+      typeof record.id !== 'string' || typeof record.sold !== 'boolean' || !money(record.price)) continue;
+    const batchId = byDate.get(record.id.replace(/^REPAIR-/, '')) || record.batchId || 'legacy-' + record.id;
+    // Match the reference merge's last eligible record, even if its condition is absent.
+    selected.set(batchId, record.condition);
+  }
+  for (const repair of store.data.repairs) {
+    const condition = selected.get(repair.batchId);
+    if (standalone.has(repair.batchId) && repair.condition === undefined &&
+      Number.isInteger(condition) && condition >= 0 && condition <= 100) repair.condition = condition;
+  }
+}
+
+// Share the H5 settlement implementation; retain only the native legacy merge.
+function attachCurrentAuction(store, options) {
+  const migrating = store.data.auctionVersion !== 1;
+  attachAuction(store, options);
+  if (migrating) preserveLegacyMergeConditions(store, options.storage);
   return store;
 }
 
@@ -180,10 +113,10 @@ export function createLedger({storage, random = Math.random, now = Date.now} = {
   // already stages transactions. One outer boundary handles both atomically,
   // including reset's two saves, without reimplementing any business rule.
   for (const name of ['enter', 'move', 'leave', 'buy', 'reset', 'complete', 'record',
-    'ensureMarketFunds', 'recordRepair', 'prepareAuction', 'auction', 'claimAwards']) {
+    'ensureMarketFunds', 'recordRepair', 'prepareAuction', 'auction', 'auctionAssistance', 'claimAwards']) {
     const original = store[name].bind(store);
     store[name] = (...args) => {
-      if (name === 'auction' &&
+      if (name === 'auction' && args[3]!==true &&
         (!Number.isSafeInteger(args[1]) || args[1] < 1 || args[1] > 999999)) {
         return {ok: false, message: '\u5e95\u4ef7\u987b\u4e3a 1\uFF5E999999 \u7684\u6574\u6570'};
       }

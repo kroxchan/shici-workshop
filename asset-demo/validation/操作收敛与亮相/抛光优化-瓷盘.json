@@ -1,0 +1,12 @@
+{
+  "eventCount": 105,
+  "eventP50": 1.4000000059604645,
+  "eventP95": 2.2999999970197678,
+  "eventMax": 21.5,
+  "frameP95": 17.400000000001455,
+  "longTaskCount": 1,
+  "longTaskMax": 142,
+  "polished": 1748,
+  "total": 1748,
+  "step": "finished"
+}

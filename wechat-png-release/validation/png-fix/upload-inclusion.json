@@ -1,0 +1,86 @@
+{
+  "passed": true,
+  "previewBytes": 30641123,
+  "subpackages": [
+    {
+      "subpackage": "art",
+      "files": 65,
+      "pngFiles": 21,
+      "sourceBytes": 3691305,
+      "uploadedBytes": 3691318,
+      "compilerOverhead": 13
+    },
+    {
+      "subpackage": "art-1",
+      "files": 61,
+      "pngFiles": 10,
+      "sourceBytes": 3647718,
+      "uploadedBytes": 3647731,
+      "compilerOverhead": 13
+    },
+    {
+      "subpackage": "art-2",
+      "files": 41,
+      "pngFiles": 26,
+      "sourceBytes": 3857371,
+      "uploadedBytes": 3857384,
+      "compilerOverhead": 13
+    },
+    {
+      "subpackage": "art-3",
+      "files": 2,
+      "pngFiles": 1,
+      "sourceBytes": 256400,
+      "uploadedBytes": 256413,
+      "compilerOverhead": 13
+    },
+    {
+      "subpackage": "audio",
+      "files": 48,
+      "pngFiles": 0,
+      "sourceBytes": 3198286,
+      "uploadedBytes": 3198299,
+      "compilerOverhead": 13
+    },
+    {
+      "subpackage": "home",
+      "files": 33,
+      "pngFiles": 30,
+      "sourceBytes": 1916157,
+      "uploadedBytes": 1916170,
+      "compilerOverhead": 13
+    },
+    {
+      "subpackage": "ui",
+      "files": 42,
+      "pngFiles": 38,
+      "sourceBytes": 3917449,
+      "uploadedBytes": 3917462,
+      "compilerOverhead": 13
+    },
+    {
+      "subpackage": "ui-1",
+      "files": 15,
+      "pngFiles": 14,
+      "sourceBytes": 3956433,
+      "uploadedBytes": 3956446,
+      "compilerOverhead": 13
+    },
+    {
+      "subpackage": "ui-2",
+      "files": 29,
+      "pngFiles": 28,
+      "sourceBytes": 2518094,
+      "uploadedBytes": 2518107,
+      "compilerOverhead": 13
+    }
+  ],
+  "fontFiles": [
+    "packages/ui/font-kai.png",
+    "packages/ui/font-sans.png",
+    "packages/ui/font-kai-bold.png",
+    "packages/ui/font-sans-bold.png"
+  ],
+  "checkedAt": "2026-11-27T12:40:37.841Z",
+  "evidence": "Actual WeChat CLI private-preview subpackage sizes equal all local files plus 13-byte JS wrapper; no filtered image files"
+}

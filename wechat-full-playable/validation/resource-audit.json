@@ -1,0 +1,30 @@
+{
+  "baselineSHA256": "a9a9fa6b1f6929a32879a62da4c30fcb981c8a441f93d0333f88b9ac30f18e41",
+  "items": 14,
+  "variants": 40,
+  "surfaceTextures": 120,
+  "uiTemplates": 49,
+  "audioFiles": 47,
+  "missingGlyphs": [],
+  "fontGlyphs": 938,
+  "mainBytes": 3206847,
+  "openDataBytes": 2204988,
+  "subpackageBytes": {
+    "art": 3843326,
+    "art-1": 3927922,
+    "art-2": 3892987,
+    "art-3": 2159454,
+    "audio": 3198286,
+    "home": 1753573,
+    "ui": 3975865,
+    "ui-1": 3880573,
+    "ui-2": 1376817
+  },
+  "totalBytes": 31215650,
+  "limits": {
+    "main": 4194304,
+    "eachSubpackage": 4194304,
+    "total": 31457280
+  },
+  "passed": true
+}

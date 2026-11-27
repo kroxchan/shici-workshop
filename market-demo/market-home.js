@@ -10,10 +10,12 @@
   const row=(title,value,emphasis=false)=>`<div class="market-cost-row ${emphasis?'emphasis':''}"><span>${title}</span><b>${value}</b></div>`;
   const action=(id,label,secondary=false,disabled=false)=>`<button class="panel-action ${secondary?'secondary':''}" id="${id}" ${disabled?'disabled':''}>${label}</button>`;
   const ART={CERAMIC:'assets/market-shards-ceramic.png',POTTERY:'assets/market-shards-pottery.png',JADE:'assets/market-shards-jade.png',BRONZE:'assets/market-shards-bronze.png'};
-  const asset=b=>window.MarketAssets?.image(b)||ART[b.category];
+  const asset=b=>b.inspectionGift?(window.MarketAssets?.image(b)||ART[b.category]):(window.__MARKET_ASSET_IMAGES?.C001||ART.CERAMIC);
   const packages=()=>store.data.purchases;
+  const inspectionTitle=p=>p.inspectionGift&&window.MarketAssets?.validInspectionGift(p)?
+    '巡检 · '+['普品','佳品','珍品','名品','传世品'][p.grade-1]+' · '+p.inspectionName:null;
   const backgrounds={M1:'青石巷口与竹影旧墙',M2:'古玩街红木店铺与灯笼',M3:'河畔柳影、流水与石桥',M4:'名家庭院、木厅与山石'};
-  const shard=(b,extra='')=>`<img class="market-shards ${extra}" src="${asset(b)}" alt="${D.categories[b.category].name}的沾泥碎片">`;
+  const shard=(b,extra='')=>`<img class="market-shards ${extra}" src="${asset(b)}" alt="未鉴定旧物包">`;
   const wire=(id,fn)=>{if($(id))$(id).onclick=fn;};
   function updateWallet(){
     const live=$('wallet').querySelector('b');
@@ -23,11 +25,6 @@
   }
   function open(){
     if(ui.state.busy)return;
-    const relief=store.ensureMarketFunds?.();
-    if(relief?.amount){
-      selectedMarket=relief.marketId;updateWallet();
-      ui.toast(`工坊补助 ${relief.amount} 文，够去一级市场淘一组碎片了。`);
-    }else if(relief&&!relief.ok)ui.toast(relief.message);
     ui.closeModal();
     if(ui.state.view==='market'&&screen==='select'){renderSelection();return;}
     ui.changeView('market',()=>{screen='select';renderSelection();});
@@ -39,6 +36,8 @@
   }
   function renderSelection(){
     const m=mkt(selectedMarket),s=store.data,locked=!store.unlocked(m),visit=s.session;
+    const relief=store.marketFundsOffer?.();
+    const recovery=relief?.amount?'cash':s.wallet<60&&['sale','repair'].includes(relief?.kind)?relief.kind:null;
     delete $('market-experience').dataset.audioMarket;
     $('market-experience').className='market-experience market-selection';
     $('market-experience').innerHTML=`<img class="market-courtyard" src="assets/market-courtyard.jpg" alt="工坊月洞门外的竹影集市">${header()}
@@ -54,11 +53,20 @@
       }).join('')}</div>
       <div class="market-map-footer"><h3>${m.name}</h3><p>${m.subtitle}</p>
         <small>${locked?'距开放还差 '+(m.threshold-s.maxWallet).toLocaleString('zh-CN')+' 文':m.range+' · 一组碎片，可修成一件'}</small>
-        <button class="primary market-map-go" id="market-map-go" ${locked&&!visit?'disabled':''}><span class="corner left">❧</span><strong>${visit?'继续上一趟 · 第 '+(visit.stallIndex+1)+' 摊':locked?'这处尚未开放':'去逛逛 · 入场 '+m.entry+' 文'}</strong><span class="corner right">❧</span></button>
-        <p class="market-map-footnote">重新入场换一批货 · 换摊不再收费</p></div>`;
+        <button class="primary market-map-go" id="market-map-go" ${locked&&!visit&&!recovery?'disabled':''}><span class="corner left">❧</span><strong>${recovery==='cash'?'领取补助':recovery==='sale'?'拍卖变现':recovery==='repair'?'继续修复':visit?'继续上一趟 · 第 '+(visit.stallIndex+1)+' 摊':locked?'这处尚未开放':'去逛逛 · 入场 '+m.entry+' 文'}</strong><span class="corner right">❧</span></button>
+        <p class="market-map-footnote">${relief?.amount?`补至 ${relief.target} 文 · 本次 ${relief.amount} 文`:recovery==='sale'?'可售成品留在工坊':recovery==='repair'?'材料夹有待修包':'重新入场换一批货 · 换摊不再收费'}</p></div>`;
     wire('market-return',()=>ui.changeView('home'));
     document.querySelectorAll('[data-market-choice]').forEach(b=>b.onclick=()=>{selectedMarket=b.dataset.marketChoice;renderSelection();});
-    wire('market-map-go',()=>{if(visit){ui.changeView('market',()=>{screen='stall';render();});}else entry(m);});
+    wire('market-map-go',()=>{
+      if(recovery==='cash'){
+        const result=store.ensureMarketFunds();if(!result.ok){ui.toast(result.message);return;}
+        selectedMarket=result.marketId||'M1';updateWallet();renderSelection();
+        if(result.amount)ui.toast(`补助 ${result.amount} 文`);return;
+      }
+      if(recovery==='sale'){window.WorkshopAuction?.open(relief.batchId);return;}
+      if(recovery==='repair'){materials();return;}
+      if(visit){ui.changeView('market',()=>{screen='stall';render();});}else entry(m);
+    });
   }
   function entry(m){
     if(store.data.session){ui.toast('上一趟市场尚未离场，请先继续逛或离场。');return;}
@@ -72,7 +80,7 @@
     ui.panel(m.name,`<p class="market-caption">进门前，先看看钱袋。</p>
       <div class="market-cost-list">${row('当前铜钱',s.wallet+' 文')}${row('本次入场费','− '+m.entry+' 文')}${row('交费后剩余',after+' 文',true)}${row('每组碎片',m.price+' 文')}</div>
       <div class="market-note ${!can||after<m.price?'warning':''}">${hint}</div>
-      <p class="market-odds">市场品级权重：${['普品','佳品','珍品','名品','传世品'].map((name,i)=>m.odds[i]?name+' '+m.odds[i]:'').filter(Boolean).join(' · ')}。各类器物仅在已有素材品级中按权重抽取，购买前不揭晓品级。</p>
+      <p class="market-odds">混合盲包：${['普品','佳品','珍品','名品','传世品'].map((name,i)=>m.odds[i]?name+' '+m.odds[i]+'%':'').filter(Boolean).join(' · ')}。一趟一包 ${m.entry+m.price} 文，买后剩 ${Math.max(0,after-m.price)} 文；建议留两趟预算。</p>
       <div class="market-actions">${action('market-entry-back','换个市场',true)}${action('market-pay','交 '+m.entry+' 文入场',false,!can)}</div>
       <p class="market-caption">离场不退入场费，重新进门再收费。</p>`,()=>{
       wire('market-entry-back',open);
@@ -104,9 +112,9 @@
           <span class="market-lot-tag" style="left:${tag.x-p.x+45}px;top:${tag.y-p.y+33}px;transform:${matrix}">${def.name}<b>${b.sold?'已收好':b.price+' 文'}</b></span></button>`;
         }
         return `<button class="market-lot ${b.sold?'is-sold':''}" data-market-batch="${b.id}" style="--i:${i};left:${p.x-45}px;top:${p.y-33}px" ${b.sold?'disabled':''}
-        aria-label="${D.categories[b.category].name}，${b.fragmentCount}片一组，${b.price}文，${b.sold?'已售':'点击查看'}">
+        aria-label="未鉴定旧物包，${b.price}文，${b.sold?'已售':'点击查看'}">
         <span class="market-lot-ground" style="transform:${matrix}"><i class="market-contact-shadow"></i>${shard(b)}${b.sold?'<span class="market-sold-stamp">已售</span>':''}</span>
-        <span class="market-lot-tag" style="left:${tag.x-p.x+45}px;top:${tag.y-p.y+33}px;transform:${matrix}">${D.categories[b.category].name}<b>${b.sold?'已收进包裹':b.price+' 文'}</b></span></button>`;
+        <span class="market-lot-tag" style="left:${tag.x-p.x+45}px;top:${tag.y-p.y+33}px;transform:${matrix}">旧物盲包<b>${b.sold?'已收进包裹':b.price+' 文'}</b></span></button>`;
       }).join('')}</div></div></div>
       <div class="market-table-note">${packages().length?'已收好 '+packages().length+' 组，余额足够可继续购买。':'点摊上的东西拿起来看，不喜欢就换下一摊。'}</div>
       <footer class="market-footer"><div class="market-pager">
@@ -147,9 +155,8 @@
     if(b.kind==='tool'){window.WorkshopTools.inspect(b);return;}
     const s=store.data, cat=D.categories[b.category], enough=s.wallet>=b.price, allowed=enough;
     const hint=!enough?'还差 '+(b.price-s.wallet)+' 文，暂时买不起这一组。':'核心碎片齐全，买下后独立收进材料夹。';
-    ui.panel(cat.name,`<div class="market-inspect" id="market-inspect">${shard(b)}<small>拖动拿在手里看看 · 还没洗净</small></div>
-      <div class="market-tags"><span>${b.fragmentCount}片一组</span><span>品级未揭晓</span></div>
-      <p style="text-align:center">${cat.hint}</p>
+    ui.panel('旧物盲包',`<div class="market-inspect" id="market-inspect">${shard(b)}<small>未鉴定</small></div>
+      <div class="market-tags"><span>完整一件</span><span>洗净揭晓品级</span></div>
       <div class="market-cost-list">${row('摊主报价',b.price+' 文',true)}${row('钱袋余额',s.wallet+' 文')}</div>
       <div class="market-note ${!allowed?'warning':''}">${hint}</div>
       <div class="market-actions">${action('market-put-back','放回，继续逛',true)}${action('market-buy','买下 · '+b.price+' 文',false,!allowed)}</div>`,()=>{
@@ -188,7 +195,7 @@
       ui.panel('我的包裹 · '+all.length+' 组',`<p>每组独立保存，带回工坊后可分别选择修复。</p>
         <div class="items">${all.map((p,i)=>{
           const record=store.getRepair?.(p.batchId);
-          return `<button class="item material-card" data-kind="${p.category}" data-bag-package="${i}">${shard(p)}<b>包裹 ${i+1} · ${D.categories[p.category].name}</b><small>${p.fragmentCount} 片 · ${record?'已修复，待拍卖':'待修／续修'}</small></button>`;
+          return `<button class="item material-card" data-kind="${p.inspectionGift?p.category:'CERAMIC'}" data-bag-package="${i}">${shard(p)}<b>${inspectionTitle(p)||'旧物包裹 '+(i+1)}</b><small>${record?'已修复，待拍卖':'待修／续修'}</small></button>`;
         }).join('')}</div>
         <div class="market-actions">${action('market-bag-close','继续逛摊',true)}${action('market-take-home','全部带回工坊')}</div>`,()=>{
         wire('market-bag-close',ui.closeModal);wire('market-take-home',returnHome);
@@ -198,9 +205,9 @@
     const p=all[selected===null?all.length-1:selected];
     if(!p){ui.panel('我的包裹','<p style="text-align:center">包裹还是空的。多逛两摊，看看有没有喜欢的。</p>'+action('market-bag-close','回到摊位'),()=>wire('market-bag-close',ui.closeModal));return;}
     ui.panel(receipt?'碎片收好了':'我的包裹',`<div class="market-receipt-art">${shard(p)}</div>
-      <div class="market-tags"><span>${D.categories[p.category].name}</span><span>尚未清洗</span></div>
-      <div class="market-cost-list">${row('市场',mkt(p.marketId).name)}${row('摊位',D.stalls[p.stallId].name)}${row('碎片实付',p.purchaseCost+' 文')}${row('本次入场费',p.entryCost+' 文')}${row('钱袋剩余',store.data.wallet+' 文',true)}</div>
-      <div class="market-note">拼合完整后，才揭晓器物名称与品质。已收好 ${all.length} 组，可全部带回工坊，也可继续购买。</div>
+      <div class="market-tags"><span>${inspectionTitle(p)||'未鉴定旧物包'}</span><span>尚未清洗</span></div>
+      <div class="market-cost-list">${inspectionTitle(p)?row('来源','免费巡检赠送'):row('市场',mkt(p.marketId).name)+row('摊位',D.stalls[p.stallId].name)}${row('碎片实付',p.purchaseCost+' 文')}${row('本次入场费',p.entryCost+' 文')}${row('钱袋剩余',store.data.wallet+' 文',true)}</div>
+      <div class="market-note">${inspectionTitle(p)?'巡检碎片已收好。':'洗净揭晓品级，拼合揭晓器名。'}已收好 ${all.length} 组。</div>
       <div class="market-actions">${action('market-bag-close',ui.state.view==='market'?'继续逛摊':'收好包裹',true)}
       ${ui.state.view==='market'?action('market-take-home','带回工坊'):''}</div>
       ${all.length>1?'<button class="market-small-button" id="market-bag-list">查看全部包裹</button>':''}
@@ -225,7 +232,7 @@
     ui.panel('材料夹',`<p>选择一组碎片，放到修复台上。各包裹的修复进度独立保存。</p><div class="items">${available.map((p,i)=>{
       let step;try{step=JSON.parse(localStorage.getItem('shici-original-layout-repair-v2-'+p.batchId))?.step;}catch{}
       const cue=p.itemId==='C006'?'深色釉片':p.itemId==='C007'?'青釉与足部碎片':p.itemId==='C005'?'带盖口沿':cues[p.category];
-      return `<button class="item material-card" data-kind="${p.category}" data-material="${i}"><span class="material-mark" aria-hidden="true">${marks[p.category]}</span>${shard(p)}<b>${p.batchId==='starter'?'赠送青花碎片':D.categories[p.category].name}</b><small>${cue} · ${p.fragmentCount} 片 · ${step&&step!=='collect'?'续修':'待修'}</small></button>`;
+      return `<button class="item material-card" data-kind="${p.inspectionGift?p.category:'CERAMIC'}" data-material="${i}"><span class="material-mark" aria-hidden="true">${p.inspectionGift?marks[p.category]:'包'}</span>${shard(p)}<b>${inspectionTitle(p)||(p.batchId==='starter'?'赠送青花碎片':'未鉴定旧物包')}</b><small>${p.inspectionGift?cue+' · '+p.fragmentCount+' 片 · ':''}${step&&step!=='collect'?'续修':'待修'}</small></button>`;
     }).join('')}</div>${available.length?'':'<p>暂时没有待修碎片，去旧物市场挑一组吧。</p>'}${action('materials-market','去旧物市场',true)}`,()=>{
       wire('materials-market',open);
       document.querySelectorAll('[data-material]').forEach(button=>button.onclick=async()=>{

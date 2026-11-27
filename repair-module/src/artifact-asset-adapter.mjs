@@ -9,7 +9,7 @@ const distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
 
 // Keep the delivered meshes, sculpture, UVs and assembled coordinates. Only
 // the temporary work orientation places each shard's broad face under the brush.
-export function artifactPieces(artifact){
+export function artifactPieces(artifact,{displayOnly=false}={}){
   artifact.root.updateMatrixWorld(true);
   const bounds=new THREE.Box3().setFromObject(artifact.root);
   // The approved inspection camera targets y=.3. Center tall vessels there,
@@ -29,7 +29,9 @@ export function artifactPieces(artifact){
       if(!mesh.isMesh||mesh.name.includes('soil'))return;
       const geometry=mesh.geometry.clone().applyMatrix4(base.clone().multiply(mesh.matrixWorld));
       const materials=(Array.isArray(mesh.material)?mesh.material:[mesh.material]).map(m=>{
-        const copy=m.clone();copy.side=THREE.DoubleSide;resources.push(copy);return copy;
+        const copy=m.clone();copy.side=THREE.DoubleSide;
+        if(displayOnly&&copy.map){copy.map=copy.map.clone();copy.map.needsUpdate=true;resources.push(copy.map);}
+        resources.push(copy);return copy;
       });
       const copy=new THREE.Mesh(geometry,Array.isArray(mesh.material)?materials:materials[0]);
       copy.userData.piece=i;copy.name=mesh.name;
@@ -56,12 +58,12 @@ export function artifactPieces(artifact){
     const flatCenter=flatBox.getCenter(new THREE.Vector3()).multiplyScalar(scale);
     wash.premultiply(new THREE.Matrix4().makeTranslation(-flatCenter.x,-flatBox.min.y*scale+.04,-flatCenter.z));
     const inverseWash=wash.clone().invert();
-    const p={i,group,content,caps,meshes,lines,center:Math.atan2(center.x,center.z),centroid:center,wash,inverseWash,
+    const p={i,group,content,caps,meshes,lines,partKind:source.group.name.includes('foot')?'foot':'body',center:Math.atan2(center.x,center.z),centroid:center,wash,inverseWash,
       from:new THREE.Vector3(),fromRotation:new THREE.Euler(),cleanCells:[]};
     // Sample the actual visible washing surface, including holes and relief.
     content.matrixAutoUpdate=false;content.matrix.copy(wash);group.updateMatrixWorld(true);
     const ray=new THREE.Raycaster();
-    for(let row=0;row<gridSize;row++)for(let col=0;col<gridSize;col++){
+    for(let row=0;!displayOnly&&row<gridSize;row++)for(let col=0;col<gridSize;col++){
       const x=(col+.5)/gridSize*span-span/2,z=(row+.5)/gridSize*span-span/2;
       ray.set(new THREE.Vector3(x,8,z),new THREE.Vector3(0,-1,0));
       const hit=ray.intersectObjects(meshes,false)[0];
@@ -70,10 +72,17 @@ export function artifactPieces(artifact){
         cells.push(c);p.cleanCells.push(c);
       }
     }
-    if(!p.cleanCells.length)throw new Error(`${id} shard ${i+1} has no brush surface`);
+    if(!displayOnly&&!p.cleanCells.length)throw new Error(`${id} shard ${i+1} has no brush surface`);
     content.matrix.identity();group.updateMatrixWorld(true);
     return p;
   });
+  if(displayOnly){
+    const workBounds=new THREE.Box3();pieces.forEach(p=>workBounds.expandByObject(p.group));
+    pieces.forEach(p=>{p.capNeighbours=p.caps.map(()=>[]);});
+    return {pieces,cells,seams,polishCells,neighbours:pieces.map(()=>[]),surfaces,homeMatrix,finishMatrix,
+      minY:bounds.min.y+yOffset,workMinY:workBounds.min.y,paint(){},
+      dispose(){new Set(resources).forEach(r=>r.dispose());}};
+  }
   // Infer physical neighbours from the delivered break faces. Additional
   // sculptures without two caps attach to the closest body component.
   const signatures=pieces.map(p=>p.caps.flatMap(m=>{
@@ -213,11 +222,17 @@ export function artifactPieces(artifact){
       const soil=canvas(textureSize),pixels=soil.getContext('2d').createImageData(textureSize,textureSize);
       const rough=canvas(textureSize),roughTexture=new THREE.CanvasTexture(rough);
       const glow=canvas(textureSize),glowTexture=new THREE.CanvasTexture(glow);glowTexture.colorSpace=THREE.SRGBColorSpace;
+      const polishIndices=[...new Set(polishOwners)].filter(i=>i>=0);
+      const polishPixels=new Map(polishIndices.map(i=>[i,[]]));
+      for(let pixel=0;pixel<polishOwners.length;pixel++)polishPixels.get(polishOwners[pixel])?.push(pixel);
+      const polishSnapshot=new Map();
+      const roughPixels=rough.getContext('2d').createImageData(textureSize,textureSize);
+      const glowPixels=glow.getContext('2d').createImageData(textureSize,textureSize);
       material.emissiveMap=glowTexture;material.emissive.set(0xfff2d5);material.emissiveIntensity=.09;
       material.roughnessMap=roughTexture;
       if('clearcoat'in material)material.clearcoatRoughnessMap=roughTexture;
       resources.push(roughTexture,glowTexture);
-      surfaces.push({piece:p.i,mesh,materialIndex,base,canvas:output,texture,material,owners,polishOwners,rough,roughTexture,glow,glowTexture,joints,jointDistance,soil,pixels,lastDepth:-1,finish:{...material.userData.finish}});
+      surfaces.push({piece:p.i,mesh,materialIndex,base,canvas:output,texture,material,owners,polishOwners,polishIndices,polishPixels,polishSnapshot,roughPixels,glowPixels,rough,roughTexture,glow,glowTexture,joints,jointDistance,soil,pixels,lastDepth:-1,finish:{...material.userData.finish}});
     }
   }
   const workBounds=new THREE.Box3();pieces.forEach(p=>workBounds.expandByObject(p.group));
@@ -245,19 +260,22 @@ export function artifactPieces(artifact){
       const jointRevision=jointStage?model.filled.filter(Boolean).length+model.scraped.filter(Boolean).length:0;
       for(const s of surfaces){
         const depth=pieces[s.piece].cleanCells.reduce((sum,c)=>sum+(model?.cleanDepth[c.index]||0),0);
-        const shine=model?.step==='finished'?1:model?.step==='polish'?model.progress:0;
+        // Only repaint surfaces whose own UV samples changed. Global progress
+        // previously uploaded every shard's textures for every brush movement.
+        const shine=model?.step==='finished'?1:model?.step==='polish'?
+          s.polishIndices.reduce((n,i)=>n+Number(!!model.polished[i]),0)/Math.max(1,s.polishIndices.length):0;
         if(s.lastDepth===depth&&s.lastShine===shine&&s.lastStep===model?.step&&s.lastJointRevision===jointRevision)continue;
+        const incremental=model?.step==='polish'&&s.lastStep==='polish'&&s.lastDepth===depth&&s.lastJointRevision===jointRevision;
         s.lastDepth=depth;s.lastShine=shine;s.lastStep=model?.step;s.lastJointRevision=jointRevision;
         const ctx=s.canvas.getContext('2d');ctx.clearRect(0,0,512,512);ctx.drawImage(s.base,0,0);
-        const roughPixels=s.rough.getContext('2d').createImageData(textureSize,textureSize);
-        const glowPixels=s.glow.getContext('2d').createImageData(textureSize,textureSize);
-        for(let pixel=0;pixel<s.owners.length;pixel++){
+        const {roughPixels,glowPixels}=s;
+        const paintPixel=pixel=>{
           const polished=model?.step==='finished'||model?.step==='polish'&&model.polished[s.polishOwners[pixel]];
           const owner=s.owners[pixel],n=pixel*4;
           const dirty=model&&model.step!=='finished'?(owner<0?Math.max(0,1-depth/pieces[s.piece].cleanCells.length):1-model.cleanDepth[owner]):0;
           s.pixels.data[n]=119;s.pixels.data[n+1]=104;s.pixels.data[n+2]=76;s.pixels.data[n+3]=Math.round(dirty*235);
           const joint=s.joints[pixel];
-          if(jointStage&&joint>=0){
+          if(jointStage&&model.step!=='polish'&&joint>=0){
             const scraped=model.scraped[joint],filled=model.filled[joint];
             const appearance=jointAppearance({scraped,filled,distance:s.jointDistance[pixel],stage:model.step});
             const color=appearance.color;
@@ -270,7 +288,13 @@ export function artifactPieces(artifact){
           const roughness=model?.step==='polish'?(polished?55:245):model?.step==='finished'?80:220;
           roughPixels.data[n]=roughPixels.data[n+1]=roughPixels.data[n+2]=roughness;roughPixels.data[n+3]=255;
           glowPixels.data[n]=glowPixels.data[n+1]=glowPixels.data[n+2]=polished?255:0;glowPixels.data[n+3]=255;
-        }
+        };
+        if(incremental){
+          for(const i of s.polishIndices)if(s.polishSnapshot.get(i)!==!!model.polished[i]){
+            for(const pixel of s.polishPixels.get(i))paintPixel(pixel);
+          }
+        }else for(let pixel=0;pixel<s.owners.length;pixel++)paintPixel(pixel);
+        for(const i of s.polishIndices)s.polishSnapshot.set(i,!!model?.polished[i]);
         s.rough.getContext('2d').putImageData(roughPixels,0,0);s.roughTexture.needsUpdate=true;
         s.glow.getContext('2d').putImageData(glowPixels,0,0);s.glowTexture.needsUpdate=true;
         s.soil.getContext('2d').putImageData(s.pixels,0,0);ctx.drawImage(s.soil,0,0,512,512);s.texture.needsUpdate=true;

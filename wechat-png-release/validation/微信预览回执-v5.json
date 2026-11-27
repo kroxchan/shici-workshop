@@ -1,0 +1,51 @@
+{
+  "size": {
+    "total": 30641123,
+    "packages": [
+      {
+        "name": "TOTAL",
+        "size": 30641123
+      },
+      {
+        "name": "main",
+        "size": 3681793
+      },
+      {
+        "name": "/packages/art-1/",
+        "size": 3647731
+      },
+      {
+        "name": "/packages/art-2/",
+        "size": 3857384
+      },
+      {
+        "name": "/packages/art-3/",
+        "size": 256413
+      },
+      {
+        "name": "/packages/art/",
+        "size": 3691318
+      },
+      {
+        "name": "/packages/audio/",
+        "size": 3198299
+      },
+      {
+        "name": "/packages/home/",
+        "size": 1916170
+      },
+      {
+        "name": "/packages/ui-1/",
+        "size": 3956446
+      },
+      {
+        "name": "/packages/ui-2/",
+        "size": 2518107
+      },
+      {
+        "name": "/packages/ui/",
+        "size": 3917462
+      }
+    ]
+  }
+}

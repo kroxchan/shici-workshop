@@ -1,5 +1,7 @@
 import catalog from './catalog.mjs';
 import {TOOL_DEFINITIONS} from './tool-state.mjs';
+import {inspectionFragments} from './inspection-fragments.mjs';
+import {ECONOMY_VERSION,MARKETS,LEGACY_MARKETS,drawGrade,drawUnit} from './economy-config.mjs';
 
 export function createMarketAssets(window, Math) {
 const machineCategory=category=>category==='PAINTED_POTTERY'?'POTTERY':category;
@@ -10,22 +12,28 @@ const markets={
   J001:['M3','M4'],J002:['M3','M4'],B001:['M3','M4'],B002:['M3','M4'],B003:['M4']
 };
 const previousByCategory=new Map();
-return {
+const result={
   storageKey:'shici-original-layout-assets-market-v1',
-  stockRevision:4,
+  stockRevision:5,
+  economyVersion:ECONOMY_VERSION,
+  validPrice(lot,market,receipt=false){
+    const config=(lot.economyVersion===2?MARKETS:LEGACY_MARKETS).find(m=>m.id===market.id);
+    return (lot.economyVersion===undefined||lot.economyVersion===1||lot.economyVersion===2)&&
+      (receipt?lot.purchaseCost===config.price&&lot.entryCost===config.entry:lot.price===config.price);
+  },
   validToolLot(lot){
-    return Object.hasOwn(TOOL_DEFINITIONS,lot.toolId)&&lot.price===TOOL_DEFINITIONS[lot.toolId].price&&
+    const old={watergun:90,gluepen:120,scraper:150,polishcloth:180};
+    return Object.hasOwn(TOOL_DEFINITIONS,lot.toolId)&&lot.price===(lot.economyVersion===2?TOOL_DEFINITIONS[lot.toolId].price:old[lot.toolId])&&
       typeof lot.deliveryId==='string'&&lot.deliveryId.length>0&&lot.deliveryId.length<120;
   },
   makeLot(market,stall,slot,grade,{previousItemId,stock=[]}={}){
-    const category=market.categories[slot];
-    const candidates=catalog.items.filter(item=>machineCategory(item.category)===category&&markets[item.id].includes(market.id));
-    const weights=market.odds.map((weight,g)=>candidates.some(item=>item.grades.includes(g+1))?weight:0);
-    let draw=Math.random()*weights.reduce((a,b)=>a+b,0);
-    grade=weights.findIndex(weight=>(draw-=weight)<0)+1;
+    const candidates=catalog.items.filter(item=>markets[item.id].includes(market.id));
+    if(market.odds.some((w,g)=>w>0&&!candidates.some(item=>item.grades.includes(g+1))))
+      throw new RangeError(`${market.id} 品级缺少合法器物`);
+    grade=drawGrade(market.odds,Math.random);
     const pool=candidates.filter(item=>item.grades.includes(grade));
     if(!pool.length)throw new RangeError(`${market.id}/G${grade} has no delivered artifact`);
-    const key=market.id+':'+category,previous=previousItemId||previousByCategory.get(key);
+    const key=market.id,previous=previousItemId||previousByCategory.get(key);
     const local=stock[stall]||[], all=stock.flat();
     const absent=pool.filter(item=>item.id!==previous&&!local.some(lot=>lot.itemId===item.id));
     const varied=pool.filter(item=>item.id!==previous),choices=absent.length?absent:varied.length?varied:pool;
@@ -35,9 +43,16 @@ return {
     const availability=item=>item.grades.reduce((sum,g)=>sum+(market.odds[g-1]||0),0);
     const minimum=Math.min(...sparse.map(availability));
     const selection=sparse.filter(item=>availability(item)===minimum);
-    const item=selection[Math.floor(Math.random()*selection.length)];
+    const item=selection[Math.floor(drawUnit(Math.random)*selection.length)],category=machineCategory(item.category);
     previousByCategory.set(key,item.id);
-    return {itemId:item.id,category,grade,fragmentCount:item.pieces,art:window.MarketData.categories[category].art[0]};
+    return {economyVersion:2,itemId:item.id,category,grade,fragmentCount:item.pieces,art:window.MarketData.categories[category].art[0],price:market.price};
+  },
+  progressLot(lot,repairs){
+    const pool=catalog.items.filter(item=>markets[item.id].includes(lot.marketId)&&item.grades.includes(lot.grade)&&
+      !repairs.some(r=>r.itemId===item.id&&r.grade>=lot.grade));
+    if(!pool.length)return lot;
+    const item=pool[Math.floor(drawUnit(Math.random)*pool.length)],category=machineCategory(item.category);
+    return {...lot,itemId:item.id,category,fragmentCount:item.pieces,art:window.MarketData.categories[category].art[0]};
   },
   validLot(lot,market){
     const item=catalog.items.find(item=>item.id===lot.itemId);
@@ -46,4 +61,7 @@ return {
   },
   image(lot){return window.__MARKET_ASSET_IMAGES?.[lot.itemId];}
 };
+// MarketData is loaded before this bundle; receipts use the same legal catalog as purchases.
+Object.assign(result,inspectionFragments(catalog,window.MarketData,result.validLot));
+return result;
 }

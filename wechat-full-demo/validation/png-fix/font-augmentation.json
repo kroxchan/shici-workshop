@@ -1,0 +1,65 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "style": "kai",
+      "file": "packages/ui/font-kai.png",
+      "added": [
+        "巡",
+        "检",
+        "定",
+        "混",
+        "盲"
+      ],
+      "previousGlyphs": 938,
+      "glyphs": 943,
+      "previousGlyphPixelsUnchanged": true,
+      "SHA256": "25dc8acd0d4d50462f4329ea9b50d769bf257b6713869607925c42b6001a3257"
+    },
+    {
+      "style": "sans",
+      "file": "packages/ui/font-sans.png",
+      "added": [
+        "巡",
+        "检",
+        "定",
+        "混",
+        "盲"
+      ],
+      "previousGlyphs": 938,
+      "glyphs": 943,
+      "previousGlyphPixelsUnchanged": true,
+      "SHA256": "824cbea800e8a5bd6a4a54ff4e388bae0e09fc6ed6f22dbfa9375f2695bec7d0"
+    },
+    {
+      "style": "kai-bold",
+      "file": "packages/ui/font-kai-bold.png",
+      "added": [
+        "巡",
+        "检",
+        "定",
+        "混",
+        "盲"
+      ],
+      "previousGlyphs": 938,
+      "glyphs": 943,
+      "previousGlyphPixelsUnchanged": true,
+      "SHA256": "9ec946af89dc60e79814ed7e8bb6f93ee025fefd56f212981eafca4e2f214ad9"
+    },
+    {
+      "style": "sans-bold",
+      "file": "packages/ui/font-sans-bold.png",
+      "added": [
+        "巡",
+        "检",
+        "定",
+        "混",
+        "盲"
+      ],
+      "previousGlyphs": 938,
+      "glyphs": 943,
+      "previousGlyphPixelsUnchanged": true,
+      "SHA256": "6c7d427cb43b852eff51794bf03b3e373a6f022ab738898e9d5271226d32f204"
+    }
+  ]
+}

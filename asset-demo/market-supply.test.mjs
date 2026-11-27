@@ -45,13 +45,12 @@ test('inventory revision keeps purchased package, paid session, repair and exten
   assert.equal(next.data.stock.M1[0][0].itemId,p.itemId);
   assert.deepEqual(JSON.parse(JSON.stringify(next.data.stock.M1)),old.stock.M1);
 });
-test('sale replenishes only its own slot, avoids previous kind and pays once',()=>{
+test('sale keeps shelf unchanged until next normal visit and pays once',()=>{
   const {store}=setup();store.enter('M1');const p=store.buy('M1-0-0').purchase;
   store.recordRepair(p);const before=JSON.parse(JSON.stringify(store.data.stock));
   const sale=store.auction(p.batchId,1,0);assert(sale.ok&&sale.sold);
-  const wallet=store.data.wallet;assert.notEqual(store.data.stock.M1[0][0].itemId,p.itemId);
+  const wallet=store.data.wallet;assert.equal(store.data.stock.M1[0][0].itemId,p.itemId);
   for(const market of Object.keys(before))for(let i=0;i<4;i++)for(let j=0;j<3;j++){
-    if(market==='M1'&&i===0&&j===0)continue;
     assert.deepEqual(JSON.parse(JSON.stringify(store.data.stock[market][i][j])),before[market][i][j]);
   }
   assert.equal(store.auction(p.batchId,1,0).alreadySold,true);assert.equal(store.data.wallet,wallet);
@@ -104,7 +103,102 @@ test('encountered tool receipt persists, saves atomically and does not become a 
   const next=setup(storage).store;assert.equal(next.recovered,false);attachTools(next,{random:()=>0});
   assert.equal(next.data.tools.equipped.clean,'watergun');
   assert.equal(next.tools.buy(lot.id,lot.deliveryId).ok,false);
-  next.leave();next.enter('M1');assert.equal(next.data.stock.M1[0][0].toolId,'watergun');
-  assert(next.data.stock.M1.flat().some(l=>!l.sold&&l.toolId==='watergun'));
+  next.leave();next.enter('M1');assert.equal(next.data.stock.M1[0][0].toolId,'scraper');
+  assert(next.data.stock.M1.flat().some(l=>!l.sold&&l.toolId==='polishcloth'));
   assert.equal(next.data.tools.quantities.watergun,1);
+});
+test('inspection gifts cover every legal version for free and preserve existing state',()=>{
+  const {store,ctx,storage}=setup();attachTools(store);store.tools.grantTestKit();
+  store.enter('M1');const id=store.data.stock.M1[0].find(l=>l.kind!=='tool').id;
+  const p=store.buy(id).purchase;store.recordRepair(p);
+  const before=JSON.parse(JSON.stringify(store.data));
+  const result=ctx.window.MarketAssets.grantInspection(store);
+  assert.equal(result.count,40);assert.equal(result.ok,true);
+  const gifts=store.data.purchases.filter(p=>p.inspectionGift);
+  assert.equal(new Set(gifts.map(p=>p.itemId)).size,14);
+  assert.deepEqual([1,2,3,4,5].map(g=>gifts.filter(p=>p.grade===g).length),[4,12,13,9,2]);
+  assert(gifts.every(p=>p.purchaseCost===0&&p.entryCost===0&&ctx.window.MarketAssets.validInspectionGift(p)));
+  for(const k of ['wallet','maxWallet','stock','session','ledger','repairs','tools'])
+    assert.deepEqual(JSON.parse(JSON.stringify(store.data[k])),before[k]);
+  assert.deepEqual(JSON.parse(JSON.stringify(store.data.purchases[0])),before.purchases[0]);
+  const next=setup(storage);assert.equal(next.store.recovered,false);
+  assert.equal(next.ctx.window.MarketAssets.grantInspection(next.store).count,0);
+  assert.equal(next.store.data.purchases.length,41);
+});
+test('used inspection bags are not refilled and do not modify market stock',()=>{
+  const {store,ctx,storage}=setup();ctx.window.MarketAssets.grantInspection(store);
+  const stock=JSON.stringify(store.data.stock),batch=store.data.purchases[0].batchId;
+  assert.equal(store.recordRepair(store.data.purchases[0]).ok,true);
+  assert.equal(store.auction(batch,1,0).sold,true);assert.equal(JSON.stringify(store.data.stock),stock);
+  const next=setup(storage);assert.equal(next.store.recovered,false);
+  assert.equal(next.ctx.window.MarketAssets.grantInspection(next.store).count,0);
+  assert.equal(next.store.data.purchases.length,39);
+});
+test('inspection grant rolls back on save failure',()=>{
+  const {store,ctx}=setup(),before=JSON.stringify(store.data);
+  store.persist=()=>false;
+  assert.equal(ctx.window.MarketAssets.grantInspection(store).ok,false);
+  assert.equal(JSON.stringify(store.data),before);
+});
+test('forged free receipts and malformed inspection fields fail validation',()=>{
+  for(const change of [{grade:NaN},{fragmentCount:Infinity},{purchaseCost:1},{itemId:'C001',grade:5},{inspectionGift:false},{inspectionName:'伪造'}]){
+    const {store,ctx,storage}=setup();ctx.window.MarketAssets.grantInspection(store);
+    Object.assign(store.data.purchases[0],change);store.persist();
+    assert.equal(setup(storage).store.recovered,true);
+  }
+  const {store,storage}=setup();store.enter('M1');store.buy('M1-0-0');store.data.purchases[0].purchaseCost=0;store.persist();
+  assert.equal(setup(storage).store.recovered,true);
+});
+test('repair history continues beyond 200 unsold pieces and survives reload',()=>{
+  const {store,storage}=setup();
+  for(let i=1;i<=201;i++){
+    const result=store.recordRepair({itemId:'C001',grade:1,batchId:'capacity-unsold-'+i});
+    assert.equal(result.ok,true,`repair ${i}: ${result.message}`);
+  }
+  const before=JSON.parse(JSON.stringify(store.data));
+  assert.equal(before.repairs.length,201);
+  const next=setup(storage).store;
+  assert.equal(next.recovered,false);
+  assert.deepEqual(JSON.parse(JSON.stringify(next.data.repairs)),before.repairs);
+  assert.equal(next.collectionSnapshot().records.length,201);
+  assert.equal(next.recordRepair({itemId:'C001',grade:1,batchId:'capacity-unsold-201'}).ok,true);
+  assert.equal(next.data.repairs.length,201);
+});
+test('selling and registering over 200 pieces retains history and claimed achievements',()=>{
+  const {store,storage}=setup();
+  for(let i=1;i<=200;i++)assert.equal(store.recordRepair({itemId:'C001',grade:1,batchId:'capacity-sold-'+i}).ok,true);
+  assert.equal(store.claimAwards(['ACH001','ACH002']).count,2);
+  assert.equal(store.auction('capacity-sold-1',1,0).sold,true);
+  assert.equal(store.recordRepair({itemId:'B003',grade:5,batchId:'capacity-sold-201'}).ok,true);
+  for(let i=202;i<=250;i++){
+    const batchId='capacity-sold-'+i;
+    assert.equal(store.recordRepair({itemId:'C001',grade:1,batchId}).ok,true);
+    assert.equal(store.auction(batchId,1,0).sold,true);
+  }
+  const before=JSON.parse(JSON.stringify(store.data));
+  const next=setup(storage).store;
+  assert.equal(next.data.repairs.length,250);
+  assert.deepEqual(JSON.parse(JSON.stringify(next.data.repairs)),before.repairs);
+  assert.deepEqual(JSON.parse(JSON.stringify(next.data.auctionClaimed)),before.auctionClaimed);
+  assert.equal(next.claimAwards(['ACH001','ACH002']).count,0);
+  assert.equal(next.claimAwards(['ACH009']).count,1);
+  const wallet=next.data.wallet;
+  assert.equal(next.auction('capacity-sold-1',1,0).alreadySold,true);
+  assert.equal(next.data.wallet,wallet);
+  const beforeFailure=JSON.stringify(next.data);next.persist=()=>false;
+  assert.equal(next.recordRepair({itemId:'C001',grade:1,batchId:'capacity-failed'}).ok,false);
+  assert.equal(JSON.stringify(next.data),beforeFailure);
+});
+test('collection accepts more than 200 records without resetting saved theme or achievements',async()=>{
+  const compiled=await build({entryPoints:['collection-demo/src/state.mjs'],bundle:true,write:false,format:'iife',globalName:'CollectionState'});
+  const storage=new Storage(),saved={version:1,coins:345,claimed:['ACH001','ACH002'],theme:'legacy',
+    records:Array.from({length:250},(_,i)=>({id:'history-'+i,itemId:'C001',grade:1,sold:i<200,price:i<200?35:0,date:'今日'}))};
+  storage.setItem('shici-collection-room-demo-v1',JSON.stringify(saved));
+  const ctx=vm.createContext({window:{},localStorage:storage,structuredClone});
+  vm.runInContext(compiled.outputFiles[0].text,ctx);
+  assert.equal(ctx.CollectionState.validState(saved),true);
+  assert.deepEqual(JSON.parse(JSON.stringify(ctx.CollectionState.state)),saved);
+  assert.equal(ctx.CollectionState.totalRepairs(),250);
+  const invalid=structuredClone(saved);invalid.records[1].id=invalid.records[0].id;
+  assert.equal(ctx.CollectionState.validState(invalid),false);
 });

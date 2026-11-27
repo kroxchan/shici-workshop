@@ -1,8 +1,10 @@
 import catalog from '../../art-library/catalog.json';
+import {summarizeRecords} from './collection-records.mjs';
 
 export const items = catalog.items;
 export const gradeNames = catalog.gradeNames;
 export const categories = catalog.categories;
+export const friendMode=Boolean(window.__COLLECTION_FRIEND_VIEW);
 export const key = window.__COLLECTION_STORAGE_KEY||'shici-collection-room-demo-v1';
 const baseRecords = [
   ['C001',1,true,118], ['C001',2,true,260], ['C001',3,false,0],
@@ -31,25 +33,25 @@ export function validState(s) {
 }
 let storageWorks = true;
 function read() {
+  if(friendMode)return structuredClone(window.__COLLECTION_FRIEND_VIEW);
   try { const text=localStorage.getItem(key); if(text){const saved=JSON.parse(text); if(validState(saved))return saved;} }
   catch {storageWorks=false;}
   return seed();
 }
 export const state = read();
-if(window.__COLLECTION_LEDGER_SNAPSHOT){
+if(window.__COLLECTION_LEDGER_SNAPSHOT&&!friendMode){
   const snapshot=window.__COLLECTION_LEDGER_SNAPSHOT;
   Object.assign(state,{coins:snapshot.coins,records:snapshot.records,claimed:snapshot.claimed});
 }
 export function persist() {
+  if(friendMode)return false;
   try {localStorage.setItem(key,JSON.stringify(state)); return true;}
   catch {storageWorks=false;return false;}
 }
-export function canPersist(){return storageWorks;}
+export function canPersist(){return !friendMode&&storageWorks;}
 export const recordsFor = id=>state.records.filter(r=>r.itemId===id);
 export function summary(id) {
-  const records=recordsFor(id), best=Math.max(0,...records.map(r=>r.grade));
-  return {records,best,total:records.length,sold:records.filter(r=>r.sold).length,
-    held:records.filter(r=>!r.sold).length};
+  return summarizeRecords(recordsFor(id));
 }
 export const collected = ()=>items.filter(i=>summary(i.id).total>0);
 export const totalRepairs = ()=>state.records.length;
@@ -69,11 +71,13 @@ export function progress(a) {
   if(['ACH007','ACH008','ACH009'].includes(a.id))return Math.min(a.target,maxGrade());
   const owned=collected();
   if(a.id==='ACH010')return [owned.some(i=>i.shape==='盘'),owned.some(i=>i.shape==='碗'),owned.some(i=>i.shape.includes('瓶'))].filter(Boolean).length;
+  if(a.id==='SET001')return owned.filter(i=>['C001','C002','C003','C004','C005'].includes(i.id)).length;
   const cat={SET001:'CERAMIC',SET002:'PAINTED_POTTERY',SET003:'JADE',SET004:'BRONZE'}[a.id];
   return owned.filter(i=>i.category===cat).length;
 }
 export function status(a){return state.claimed.includes(a.id)?'claimed':progress(a)>=a.target?'ready':'locked';}
 export function claim(ids) {
+  if(friendMode)return {coins:0,themes:[],count:0};
   const selected=achievements.filter(a=>ids.includes(a.id)&&status(a)==='ready');
   if(!selected.length)return {coins:0,themes:[],count:0};
   const amount=selected.reduce((n,a)=>n+a.coins,0);
@@ -84,6 +88,7 @@ export function claim(ids) {
   return {coins:amount,themes:selected.filter(a=>a.theme).map(a=>a.theme),count:selected.length};
 }
 export function addDemoRecord() {
+  if(friendMode)return null;
   const missing=items.find(i=>!summary(i.id).total);
   // 首次补充固定传世玉龙，便于体验空架入藏和传世奖励。
   const item=!summary('J002').total?items.find(i=>i.id==='J002'):missing;
@@ -91,4 +96,4 @@ export function addDemoRecord() {
   const record={id:`DEMO-NEW-${item.id}`,itemId:item.id,grade:item.grades.at(-1),sold:false,price:0,date:'今日'};
   state.records.push(record);persist();return record;
 }
-export function reset(){Object.assign(state,seed());persist();}
+export function reset(){if(friendMode)return;Object.assign(state,seed());persist();}

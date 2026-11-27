@@ -82,22 +82,27 @@
   window.addEventListener('blur',stopFeedback);
   let saved;try{saved=JSON.parse(localStorage.getItem(SAVE));}catch{}
   let model=new window.RepairModel(saved),saveTimer;
-  let movingWork=false;
-  const positionControls=document.createElement('div');positionControls.className='work-position-controls';
-  positionControls.innerHTML='<button id="move-work" type="button" aria-pressed="false">挪位置</button><button id="center-work" type="button">居中</button>';
-  $('scene-frame').append(positionControls);
   const jointLegend=document.createElement('p');jointLegend.className='joint-legend';
   jointLegend.innerHTML='<span class="unfilled">未涂胶</span><span class="filled">待刮胶</span><span class="scraped">已刮平</span>';
   $('scene-frame').append(jointLegend);
-  $('move-work').onclick=()=>{movingWork=!movingWork;viewer?.setPanMode(movingWork);$('move-work').textContent=movingWork?'返回工具':'挪位置';$('move-work').setAttribute('aria-pressed',String(movingWork));};
-  $('center-work').onclick=()=>viewer?.resetWorkPosition();
   let assetRecord=null;
   if(saved?.step==='finished')try{assetRecord=JSON.parse(localStorage.getItem(RECORD));}catch{}
   const labels={collect:'拾取碎片',clean:'清洗',assemble:'拼接',fill:'填缝',scrape:'刮平',polish:'抛光',finished:'修复完成'};
-  const guides={collect:'轻点桌上的碎片，收进下方木托盘',clean:'轻轻来回刷，把污渍擦掉',assemble:'自由摆放，试着把断口和纹样接起来',fill:'沿接缝，慢慢填入修补料',scrape:'沿填好的接缝刮平',polish:'用软布擦出表面光泽',finished:'转一圈，看看旧物的新模样'};
-  for(const step of ['clean','assemble','fill','scrape','polish'])guides[step]+=' · 右键拖动／双指转文物';
-  guides.assemble+=' · 空白处也可转';
-  const messages={clean:'碎片齐了，先把表面的泥洗掉。',assemble:'纹样露出来了，拼合后揭晓是什么。',fill:'器形拼完整了，接下来填好细缝。',scrape:'换刮片，把填入的材料刮平。',polish:'换软布，最后擦出表面光泽。',finished:'旧物又有了完整的模样。'};
+  const guides=window.RepairInteraction.workPrompts;
+  const messages={clean:'开始清洗',assemble:'试着拼合',fill:'器形完整了',scrape:'开始刮平',polish:'最后抛光',finished:''};
+  const qualityBadge=document.createElement('strong');qualityBadge.className='work-quality-badge';
+  $('work-heading').querySelector('div').prepend(qualityBadge);
+  function needsAssemblyGuide(){
+    try{
+      if(localStorage.getItem('shici-assembly-learned-v1'))return false;
+      for(let i=0;i<localStorage.length;i++)if(localStorage.key(i).startsWith('shici-original-layout-record-v2-'))return false;
+      return !(window.MarketExperience?.getStore()?.data.repairs||[]).some(r=>r.completedAt);
+    }catch{return false;}
+  }
+  function finishAssemblyGuide(){
+    viewer?.setAssemblyGuide(false);
+    try{localStorage.setItem('shici-assembly-learned-v1','1');}catch{}
+  }
   function persist(){try{localStorage.setItem(SAVE,JSON.stringify(model.snapshot()));}catch{}}
   function recordExists(){try{return Boolean(localStorage.getItem(RECORD));}catch{return false;}}
   function updateRepair(){
@@ -105,18 +110,17 @@
       (selection.itemId==='C001'?{name:'青花折枝盘'}:undefined);
     const identity=window.repairIdentity(model.step,info,selection.grade);
     $('work-heading').querySelector('h2').textContent=identity.title;
-    $('work-heading').querySelector('small').textContent=identity.revealed?'今日修复 · '+identity.quality+
-      (model.step==='finished'?` · ${window.Ceramic3D.conditionLabel(model.condition)}`:''):'拼合后揭晓名称与品质';
+    qualityBadge.hidden=!identity.gradeRevealed;qualityBadge.textContent=identity.quality;qualityBadge.dataset.grade=String(selection.grade);
+    $('work-heading').querySelector('small').textContent=model.step==='finished'?window.Ceramic3D.conditionLabel(model.condition):'';
     $('viewer3d').querySelector('canvas')?.setAttribute('aria-label',identity.revealed?`${identity.title}，${identity.quality}${model.step==='finished'?`，${window.Ceramic3D.conditionLabel(model.condition)}`:''}，三维器物修复台`:'未知器物碎片，拼合后揭晓名称与品质');
     app.dataset.step=model.step;
     $('repair-name').textContent=labels[model.step];
     $('repair-detail').textContent=model.step==='clean'?`第 ${model.active+1} 片 · ${Math.floor(model.progress*100)}%`:model.step==='collect'?`${model.collected.filter(Boolean).length} / ${count} 片`:model.step==='assemble'?`已拼 ${Math.round(model.progress*count)} / ${count} 片`:model.step==='finished'?'完璧':`${Math.round(model.progress*100)}%`;
     const cleaned=model.step==='clean'?model.active:model.step==='collect'?0:count;
-    $('tray-caption').textContent=model.step==='collect'?`拾瓷托盘 · ${model.collected.filter(Boolean).length} / ${count}`:model.step==='clean'?`木托盘 · ${cleaned} 片已洗净`:model.step==='assemble'?'循纹归位 · 把纹样接起来':'';
+    $('tray-caption').textContent=model.step==='collect'?`${model.collected.filter(Boolean).length} / ${count}`:model.step==='clean'?`${cleaned}片已洗净`:'';
     $('repair-progress').style.setProperty('--progress',`${model.progress*100}%`);
     $('repair-progress').setAttribute('aria-valuenow',Math.round(model.progress*100));
-    $('repair-guide').textContent=model.step==='clean'&&window.WorkshopTools?.effect('clean',selection.batchId,model.active).id==='watergun'?
-      '按住移动冲洗，移开或松手即停水 · 右键或双指转文物':({gluepen:'沿缝挤出细胶线，软头随手势弯曲 · 右键或双指转文物',scraper:'贴着缝边刮，细屑随手势落下 · 右键或双指转文物',polishcloth:'用绒布轻擦，擦过处浮出柔光 · 右键或双指转文物'}[window.WorkshopTools?.effect(model.step,selection.batchId,model.active).id]||guides[model.step]);
+    $('repair-guide').textContent=guides[model.step];
     $('repair-steps').querySelectorAll('span').forEach((n,i)=>{n.classList.toggle('current',i===['collect','clean','assemble','fill','scrape','polish','finished'].indexOf(model.step));n.classList.toggle('done',i<['collect','clean','assemble','fill','scrape','polish','finished'].indexOf(model.step));});
     $('work-controls').hidden=state.view!=='work'||model.step!=='finished';
     $('primary').hidden=state.view==='work'&&model.step!=='finished';
@@ -130,7 +134,6 @@
   let lastParticle=0;
   viewer?.setRepair(model,event=>{
     const tool=$('repair-tool');
-    if(event.positionMode===false){movingWork=false;$('move-work').textContent='挪位置';$('move-work').setAttribute('aria-pressed','false');return;}
     if(event.toolRejected){stopFeedback();toast(event.message);return;}
     if(event.toolStageComplete){
       persist();
@@ -139,6 +142,7 @@
       return;
     }
     if(event.snap){
+      finishAssemblyGuide();
       void window.WorkshopAudio?.play('snap');
       if(feedbackPrefs.haptic&&navigator.vibrate)navigator.vibrate(8);
       $('repair-hud').classList.remove('stage-arrive');void $('repair-hud').offsetWidth;$('repair-hud').classList.add('stage-arrive');
@@ -158,7 +162,7 @@
       void window.WorkshopAudio?.play('cleanDone');
       persist();
       tool.classList.remove('working');
-      $('repair-guide').textContent='这一片洗净了，松手放回托盘';
+      $('repair-guide').textContent='松手归盘';
       $('repair-detail').textContent=`第 ${event.completedPiece+1} 片 · 洗净`;
       return;
     }
@@ -166,7 +170,7 @@
       stopFeedback();
       void window.WorkshopAudio?.play('handoff');
       tool.classList.remove('active');
-      $('repair-guide').textContent=model.step==='assemble'?'碎片都洗净了，摆回托盘准备拼接':'洗净的碎片归盘，下一片轻轻上桌';
+      $('repair-guide').textContent=model.step==='assemble'?'开始拼接':'下一片';
       return;
     }
     if(event.tool===false){stopFeedback();tool.classList.remove('active');return;}
@@ -195,8 +199,9 @@
         persist();tool.classList.remove('active');
         const reveal=window.repairIdentity(model.step,window.__ASSET_CATALOG?.items.find(i=>i.id===selection.itemId)||
           {name:'青花折枝盘'},selection.grade);
-        toast(model.step==='fill'?`拼合揭晓 · ${reveal.title} · ${reveal.quality}`:
-          model.step==='clean'?`第 ${model.active+1} 片，接着刷一刷。`:messages[model.step]);
+        if(model.step!=='finished')toast(model.step==='fill'?`${reveal.quality} · ${reveal.title}`:
+          model.step==='clean'?'下一片':messages[model.step]);
+        if(model.step==='fill')finishAssemblyGuide();
         $('repair-hud').classList.remove('stage-arrive');void $('repair-hud').offsetWidth;$('repair-hud').classList.add('stage-arrive');
         if(model.step==='finished'){
           app.classList.add('just-finished');
@@ -212,6 +217,7 @@
       }
     }
   });
+  viewer?.setAssemblyGuide(needsAssemblyGuide());
   window.__gameState=()=>({...viewer?.getInfo(),view:state.view,phase:app.dataset.phase,step:model.step,active:model.active,progress:model.progress,records:assetRecord?1:0,placements:model.placements,joined:model.joined,groups:model.groups,batchId:selection.batchId,condition:model.condition,toolCoverage:model.toolCoverage});
   window.__finishReveal=()=>finishReveal?.inspect();
   const finishReplay=document.createElement('button');finishReplay.id='finish-replay';finishReplay.textContent='再看亮相';
@@ -245,7 +251,7 @@
   async function syncHome(){
     const record=latestCompleted(),key=record?`${record.itemId}-${record.grade}-${record.batchId}`:'';
     if(!key&&homeViewer){homeViewer.dispose();homeViewer=null;homeKey='';}
-    if(key&&key!==homeKey&&key!==homeLoading){
+    if(state.view==='home'&&key&&key!==homeKey&&key!==homeLoading){
       homeLoading=key;
       try{
         const next=await window.Ceramic3D.createViewer(homeHost,{...record,displayOnly:true});
@@ -264,6 +270,8 @@
   window.__homeArtifact=()=>homeViewer?.getInfo()||viewer?.getInfo();
   function sync(){
     app.dataset.view=state.view;
+    $('restorer-talk').hidden=state.view!=='home';
+    if(state.view!=='home')closeRestorerSpeech();
     $('work-heading').hidden=state.view!=='work';
     $('work-controls').hidden=state.view!=='work';
     updateRepair();
@@ -293,6 +301,7 @@
   }
   async function changeView(view,onCovered){
     if(state.busy)return;
+    closeRestorerSpeech();
     finishReveal?.clear();
     stopFeedback();
     state.busy=true;phase('closing');
@@ -319,6 +328,7 @@
   }
   function openModal(kind,custom){
     if(state.busy)return;
+    closeRestorerSpeech();
     stopFeedback();
     clearTimeout(closeTimer);$('modal').classList.remove('closing');
     $('modal').dataset.kind=kind;app.dataset.panel=kind;
@@ -359,7 +369,7 @@
   function resetRepair(){
     finishReveal?.reset();
     model=new window.RepairModel();saved=null;assetRecord=null;app.classList.remove('just-finished');
-    viewer?.setRepair(model,repairCallback);persist();state.flipped=false;sync();
+    viewer?.setRepair(model,repairCallback);viewer?.setAssemblyGuide(needsAssemblyGuide());persist();state.flipped=false;sync();
   }
   // Keep the same callback when replacing a completed model for another run.
   const repairCallback=viewer?.getRepairCallback?.();
@@ -376,7 +386,7 @@
       model=new window.RepairModel(saved);assetRecord=null;
       if(model.step==='finished')try{const record=JSON.parse(localStorage.getItem(RECORD));if(record?.batchId===selection.batchId)assetRecord=record;}catch{}
       state.flipped=false;app.classList.remove('just-finished');
-      viewer.setRepair(model,repairCallback);persist();sync();await viewer.ready;
+      viewer.setRepair(model,repairCallback);viewer.setAssemblyGuide(needsAssemblyGuide());persist();sync();await viewer.ready;
     }finally{state.busy=false;}
   }
   window.__selectArtifact=(itemId,grade)=>loadPurchase({itemId,grade,batchId:`preview-${itemId}-G${grade}`});
@@ -404,6 +414,16 @@
     }
   };
   $('viewer3d').onclick=()=>{if(state.view==='home'){if(window.MarketExperience?.materials)window.MarketExperience.materials();else changeView('work');}};
+  function closeRestorerSpeech(){
+    $('restorer-bubble').hidden=true;
+    $('restorer-talk').setAttribute('aria-expanded','false');
+  }
+  $('restorer-talk').onclick=()=>{
+    if(state.view!=='home'||state.busy||state.modal)return;
+    const bubble=$('restorer-bubble');
+    bubble.hidden=!bubble.hidden;
+    $('restorer-talk').setAttribute('aria-expanded',String(!bubble.hidden));
+  };
   $('back').onclick=()=>changeView('home');
   $('cabinet').onclick=()=>openModal('collection');
   $('market').onclick=()=>openModal('market');
@@ -419,6 +439,7 @@
   window.addEventListener('auction-ledger-changed',()=>{updateRepair();void syncHome();});
   window.addEventListener('artifact-recorded',()=>queueMicrotask(()=>{void syncHome();}));
   document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&!$('restorer-bubble').hidden){closeRestorerSpeech();return;}
     if(!state.modal)return;
     if(e.key==='Escape'){closeModal();return;}
     if(e.key==='Tab'){
@@ -430,6 +451,7 @@
   });
   document.addEventListener('visibilitychange',()=>document.body.classList.toggle('page-hidden',document.hidden));
   document.addEventListener('pointerdown',e=>{
+    if(!e.target.closest('#restorer-talk'))closeRestorerSpeech();
     const button=e.target.closest('button');
     if(button&&!button.disabled)button.classList.add('pressed');
   });

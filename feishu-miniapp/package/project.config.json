@@ -1,0 +1,13 @@
+{
+  "appid": "cli_a90aeddefd399cd5",
+  "projectname": "shici-workshop",
+  "description": "拾瓷工坊完整网页的小程序入口",
+  "miniprogramRoot": "./",
+  "compileType": "miniprogram",
+  "setting": {
+    "urlCheck": true,
+    "es6": true,
+    "postcss": false,
+    "minified": false
+  }
+}

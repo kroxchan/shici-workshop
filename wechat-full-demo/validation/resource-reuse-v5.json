@@ -1,0 +1,135 @@
+{
+  "savedBytes": 3948277,
+  "report": [
+    {
+      "path": "packages/art-4/cabinet-preview-ceramic.rgba.webp",
+      "saved": 230383,
+      "type": "exact-source-crop"
+    },
+    {
+      "path": "packages/art-4/cabinet-preview-pottery.rgba.webp",
+      "saved": 265085,
+      "type": "exact-source-crop"
+    },
+    {
+      "path": "packages/art-4/cabinet-preview-jade.rgba.webp",
+      "saved": 195573,
+      "type": "exact-source-crop"
+    },
+    {
+      "path": "packages/art-4/cabinet-preview-bronze.rgba.webp",
+      "saved": 188735,
+      "type": "exact-source-crop"
+    },
+    {
+      "path": "packages/art-4/cabinet-preview-shapes.rgba.webp",
+      "saved": 197791,
+      "type": "exact-source-crop"
+    },
+    {
+      "path": "packages/art-4/cabinet-preview-legacy.rgba.webp",
+      "saved": 151829,
+      "type": "exact-source-crop"
+    },
+    {
+      "path": "packages/art-2/R001.webp",
+      "saved": 444922,
+      "type": "v5-real-cabinet-reward"
+    },
+    {
+      "path": "packages/art-2/R003.webp",
+      "saved": 237930,
+      "type": "v5-real-cabinet-reward"
+    },
+    {
+      "path": "packages/art-2/R005.webp",
+      "saved": 199708,
+      "type": "v5-real-cabinet-reward"
+    },
+    {
+      "path": "packages/art-3/R007.webp",
+      "saved": 188212,
+      "type": "v5-real-cabinet-reward"
+    },
+    {
+      "path": "packages/art-3/R009.webp",
+      "saved": 210206,
+      "type": "v5-real-cabinet-reward"
+    },
+    {
+      "path": "packages/art-3/R010.webp",
+      "saved": 408598,
+      "type": "v5-real-cabinet-reward"
+    },
+    {
+      "path": "packages/ui/image-102-3.rgba.webp",
+      "saved": 16750,
+      "type": "identical-bytes"
+    },
+    {
+      "path": "packages/ui/image-107-3.rgba.webp",
+      "saved": 21506,
+      "type": "identical-bytes"
+    },
+    {
+      "path": "packages/ui/image-116-4.rgba.webp",
+      "saved": 20606,
+      "type": "identical-bytes"
+    },
+    {
+      "path": "packages/ui/image-121-4.rgba.webp",
+      "saved": 27238,
+      "type": "identical-bytes"
+    },
+    {
+      "path": "packages/ui/image-125-1.png",
+      "saved": 356968,
+      "type": "identical-bytes"
+    },
+    {
+      "path": "packages/ui/image-125-10.webp",
+      "saved": 4180,
+      "type": "identical-bytes"
+    },
+    {
+      "path": "packages/ui/image-125-13.webp",
+      "saved": 4320,
+      "type": "identical-bytes"
+    },
+    {
+      "path": "packages/ui/image-125-15.webp",
+      "saved": 4520,
+      "type": "identical-bytes"
+    },
+    {
+      "path": "packages/ui/image-125-4.png",
+      "saved": 457227,
+      "type": "identical-bytes"
+    },
+    {
+      "path": "packages/ui/image-49-0.rgba.webp",
+      "saved": 24738,
+      "type": "identical-bytes"
+    },
+    {
+      "path": "packages/ui/image-50-3.rgba.webp",
+      "saved": 22668,
+      "type": "identical-bytes"
+    },
+    {
+      "path": "packages/ui/image-55-2.rgba.webp",
+      "saved": 17414,
+      "type": "identical-bytes"
+    },
+    {
+      "path": "packages/ui/image-55-3.rgba.webp",
+      "saved": 22884,
+      "type": "identical-bytes"
+    },
+    {
+      "path": "packages/ui/image-55-4.rgba.webp",
+      "saved": 28286,
+      "type": "identical-bytes"
+    }
+  ]
+}

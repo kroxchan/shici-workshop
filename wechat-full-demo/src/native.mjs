@@ -1,6 +1,7 @@
 import {createApp} from './app.mjs';
 import {createImageLoader} from './image-loader.mjs';
 import packageConfig from '../game.json';
+import {createNativeFriends} from './native-friends.mjs';
 const canvas=GameGlobal.__mainCanvas,info=wx.getWindowInfo?wx.getWindowInfo():wx.getSystemInfoSync();
 const fs=wx.getFileSystemManager(),readJSON=p=>Promise.resolve(JSON.parse(fs.readFileSync(p,'utf8')));
 const diagnosticPath=wx.env?.USER_DATA_PATH && wx.getSystemInfoSync().platform==='devtools'
@@ -34,7 +35,14 @@ async function start(){
   window.__COLLECTION_ART={'workshop-coherent.jpg':'packages/home/background-source.jpg'};
   window.__COLLECTION_ASSETS=Object.fromEntries(art.catalog.rewards.map(r=>[r.file,'packages/art/'+r.id+'.png']));
   window.__COLLECTION_EMPTY_START=true;window.__COLLECTION_INITIAL_COINS=120;window.__COLLECTION_STORAGE_KEY='shici-full-native-collection';
-  const app=await createApp({canvas,width:info.windowWidth,height:info.windowHeight,dpr:info.pixelRatio||1,
+  const friends=createNativeFriends(wx);
+  const devtools=wx.getSystemInfoSync?.().platform==='devtools';
+  if(devtools)void friends.probeReadOnly().then(result=>{
+    try{fs.writeFileSync(wx.env.USER_DATA_PATH+'/shici-friends-main-probe.json',
+      JSON.stringify({time:new Date().toISOString(),capability:friends.capability(),result}),'utf8');}
+    catch(error){console.info('[shici-friends-main-probe]',result);}
+  });
+  const app=await createApp({canvas,width:info.windowWidth,height:info.windowHeight,dpr:info.pixelRatio||1,friends,
     createCanvas,loadImage,readJSON,storage:wx,
     createAudio:path=>{const a=wx.createInnerAudioContext();a.src=path;return a;},
     vibrate:()=>wx.vibrateShort({type:'light'}),
@@ -50,7 +58,7 @@ async function start(){
   wx.onTouchMove(e=>{for(const p of touches(e))app.move(p.clientX,p.clientY,p.identifier);});
   wx.onTouchEnd(e=>{for(const p of touches(e))app.up(p.clientX,p.clientY,p.identifier);});
   wx.onTouchCancel(e=>{for(const p of touches(e))app.up(p.clientX,p.clientY,p.identifier,true);});
-  wx.onHide(()=>app.pause());wx.onShow(()=>app.resume());wx.onWindowResize?.(e=>app.resize(e.windowWidth,e.windowHeight,info.pixelRatio||1));
+  wx.onHide(()=>app.pause());wx.onShow(()=>{app.resume();if(!devtools)void friends.reconcileRevocations();});wx.onWindowResize?.(e=>app.resize(e.windowWidth,e.windowHeight,info.pixelRatio||1));
   let renderedFrames=0;
   function frame(t){
     try{app.tick(t);if(++renderedFrames===3)diagnostic('ready',{renderedFrames,state:app.inspect()});}

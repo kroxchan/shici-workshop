@@ -39,3 +39,5 @@ ui-concept/拾瓷工坊-进场动画Demo.html filter=lfs diff=lfs merge=lfs -tex
 拾瓷工坊-完整素材库-v1.zip filter=lfs diff=lfs merge=lfs -text
 拾瓷工坊-微信直接试玩.zip filter=lfs diff=lfs merge=lfs -text
 拾瓷工坊-首页微信小场景-验证版.zip filter=lfs diff=lfs merge=lfs -text
+economy-v2/拾瓷工坊-经营经济v2.html filter=lfs diff=lfs merge=lfs -text
+拾瓷工坊-经营经济v2-微信试玩.zip filter=lfs diff=lfs merge=lfs -text

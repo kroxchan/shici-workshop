@@ -1,0 +1,38 @@
+{
+  "counts": [
+    4,
+    12,
+    13,
+    9,
+    2
+  ],
+  "selected": [
+    {
+      "grade": 1,
+      "itemId": "C001",
+      "batchId": "inspection-20261127-v1-C001-G1"
+    },
+    {
+      "grade": 2,
+      "itemId": "B001",
+      "batchId": "inspection-20261127-v1-B001-G2"
+    },
+    {
+      "grade": 3,
+      "itemId": "B001",
+      "batchId": "inspection-20261127-v1-B001-G3"
+    },
+    {
+      "grade": 4,
+      "itemId": "B001",
+      "batchId": "inspection-20261127-v1-B001-G4"
+    },
+    {
+      "grade": 5,
+      "itemId": "B003",
+      "batchId": "inspection-20261127-v1-B003-G5"
+    }
+  ],
+  "errors": [],
+  "reloadPreserved": true
+}

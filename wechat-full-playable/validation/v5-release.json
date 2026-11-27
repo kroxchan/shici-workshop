@@ -1,0 +1,301 @@
+{
+  "version": "v5",
+  "baselineSHA256": "a9a9fa6b1f6929a32879a62da4c30fcb981c8a441f93d0333f88b9ac30f18e41",
+  "unitTests": {
+    "count": 400,
+    "failed": 0
+  },
+  "fullTouchLoop": {
+    "passed": true,
+    "steps": [
+      "home",
+      "materials-starter",
+      "market-select",
+      "market-entry",
+      "market-stall",
+      "market-inspect",
+      "market-receipt",
+      "materials-two",
+      "collect",
+      "clean",
+      "assemble",
+      "fill",
+      "scrape",
+      "polish",
+      "finished",
+      "collection",
+      "awards",
+      "claimed",
+      "auction",
+      "auction-result",
+      "auction-sold",
+      "reload-sold",
+      "purchase-again"
+    ],
+    "errors": []
+  },
+  "featureTouch": {
+    "passed": true,
+    "checks": [
+      {
+        "suite": "gift-clean-pan",
+        "label": "initial-four-gifts",
+        "status": "passed"
+      },
+      {
+        "suite": "gift-clean-pan",
+        "label": "gift-reload-once",
+        "status": "passed"
+      },
+      {
+        "suite": "gift-clean-pan",
+        "label": "pan-no-clean-no-consumption",
+        "status": "passed"
+      },
+      {
+        "suite": "gift-clean-pan",
+        "label": "center-no-clean-no-consumption",
+        "status": "passed"
+      },
+      {
+        "suite": "gift-clean-pan",
+        "label": "valid-stroke-consumes-once",
+        "status": "passed"
+      },
+      {
+        "suite": "gift-clean-pan",
+        "label": "same-batch-refresh-resume",
+        "status": "passed"
+      },
+      {
+        "suite": "gift-clean-pan",
+        "label": "reserved-gun-pan-center-unchanged",
+        "status": "passed"
+      },
+      {
+        "suite": "friend-sample",
+        "label": "friend-demo-1-ceramic-readonly",
+        "status": "passed"
+      },
+      {
+        "suite": "friend-sample",
+        "label": "friend-public-detail",
+        "status": "passed"
+      },
+      {
+        "suite": "friend-sample",
+        "label": "friend-return-self-ledger-unchanged",
+        "status": "passed"
+      },
+      {
+        "suite": "six-skins-rewards",
+        "label": "reward-crop-shapes",
+        "status": "passed"
+      },
+      {
+        "suite": "six-skins-rewards",
+        "label": "cabinet-skin-shapes",
+        "status": "passed"
+      },
+      {
+        "suite": "six-skins-rewards",
+        "label": "reward-crop-ceramic",
+        "status": "passed"
+      },
+      {
+        "suite": "six-skins-rewards",
+        "label": "cabinet-skin-ceramic",
+        "status": "passed"
+      },
+      {
+        "suite": "six-skins-rewards",
+        "label": "reward-crop-pottery",
+        "status": "passed"
+      },
+      {
+        "suite": "six-skins-rewards",
+        "label": "cabinet-skin-pottery",
+        "status": "passed"
+      },
+      {
+        "suite": "six-skins-rewards",
+        "label": "reward-crop-jade",
+        "status": "passed"
+      },
+      {
+        "suite": "six-skins-rewards",
+        "label": "cabinet-skin-jade",
+        "status": "passed"
+      },
+      {
+        "suite": "six-skins-rewards",
+        "label": "reward-crop-bronze",
+        "status": "passed"
+      },
+      {
+        "suite": "six-skins-rewards",
+        "label": "cabinet-skin-bronze",
+        "status": "passed"
+      },
+      {
+        "suite": "six-skins-rewards",
+        "label": "reward-crop-legacy",
+        "status": "passed"
+      },
+      {
+        "suite": "six-skins-rewards",
+        "label": "cabinet-skin-legacy",
+        "status": "passed"
+      },
+      {
+        "suite": "six-skins-rewards",
+        "label": "skin-reload-legacy",
+        "status": "passed"
+      }
+    ],
+    "realCloudVerified": false
+  },
+  "native": {
+    "time": "2026-11-27T11:32:27.327Z",
+    "phase": "ready",
+    "renderedFrames": 3,
+    "runtime": {
+      "contexts": 1,
+      "api": "webgl2",
+      "passes": 1,
+      "samples": [
+        4
+      ],
+      "renderSizes": [
+        {
+          "width": 353,
+          "height": 353
+        }
+      ]
+    },
+    "buildSHA256": "575f1dcdc2d702f00afa499151e1ad73ffa9bbe81e8756cf104e5b7037aba4d0"
+  },
+  "friends": {
+    "time": "2026-11-27T11:32:13.526Z",
+    "capability": {
+      "ok": true,
+      "reason": null,
+      "SDKVersion": "3.18.0",
+      "minimumSDKVersion": "3.6.6",
+      "mode": "screenCanvas"
+    },
+    "result": {
+      "ok": false,
+      "permission": "unknown",
+      "reason": "permission-not-granted",
+      "state": "not-dispatched"
+    },
+    "observedDomainCallbackFiles": [],
+    "acceptedWithTwoRealAccounts": false
+  },
+  "resources": {
+    "baselineSHA256": "a9a9fa6b1f6929a32879a62da4c30fcb981c8a441f93d0333f88b9ac30f18e41",
+    "items": 14,
+    "variants": 40,
+    "surfaceTextures": 120,
+    "uiTemplates": 49,
+    "audioFiles": 47,
+    "missingGlyphs": [],
+    "fontGlyphs": 938,
+    "mainBytes": 3206847,
+    "openDataBytes": 2204988,
+    "subpackageBytes": {
+      "art": 3843326,
+      "art-1": 3927922,
+      "art-2": 3892987,
+      "art-3": 2159454,
+      "audio": 3198286,
+      "home": 1753573,
+      "ui": 3975865,
+      "ui-1": 3880573,
+      "ui-2": 1376817
+    },
+    "totalBytes": 31215650,
+    "limits": {
+      "main": 4194304,
+      "eachSubpackage": 4194304,
+      "total": 31457280
+    },
+    "passed": true
+  },
+  "fontHashes": {
+    "kai": {
+      "glyphs": 938,
+      "SHA256": "9139675ec5189a35fd93b714c57de16ac1fac3523512c58012e141e7d489a9cc"
+    },
+    "sans": {
+      "glyphs": 938,
+      "SHA256": "a540a9fdc35c41bd189011a905f0dbe539ac148ec2c92973f1f9f21a4c087a39"
+    },
+    "kai-bold": {
+      "glyphs": 938,
+      "SHA256": "1e948b70185298e17ecb0ff3650bcf21ebd4f34b8301b623f5a5069a0b09f2be"
+    },
+    "sans-bold": {
+      "glyphs": 938,
+      "SHA256": "f7d992fc7dafc3b11cfbf32675aba6bdbb60ddb10f8c666432adc3a389952d28"
+    }
+  },
+  "preview": {
+    "size": {
+      "total": 10516872,
+      "packages": [
+        {
+          "name": "TOTAL",
+          "size": 10516872
+        },
+        {
+          "name": "main",
+          "size": 1525936
+        },
+        {
+          "name": "/packages/art-1/",
+          "size": 1439933
+        },
+        {
+          "name": "/packages/art-2/",
+          "size": 666150
+        },
+        {
+          "name": "/packages/art-3/",
+          "size": 423035
+        },
+        {
+          "name": "/packages/art/",
+          "size": 712663
+        },
+        {
+          "name": "/packages/audio/",
+          "size": 3198299
+        },
+        {
+          "name": "/packages/home/",
+          "size": 1204608
+        },
+        {
+          "name": "/packages/ui-1/",
+          "size": 50
+        },
+        {
+          "name": "/packages/ui-2/",
+          "size": 219262
+        },
+        {
+          "name": "/packages/ui/",
+          "size": 1126936
+        }
+      ]
+    }
+  },
+  "qrSHA256": "927f4a4a00725eaffa77f464320c804d862224f3d5a2ffc8c7006f1262c1dc07",
+  "limitations": [
+    "真实好友权限未授予、未取得好友接口回执；两账号与iOS/Android真机尚未验收",
+    "透明门/手部存在最多1/255关联RGB的Chrome解码差异；整体画面仍有字体、阴影与缩放差异",
+    "完整触摸闭环早于最终缓存释放修复；最终缓存修复经全量单元回归与实际微信启动验证"
+  ]
+}

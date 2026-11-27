@@ -1,6 +1,7 @@
 import {TOOL_DEFINITIONS} from './reference/tool-state.mjs';
 import {THEMES} from './reference/friend-summary.mjs';
 import catalog from './reference/catalog.mjs';
+import {THEMES as CABINET_THEMES} from '../reference/collection-demo/src/cabinet-skins.mjs';
 
 export async function createUI(host,manifest,font){
   const images=new Map(),actions=[];
@@ -17,7 +18,7 @@ export async function createUI(host,manifest,font){
   await Promise.all(Object.keys(manifest.toolGlyphs||{}).map(id=>image(glyphPath(id))));
   await Promise.all(Object.values(manifest.marketToolGlyphs||{}).flat().filter(Boolean).map(s=>image(s.file)));
   await Promise.all([...(manifest.marketSoldGlyphs||[]),...Object.values(manifest.repairToolGlyphs||{})].map(s=>image(s.file)));
-  const drawText=(c,text,x,y,size=14,color='#543f2b',maxWidth=360,align='left')=>font.draw(c,text,x,y,{size,color,maxWidth,align});
+  const drawText=(c,text,x,y,size=14,color='#543f2b',maxWidth=360,align='left',weight=400)=>font.draw(c,text,x,y,{size,color,maxWidth,align,font:String(weight)});
   function repairTool(c,app){
     const tool=app.tool,glyph=tool&&manifest.repairToolGlyphs?.[tool.equipped];
     const loaded=tool&&images.get(glyph?.file||glyphPath(tool.equipped));
@@ -138,7 +139,7 @@ export async function createUI(host,manifest,font){
       return true;
     }
     const close=t.actions.find(a=>a.selector==='#close')||{x:308,y:152,w:32,h:32};
-    const sourceTop=close.y-18,left=50,width=290;
+    const sourceTop=t.panelBounds?.y ?? close.y-18,left=50,width=290;
     const first=t.slots.find(s=>s.selector.startsWith('#panel-content')&&s.y>close.y);
     const bodyTop=inspect?sourceTop+70:first?.y||sourceTop+70,headerHeight=bodyTop-sourceTop-5;
     const commands=[],hits=[];
@@ -186,7 +187,7 @@ export async function createUI(host,manifest,font){
       // Keep quotation content in the existing paper panel, allowing the optional trial row.
       y+=110;
       y+=text(def.description,left,y,14,'#543f2b',width,'left',25.2)+14;
-      y+=text(`用于${{clean:'清洗',fill:'填缝',scrape:'刮平',polish:'抛光'}[def.step]} · 收好后可一直使用`,
+      y+=text(`一次性 · 用于一件瓷器的${{clean:'清洗',fill:'填缝',scrape:'刮平',polish:'抛光'}[def.step]}完整工序 · 首次有效使用扣除一件`,
         left,y,14,'#89795e',width,'center',25.2)+14;
       for(const [label,value] of [['摊主报价',def.price],['钱袋余额',app.ledger.data.wallet]]){
         text(label,left,y,14);text(value+' 文',left+170,y,14,'#543f2b',120,'right');y+=38;
@@ -202,7 +203,7 @@ export async function createUI(host,manifest,font){
       control('#tool-return','放回，继续逛',left,y,width,50,true);y+=50;
     }else if(shop){
       const s=app.ledger.data.tools;
-      y+=text(s.owned.length?'已收好的工具，随时换回惯用的一件。':
+      y+=text(s.owned.length?'每件工具用于一件瓷器的对应完整工序，用完可再买。':
         '先用惯用工具修旧物，逛摊时也许会遇到趁手的新工具。',
         left,y,14,'#89795e',width,'center',25.2)+18;
       const defaults={clean:['brush','软刷','清洗'],fill:['glue','原胶笔','填缝'],
@@ -210,14 +211,19 @@ export async function createUI(host,manifest,font){
       for(const [step,[id,label,title]] of Object.entries(defaults)){
         text(title,left,y+5.5,13,'#543f2b',32,'left',15.6);
         let x=left+37,rowY=y;
-        for(const [toolId,name] of [[id,label],...s.owned.filter(id=>TOOL_DEFINITIONS[id].step===step).map(id=>[id,TOOL_DEFINITIONS[id].name])]){
+        for(const [toolId,name] of [[id,label],...Object.keys(TOOL_DEFINITIONS).filter(id=>TOOL_DEFINITIONS[id].step===step).map(id=>{
+          const using=s.uses?.some(u=>u.id===id&&u.batchId===app.selection.batchId&&!u.finished);
+          return [id,`${TOOL_DEFINITIONS[id].name} ×${s.quantities?.[id] || 0}${using?' · 本次使用中':''}`];
+        })]){
           const source=t.actions.find(a=>a.data?.equipStep===step&&a.data?.equipId===toolId);
-          const w=source?.w||name.length*12.2578125+12,h=source?.h||29;
+          const w=Math.min(width-37,Math.max(source?.w||0,name.length*12.2578125+12)),h=source?.h||29;
           if(x+w>left+width){x=left+37;rowY+=h+5;}
           const active=s.equipped[step]===toolId;
           box(x,rowY,w,h,active?'#d5dfcd':'#eee2c5',active?'#779071':'#baa477',3);
           text(name,x+6,rowY+8,12,'#705d41',w-12,'center',14.4);
-          hits.push({selector:`tool-equip:${step}:${toolId}`,x,y:rowY,w,h});
+          const disabled=!!TOOL_DEFINITIONS[toolId]&&!s.owned.includes(toolId);
+          hits.push({selector:`tool-equip:${step}:${toolId}`,x,y:rowY,w,h,disabled});
+          if(disabled)box(x,rowY,w,h,'#f6ecd388','#baa477',3);
           x+=w+5;
         }
         y=rowY+47;
@@ -233,7 +239,8 @@ export async function createUI(host,manifest,font){
       const summarySlot=sourceSlot(album,'>p:nth-child(3)');
       const privateSlot=sourceSlot(manifest.templates['friend-self']||t,'>p:nth-child(3)');
       const legendSlot=t.slots.find(s=>s.selector.includes('>legend:'));
-      y+=text(`演示藏品册 · ${self?'设置仅保存在本机，未连接微信':'好友资料为示例，非真实好友数据'}`,
+      y+=text(app.ranking?.().native?'公开设置同步到微信 · 默认关闭':
+        `演示藏品册 · ${self?'设置仅保存在本机，未连接微信':'好友资料为示例，非真实好友数据'}`,
         left,y,11,'#8a7b60',width,'left',19.8)+14;
       const avatar={blue:['#dce6e1','#91aaa7'],ochre:['#ede0be','#c2a878'],
         rose:['#eddacf','#c3a394'],bamboo:['#e2e7cf','#8e9d7b']}[profile.tone]||['#e2e7cf','#8e9d7b'];
@@ -303,6 +310,9 @@ export async function createUI(host,manifest,font){
         });
       }
       if(self){
+        const participation=app.friendSettings;
+        const pendingNote=participation.revocationPending ?
+          '藏品册已设为私密。撤下请求未确认，请重试撤下；完成后仍需主动重新公开。' : null;
         if(legendSlot){
           const settingsSource=manifest.templates['friend-self'];
           const legend=sourceSlot(settingsSource,'>legend:nth-child(1)');
@@ -312,14 +322,14 @@ export async function createUI(host,manifest,font){
           const publicLabel=sourceSlot(settingsSource,'>label:nth-child(2)');
           const offset=y+16+1-legend.y,settingsTop=legend.y+offset+legend.h/2,insert=commands.length;
           text(legend.text,legend.x,legend.y+offset,legend.fontSize,legend.color,width-26,'left',legend.lineHeight,legend);
-          const checkbox=(id,label,x,yy,w,checked,size=12)=>{
+          const checkbox=(id,label,x,yy,w,checked,size=12,disabled=false)=>{
             box(x,yy+2.5,13,13,checked?'#65816c':'#fff8e3','#65816c',2);
             if(checked)text('✓',x,yy,11,'#fff8e3',13,'center',15);
             text(label,x+22,yy,size,'#543f2b',w-22,'left',size*1.2);
-            hits.push({selector:id,x,y:yy-9,w,h:36});
+            hits.push({selector:id,x,y:yy-9,w,h:36,disabled});
           };
-          checkbox('#friend-public',publicLabel.text,left+15,publicLabel.y+offset,width-30,app.friendSettings.public,13);
-          const noteHeight=css(text(note.text,note.x,note.y+offset,note.fontSize,note.color,width-22,'left',note.lineHeight,note));
+          checkbox('#friend-public',publicLabel.text,left+15,publicLabel.y+offset,width-30,participation.public,13,!!pendingNote);
+          const noteHeight=css(text(pendingNote||note.text,note.x,note.y+offset,note.fontSize,note.color,width-22,'left',note.lineHeight,note));
           const noteGrowth=noteHeight-css(note.lineHeight)*Math.round(note.h/note.lineHeight);
           text(heading.text,heading.x,heading.y+offset+noteGrowth,heading.fontSize,heading.color,width-22,'left',heading.lineHeight,heading);
           const choices=app.friendChoices(),cw=(width-26)/2,gridY=empty.y-(18+2)+offset+noteGrowth;
@@ -336,14 +346,14 @@ export async function createUI(host,manifest,font){
         }else{
         const settingsTop=y+24,insert=commands.length;y=settingsTop+21;
         text('我的展示设置',left+13,settingsTop-8,13,'#65816c',width-26,'left',15.6);
-        const checkbox=(id,label,x,yy,w,checked,size=12)=>{
+        const checkbox=(id,label,x,yy,w,checked,size=12,disabled=false)=>{
           box(x,yy+10,13,13,checked?'#65816c':'#fff8e3','#65816c',2);
           if(checked)text('✓',x,yy+8,11,'#fff8e3',13,'center',15);
           text(label,x+19,yy+8,size,'#543f2b',w-19,'left',size*1.8);
-          hits.push({selector:id,x,y:yy,w,h:36});
+          hits.push({selector:id,x,y:yy,w,h:36,disabled});
         };
-        checkbox('#friend-public','公开藏品册（默认关闭）',left+15,y,width-30,app.friendSettings.public,13);y+=47;
-        y+=text('仅展示已点亮器物、最高品级和柜体主题；不展示钱袋或交易记录。关闭后不再展示。',
+        checkbox('#friend-public','公开藏品册（默认关闭）',left+15,y,width-30,participation.public,13,!!pendingNote);y+=47;
+        y+=text(pendingNote||'仅展示已点亮器物、最高品级和柜体主题；不展示钱袋或交易记录。关闭后不再展示。',
           left+10,y,11,'#8a7b60',width-20,'left',19.8)+10;
         y+=text('从仍持有的修复品选择代表藏品（最多三种）',left+10,y,12,'#543f2b',width-20,'left',20.4)+10;
         const choices=app.friendChoices(),cw=(width-24)/2;
@@ -356,6 +366,9 @@ export async function createUI(host,manifest,font){
           ctx.strokeStyle='#cdb98e';ctx.lineWidth=1;ctx.beginPath();ctx.roundRect(left,settingsTop,width,height,4);ctx.stroke();
         });
         }
+        if(pendingNote){
+          y+=10;control('#friend-retry-album','重试撤下藏品册',left,y,width);y+=50;
+        }
       }
       y+=10;control('#friend-album-back','返回好友榜',left,y,width);y+=60;
       control('#friend-album-close','合上好友册',left,y,width);y+=50;
@@ -364,9 +377,10 @@ export async function createUI(host,manifest,font){
     const top=(844-height)/2,scrollMax=Math.max(0,contentHeight-height),scroll=Math.max(0,Math.min(app.scroll||0,scrollMax));
     app.scroll=scroll;app.scrollMax=scrollMax;app.drawerTop=top;
     gameplayCanvas ||= host.createCanvas();
-    gameplayCanvas.width=780;gameplayCanvas.height=Math.ceil((contentHeight+9)*2);
+    const density=Math.min(host.dpr || 2,2)*(host.width || 390)/390;
+    gameplayCanvas.width=Math.round(390*density);gameplayCanvas.height=Math.ceil((contentHeight+9)*density);
     const ctx=gameplayCanvas.getContext('2d'),source=images.get(t.file);
-    ctx.setTransform(2,0,0,2,0,0);
+    ctx.setTransform(density,0,0,density,0,0);
     ctx.drawImage(source,0,(bodyTop-3)*2,780,2,0,0,390,contentHeight+9);
     ctx.drawImage(source,0,sourceTop*2,780,headerHeight*2,0,0,390,headerHeight);
     ctx.save();ctx.translate(0,-sourceTop);
@@ -382,7 +396,7 @@ export async function createUI(host,manifest,font){
     const radius=shop?13:7;
     c.fillStyle='#755331';c.beginPath();c.roundRect(26,top+9,338,height,radius);c.fill();c.restore();
     c.save();c.beginPath();c.roundRect(26,top,338,height,radius);c.clip();
-    c.drawImage(gameplayCanvas,0,0,780,contentHeight*2,0,top-scroll,390,contentHeight);c.restore();
+    c.drawImage(gameplayCanvas,0,0,gameplayCanvas.width,contentHeight*density,0,top-scroll,390,contentHeight);c.restore();
     actions.push({selector:'#panel-surface',x:26,y:top,w:338,h:height});
     for(const action of [close,...hits]){
       const yy=action.y-sourceTop+top-scroll,y=Math.max(top+7,yy),bottom=Math.min(top+height-7,yy+action.h);
@@ -428,24 +442,42 @@ export async function createUI(host,manifest,font){
     if(app.modal==='reward-preview'){
       const preview=app.rewardPreview?.(),source=manifest.templates['reward-preview'];
       if(preview&&source){
-        c.fillStyle='#f3e7c9';c.strokeStyle='#d6c197';c.lineWidth=1;
-        c.beginPath();c.roundRect(45,252-scroll,300,283,6);c.fill();c.stroke();
-        const imageSlot=source.images[0];
-        paintImage(preview.file,imageSlot.x,imageSlot.y-scroll,imageSlot.w,imageSlot.h);
+        const rows=[],theme=CABINET_THEMES.find(t=>t.key===preview.theme);
+        const cssLine=value=>Math.floor(value*64)/64;
+        measureCanvas ||= host.createCanvas();
+        const measure=measureCanvas.getContext('2d');
+        let offset=0;
         for(const slot of source.slots.filter(s=>s.selector.startsWith('#drawer-body'))){
+          const lineHeight=slot.lineHeight,sourceLines=Math.round(slot.h/lineHeight);
           let value=slot.text;
           if(slot.selector==='#drawer-body>p:nth-child(2)>b:nth-child(1)')value=preview.claimed?'已领取':'领取条件';
           else if(slot.selector==='#drawer-body>p:nth-child(2)')value=preview.condition;
           else if(slot.selector==='#drawer-body>div:nth-child(3)>p:nth-child(2)')
-            value=`领取后，在修复成就底部选择「${preview.themeLabel}」，为藏品柜换装。`;
-          font.draw(c,value,slot.x,slot.y-scroll,{size:slot.fontSize,color:slot.color,font:slot.font,letterSpacing:slot.letterSpacing,maxWidth:300,lineHeight:slot.lineHeight});
+            value=theme?`领取后，在修复成就底部选择「${preview.themeLabel||THEMES[preview.theme]}」，为藏品柜换装。`:
+              '这是已修复套系的图鉴封面纪念，图片展示实际奖励外观。封面不占六个文物格子，也不增加铜钱收益或器物品质。';
+          else if(slot.selector==='#drawer-body>div:nth-child(3)>p:nth-child(3)')value=theme?.note;
+          else if(slot.selector==='#drawer-body>div:nth-child(3)>p:nth-child(4)'&&!theme)value=null;
+          // Retain captured ink positions and CSS paragraph margins as text wraps or disappears.
+          if(value==null){offset-=sourceLines*cssLine(lineHeight)+12;continue;}
+          const options={size:slot.fontSize,color:slot.color,font:slot.font,letterSpacing:slot.letterSpacing,maxWidth:300,lineHeight};
+          const height=font.draw(measure,value,0,0,options);
+          rows.push({value,x:slot.x,y:slot.y+offset,options});
+          offset+=(Math.round(height/lineHeight)-sourceLines)*cssLine(lineHeight);
         }
         const back=source.actions.find(a=>Object.hasOwn(a.data||{},'rewardBack'));
+        const backY=back.y+offset;
+        app.scrollMax=Math.max(0,backY+back.h+20-clip.y-clip.h);
+        const rewardScroll=app.scroll=Math.max(0,Math.min(scroll,app.scrollMax));
+        c.fillStyle='#f3e7c9';c.strokeStyle='#d6c197';c.lineWidth=1;
+        c.beginPath();c.roundRect(45,252-rewardScroll,300,283,6);c.fill();c.stroke();
+        // v5 captures an inline SVG, so its viewport is not an IMG slot.
+        const imageSlot=source.images[0]||source.previewBounds;
+        if(imageSlot)paintImage(preview.file,imageSlot.x,imageSlot.y-rewardScroll,imageSlot.w,imageSlot.h);
+        for(const row of rows)font.draw(c,row.value,row.x,row.y-rewardScroll,row.options);
         c.fillStyle='#f6ecd3';c.strokeStyle='#ad936b';c.lineWidth=1;
-        c.beginPath();c.roundRect(back.x,back.y-scroll,back.w,back.h,6);c.fill();c.stroke();
-        text('返回修复成就',back.x,back.y-scroll+12,16,ink,back.w,'center');
-        addAction({selector:'#reward-back',x:back.x,y:back.y-scroll,w:back.w,h:back.h,disabled:false});
-        app.scrollMax=Math.max(0,back.y+back.h+20-clip.y-clip.h);
+        c.beginPath();c.roundRect(back.x,backY-rewardScroll,back.w,back.h,6);c.fill();c.stroke();
+        text('返回修复成就',back.x,backY-rewardScroll+12,16,ink,back.w,'center');
+        addAction({selector:'#reward-back',x:back.x,y:backY-rewardScroll,w:back.w,h:back.h,disabled:false});
       }
       c.restore();return;
     }

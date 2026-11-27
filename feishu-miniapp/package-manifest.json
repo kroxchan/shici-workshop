@@ -1,0 +1,55 @@
+{
+  "appId": "cli_a90aeddefd399cd5",
+  "version": "1.0.0",
+  "url": "https://test-dg4aji2qdcdb.feishuapp.com/app/app_17jvunmwgbe",
+  "trustedDomain": "test-dg4aji2qdcdb.feishuapp.com",
+  "totalBytes": 3455,
+  "status": "local-package-created-not-uploaded",
+  "files": [
+    {
+      "file": "app.js",
+      "bytes": 9,
+      "sha256": "1ab645c73bcea61604f9cc4805a752ab9ba8fb66813d8c57cad34328c0ce4109"
+    },
+    {
+      "file": "app.json",
+      "bytes": 265,
+      "sha256": "56eaf44b305c238f6a547abe7a1ad44067acae326ece7b5f3ed0fe0907359f9c"
+    },
+    {
+      "file": "app.ttss",
+      "bytes": 70,
+      "sha256": "667b43c670524dbaf1bd80fe0385a7247255245fc012bc7d2e58079787d1a9f3"
+    },
+    {
+      "file": "pages/index/index.js",
+      "bytes": 1114,
+      "sha256": "54602b10483de0a4d67d2165c5fe76a413cd3bd1f9fa81513e4bbd1b7d69db66"
+    },
+    {
+      "file": "pages/index/index.json",
+      "bytes": 81,
+      "sha256": "22234863176dddd957802a64c824d6fe9f74ac77c179861cbaf6ca4baa704ce1"
+    },
+    {
+      "file": "pages/index/index.ttml",
+      "bytes": 495,
+      "sha256": "96e0ed9e3f7479685690ba099d52a431b2a8ded998755a6a6e13c1546a016477"
+    },
+    {
+      "file": "pages/index/index.ttss",
+      "bytes": 1000,
+      "sha256": "1fd465a3d87808cfe9763a56a1025dbe3d4398a24e118bffdbcee997aacbec57"
+    },
+    {
+      "file": "project.config.json",
+      "bytes": 298,
+      "sha256": "21f02dbdbc8cfc6bd7719f6451f07c82cdeaed2be6c22dbf8485fedc62fe2c0d"
+    },
+    {
+      "file": "workshop-config.js",
+      "bytes": 123,
+      "sha256": "ee69c9ce7ab5709d04e79adadc6a20cf0d804f136f8b0a22a38807d47a81fb27"
+    }
+  ]
+}

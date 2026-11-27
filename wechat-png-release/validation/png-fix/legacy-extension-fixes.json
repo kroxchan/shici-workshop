@@ -1,0 +1,61 @@
+{
+  "passed": true,
+  "count": 11,
+  "rows": [
+    {
+      "from": "packages/art/C002-portrait.png",
+      "to": "packages/art/C002-portrait.jpg",
+      "bytesUnchanged": true
+    },
+    {
+      "from": "packages/art/C003-portrait.png",
+      "to": "packages/art/C003-portrait.jpg",
+      "bytesUnchanged": true
+    },
+    {
+      "from": "packages/art-1/C004-portrait.png",
+      "to": "packages/art-1/C004-portrait.jpg",
+      "bytesUnchanged": true
+    },
+    {
+      "from": "packages/art-1/C005-portrait.png",
+      "to": "packages/art-1/C005-portrait.jpg",
+      "bytesUnchanged": true
+    },
+    {
+      "from": "packages/art-1/C006-portrait.png",
+      "to": "packages/art-1/C006-portrait.jpg",
+      "bytesUnchanged": true
+    },
+    {
+      "from": "packages/art-1/C007-portrait.png",
+      "to": "packages/art-1/C007-portrait.jpg",
+      "bytesUnchanged": true
+    },
+    {
+      "from": "packages/art-1/J001-portrait.png",
+      "to": "packages/art-1/J001-portrait.jpg",
+      "bytesUnchanged": true
+    },
+    {
+      "from": "packages/art-1/J002-portrait.png",
+      "to": "packages/art-1/J002-portrait.jpg",
+      "bytesUnchanged": true
+    },
+    {
+      "from": "packages/art-2/T001-portrait.png",
+      "to": "packages/art-2/T001-portrait.jpg",
+      "bytesUnchanged": true
+    },
+    {
+      "from": "packages/art-2/T002-portrait.png",
+      "to": "packages/art-2/T002-portrait.jpg",
+      "bytesUnchanged": true
+    },
+    {
+      "from": "packages/ui/image-125-0.png",
+      "to": "packages/ui/image-125-0.jpg",
+      "bytesUnchanged": true
+    }
+  ]
+}

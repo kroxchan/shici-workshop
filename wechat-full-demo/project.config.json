@@ -12,14 +12,6 @@
   "packOptions": {
     "ignore": [
       {
-        "type": "file",
-        "value": "build-native.mjs"
-      },
-      {
-        "type": "file",
-        "value": "native-prefix.js"
-      },
-      {
         "type": "folder",
         "value": "src"
       },
@@ -34,6 +26,50 @@
       {
         "type": "folder",
         "value": "node_modules"
+      },
+      {
+        "type": "folder",
+        "value": "open-data-domain/cabinet-source"
+      },
+      {
+        "type": "file",
+        "value": "open-data-domain/build.mjs"
+      },
+      {
+        "type": "file",
+        "value": "open-data-domain/catalog.mjs"
+      },
+      {
+        "type": "file",
+        "value": "open-data-domain/data.mjs"
+      },
+      {
+        "type": "file",
+        "value": "open-data-domain/domain.mjs"
+      },
+      {
+        "type": "file",
+        "value": "open-data-domain/entry.mjs"
+      },
+      {
+        "type": "file",
+        "value": "open-data-domain/friends.test.mjs"
+      },
+      {
+        "type": "file",
+        "value": "open-data-domain/renderer.mjs"
+      },
+      {
+        "type": "file",
+        "value": "open-data-domain/score.mjs"
+      },
+      {
+        "type": "file",
+        "value": "open-data-domain/summary.mjs"
+      },
+      {
+        "type": "file",
+        "value": "open-data-domain/verify.mjs"
       },
       {
         "type": "file",
@@ -54,6 +90,14 @@
       {
         "type": "file",
         "value": "交付与验证说明.md"
+      },
+      {
+        "type": "file",
+        "value": "build-native.mjs"
+      },
+      {
+        "type": "file",
+        "value": "native-prefix.js"
       }
     ]
   }
